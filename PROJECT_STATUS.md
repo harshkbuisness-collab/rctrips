@@ -34,8 +34,8 @@ Fair pages show one card per departure city; extra options live inside the city 
 | Gulfood 2027 (38) | 1173 land package | PDF has no cities |
 | WHX Dubai 2027 (111) | 1193 Del, 1194 Mum, 1195 Hyd (1196 Land inside each) | |
 | TIMTOS 2027 (119, new) | 1191 Del | Etihad/EVA logo = text placeholder |
-| SIGN China & LED China 2027 (120, renamed 2026-11-30, slug sign-china-led-china-2027) | 1192 Del (combined 6-day trip incl. DPES) | |
-| DPES China 2027 (123, new) | 1211 Del (same combined trip) | |
+| SIGN China & DPES China 2027 (120) | 1192 Del (combined SIGN+DPES trip) | owner: keep ONE fair/package; only home flyers separate. Mini-banner = SIGN+LED (official LED China logo) |
+| DPES China 2027 (123) + pkg 1211 | — | INACTIVE (split reverted 2026-11-30) |
 | SIGN China + DPES China 2027 (122) | — | INACTIVE, created outside this session — left untouched |
 | GIFA 2027 (121, new) | 1203 Del-Visitor, 1205 Mum+Swiss (1204 Exhibitor, 1206 Swiss land inside) | Etihad logo = text placeholder |
 | Achema 2027 (69) | 1209 Visitor 5N6D land (1210 Exhibitor 7N8D inside) | fair amount still 0; hotel: only 1 official photo (frankfurtairport-hotel.de) |
@@ -61,6 +61,7 @@ Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bred
 3. Upload hotel photos / banners / logos as soon as owner sends them.
 
 ## History (newest first)
+- 2026-11-30 — Owner: SIGN/DPES stays one fair+package, only flyers separate → reverted split (fair 120 back to 'SIGN China & DPES China 2027', slug sign-china-dpes-china-2027; 123 + 1211 inactive). Mini-banners added for Bearing 24, HEG 114, WHX Labs 40, China Refrigeration 43, Hannover Messe 107 (all 17 active fairs now have one). SIGN+LED mini-banner remade with official LED China logo (ledchina.com). DPES flyer exists (images/dpes-china-2027-carousel.png) but no slot (one mini-banner per fair). Priority rule now: APPP/CAC/Chinaplas/Canton=3, fairs with packages=2, coming soon (no packages: 40,43,107,118)=1.
 - 2026-11-30 — Mini-banners (Codex, owner-approved style) uploaded to thumb_image: Chinaplas 44, Gulfood 38, TIMTOS 119, Achema 69, SIGN+LED 120, DPES 123. Split SIGN/DPES: fair 120 renamed SIGN China & LED China 2027 (banner/logo/mini = sign-led), new fair 123 DPES China 2027 + package 1211; package 1192 renamed '…From Delhi with DPES' (itinerary title updated). FAQs for 120/123. Fixed newfair.py duplicate check (exact name). Banner sources in images/*-carousel.png.
 - 2026-11-30 — Admin trade-fair form redesigned (sections, 'Homepage mini-banner' = thumb_image, 'Banner image', 'Exhibition logo'; category dropdowns still empty). Verified mini-banners = owner's carousel banners on APPP, CAC, Canton, PSC, WHX, ITMA, GIFA. No mini-banner yet for Chinaplas, Gulfood, TIMTOS, SIGN/DPES, Achema (owner to supply). Mini-banners not yet visible on public homepage.
 - 2026-11-30 — Achema 2027 uploaded (1209, 1210): parent_name/location fixed on fair 69, new day images it-expo-chemical-1/2 + it-city-frankfurt, Parkhotel official photo, SEO, FAQs, thumbs, city-block. Spec: tools/admin/specs/achema.py.
