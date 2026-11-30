@@ -38,8 +38,8 @@ _Last updated: 2026-11-30 (latest handoff; supersedes earlier duplicate notes). 
 Inactive: fairs 122, 123, 114, 24; packages 1197–1202, 1207, 1208, 1211, 1159, 112, 1146–1148. Duplicates resolved. Mini-banners uploaded for all active fairs.
 
 ## Pending
-1. Hotel photos needed from owner: Holiday Inn Shanghai Nanjing Rd, HIE Shenzhen North Stn, DoubleTree Al Jadaf, Guangzhou Asia Intl, THE FACE Style KL, Zhongtian Meijing, more of Parkhotel Frankfurt Airport.
-2. EVA Air and Etihad logos.
+1. Hotel photos (owner rule: official hotel website only). Tried 2026-11-30 (A): IHG (Holiday Inn Shanghai Nanjing Rd, HIE Shenzhen North Stn) and Hilton (DoubleTree Al Jadaf) block automated access — do NOT try to bypass bot protection (classifier blocks it, and it's not allowed). No official site found for Zhongtian Meijing, THE FACE Style KL, Parkhotel Frankfurt Airport; Guangzhou Asia Intl maybe aihotel.com (unverified). → Owner must download from the official sites in a browser and send them; then upload with `hotels/update/{pkg}` (keep record order).
+2. Airline logos: Etihad DONE (flight 384, GIFA, official Wikimedia SVG → `assets/airline/logo/etihad-airways-logo.png`). EVA Air (flight 374, TIMTOS) pending — Wikimedia rate-limiting; file `File:Logo EVA Air.svg`, upload with `node tools/admin/flogo.js 374 eva-air-logo.png`.
 3. Achema fair (TF 69) amount is 0.
 4. CPhI fair 55 amount should be 110000 (needs owner OK).
 5. Developer SEO email items: sitemap, blog redirect loop, soft-404, redirects, titles/H1, schema, llms.txt.
@@ -75,3 +75,4 @@ Wait for owner's next task; otherwise work Pending in order.
 - 2026-11-30 A: added `docs/HISTORY.md` (full log + decisions) and brochure text extracts.
 - 2026-11-30: status rewritten from latest handoff (duplicates resolved, fair/package IDs, pending list).
 - 2026-11-30: live SEO check of the developer items (results under Pending 5).
+- 2026-11-30 A: audited all 11 active fair logos (official marks OK). TF 120 card showed only DPES → rebuilt with official SIGN China + DPES marks (cropped from brochure cover, same file name `assets/logo/sign-china-dpes-china-2027-card.jpg`). Etihad logo on flight 384. Added `tools/admin/flogo.js`. Hotel photo sites blocked (see Pending 1).
