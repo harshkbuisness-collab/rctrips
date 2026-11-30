@@ -79,3 +79,4 @@ Wait for owner's next task; otherwise work Pending in order.
 - 2026-11-30 A: audited all 11 active fair logos (official marks OK). TF 120 card showed only DPES → rebuilt with official SIGN China + DPES marks (cropped from brochure cover, same file name `assets/logo/sign-china-dpes-china-2027-card.jpg`). Etihad logo on flight 384, EVA Air logo on flight 374. Added `tools/admin/flogo.js`. Hotel photo sites blocked (see Pending 1).
 
 - 2026-11-30 A: crawled 223 URLs (`tools/seo/crawl.py`), wrote `docs/seo/INDEX_AUDIT.md` with developer + admin fix lists.
+- 2026-11-30 A: analysed owner's GSC coverage export → `docs/seo/GSC_COVERAGE_2026-11-30.md` (375 indexed / 707 not; impressions -60% since Sep). Need per-reason URL exports from owner.
