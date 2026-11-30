@@ -45,9 +45,10 @@ Account B also set China Plas 1167 Inactive and renamed 1168 → "Chinaplas 2027
 - `engine.js spec.json [index]` — create-or-update package + itinerary + flight + hotels; records new IDs back into the spec.
 - `specs/*.py` — per-expo data builders (paths point to account A's scratchpad; edit `B=` / asset paths before reuse).
 - `verify.js`, `inspect.js <pkgIds>`, `existing.js` (dump TF/pkg/itin lists), `tfupd.js <id> '<json>'`, `tfadd.js`, `grab.js` (download site images), `svg2png.js`.
-- Source PDFs: user's `package.rar` (8 PDFs) — not in repo; ask user to add to `docs/` if needed.
+- Source brochure text (pdftotext, bank details removed): `docs/source_pdfs/*.txt`. Original PDFs are NOT in git (contain bank details/QR) — ask user if images from them are needed. Full history, decisions, user preferences, open questions: `docs/HISTORY.md`.
 
 ## Task history
 - 2026-11-28 A: audited admin flow; APPP 2027 uploaded + redesigned; CAC 2027 updated/created; China Plas 2027 created; TF fixes; Codex image setup.
 - 2026-11-28 B: (inferred from admin) Gulfood, Print South China, Canton, TIMTOS, SIGN/DPES, WHX, GIFA packages created. B: please add details.
 - 2026-11-30 A: repo set up as shared memory (this file, CLAUDE.md, tools, images). Duplicates found, uploads stopped, awaiting user decision.
+- 2026-11-30 A: added `docs/HISTORY.md` (full log + decisions) and brochure text extracts.
