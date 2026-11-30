@@ -1,0 +1,6 @@
+.state.json
+tools/admin/.state.json
+node_modules/
+__pycache__/
+*.log
+job_*/
