@@ -80,3 +80,4 @@ Wait for owner's next task; otherwise work Pending in order.
 
 - 2026-11-30 A: crawled 223 URLs (`tools/seo/crawl.py`), wrote `docs/seo/INDEX_AUDIT.md` with developer + admin fix lists.
 - 2026-11-30 A: analysed owner's GSC coverage export → `docs/seo/GSC_COVERAGE_2026-11-30.md` (375 indexed / 707 not; impressions -60% since Sep). Need per-reason URL exports from owner.
+- 2026-11-30 A: owner sent GSC drill-downs (705 URLs) → re-checked live (`tools/seo/check_gsc.py`) → `docs/seo/GSC_FIX_PLAN_2026-11-30.md` (7 root causes, dev + admin fix lists). Security flag: public `/admin/category/package_list_using_slug` and GET-able OTP endpoints.
