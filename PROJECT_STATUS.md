@@ -43,6 +43,7 @@ Inactive: fairs 122, 123, 114, 24; packages 1197–1202, 1207, 1208, 1211, 1159,
 3. Achema fair (TF 69) amount is 0.
 4. CPhI fair 55 amount should be 110000 (needs owner OK).
 5. Developer SEO email items: sitemap, blog redirect loop, soft-404, redirects, titles/H1, schema, llms.txt.
+   Live check 2026-11-30: /blog <-> /blog/ 301 loop (still broken); unknown URLs return 200 (soft-404, still broken); http:// and www. return 200 with no redirect to https://rctrips.com (still broken); /llms.txt serves a blank HTML page titled " - Tour Package" (still broken); homepage has no H1 (only H2s); Canton fair page has no meta description and no JSON-LD schema; sitemap.xml OK (51 URLs, 15 fair pages for 2027), robots.txt OK; canonical tags present.
 6. SEO content plan: Canton 2027 pillar guide, then Trade Fair Calendar 2027 + PDF lead magnet.
 
 ## Next step
@@ -73,3 +74,4 @@ Wait for owner's next task; otherwise work Pending in order.
 - 2026-11-30 A: repo set up as shared memory (this file, CLAUDE.md, tools, images). Duplicates found, uploads stopped, awaiting user decision.
 - 2026-11-30 A: added `docs/HISTORY.md` (full log + decisions) and brochure text extracts.
 - 2026-11-30: status rewritten from latest handoff (duplicates resolved, fair/package IDs, pending list).
+- 2026-11-30: live SEO check of the developer items (results under Pending 5).
