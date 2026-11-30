@@ -1,32 +1,52 @@
 # PROJECT_STATUS — RC Trips (rctrips.com) 2027 trade-fair packages
 
-_Last updated: 2026-11-30 by account A. Verify live admin before trusting IDs below._
+_Last updated: 2026-11-30 (latest handoff; supersedes earlier duplicate notes). Verify live admin before trusting IDs._
 
-## ⚠️ In progress / needs user decision
-Both accounts uploaded the same expos in parallel on 2026-11-28 → **duplicates exist**. User has NOT yet chosen which to keep. Proposal: keep the other account's set, set account A's duplicates **Inactive** (reversible).
+## Rules (owner)
+- All site work via admin https://rctrips.com/admin (creds from owner in chat, never commit).
+- Images: Codex CLI only (ChatGPT login). Never OpenAI API key / api.openai.com.
+- Hotel photos ONLY from each hotel's official website.
+- Fair page: one card per city (Delhi/Mumbai/Chennai/Ahmedabad); extra options inside the city card.
+- Priority: APPP, CAC, Chinaplas, Canton = 3; other fairs with packages = 2; coming-soon = 1.
+- SIGN China & DPES = ONE fair + ONE package; only home flyers are separate.
 
-| Expo | Account B (keep?) | Account A duplicates |
+## Admin facts
+- Packages: list `/admin/category/list`, edit `/admin/category/package_update/{id}`, status `POST /admin/category/updateStatus` (id, newStatus 1/0).
+- Itinerary `/admin/itinerary/itinerary_update/{iid}` — matched to package BY TITLE = package name → rename both together.
+- Hotels: `/admin/hotels/update/{pkg_id}`, save `/admin/hotels/saving`; new hotels save Inactive → `POST /admin/hotels/status` (id = hotel row id, newStatus 1).
+- Flights: `/admin/flight/add`, destination `"name,pid"`.
+- Trade fair edit: `/admin/tradefair/tradefair_update/{id}` (thumb_image = home mini-banner, banner_image, logo).
+- BUGS: category dropdowns blank on every save → always send `category_name=1`, `subcategory_name=5` (package event = `"fid,fname"`); amounts plain numbers, no commas.
+- Fair page `/tradefair/package/{slug}` lists packages whose parent_name = slug.
+- Codex logos blurry → leave logo area empty, paste official logo with PIL.
+
+## Fairs (id: active packages)
+| Fair | TF id | Active packages |
 |---|---|---|
-| Canton Fair 2027 Ph1 (TF 70) | 1179–1190 | 1197, 1198, 1199, 1200, 1201, 1207 (1207 partial: package only) |
-| Gulfood 2027 (TF 38) | 1173 | 1202 |
-| Print South China 2027 (TF 47) | 1174–1178 | 1208 (partial) |
-| SIGN China & DPES 2027 | TF 120, pkg 1192 | TF 122 (already set Inactive) |
-| TIMTOS 2027 | TF 119, pkg 1191 | — |
-Account B also set China Plas 1167 Inactive and renamed 1168 → "Chinaplas 2027 From Mumbai" (ask user if intended). B also added WHX Dubai 1193–1196 and GIFA 2027 (TF 121, pkgs 1203–1206) — not from the PDFs; B should document them here.
+| APPP 2027 | 31 | 1160–1163 |
+| CAC 2027 | 35 | 1015–1018, 1164 |
+| Chinaplas 2027 | 44 | 1168–1172, 1165, 1166 |
+| Canton 2027 | 70 | 1184–1186, 1188, 1189, 1190 |
+| PSC & Label 2027 | 47 | 1174–1178 |
+| Gulfood 2027 | 38 | 1173 |
+| WHX Dubai 2027 | 111 | 1193–1196 |
+| TIMTOS 2027 | 119 | 1191 |
+| SIGN China & DPES China 2027 | 120 | 1192 |
+| GIFA 2027 | 121 | 1203–1206 |
+| Achema 2027 | 69 | 1209, 1210 |
 
-## Done (account A, verified on live site)
-- APPP EXPO 2027 (TF 31, parent `appp-expo-2027`): pkgs 1160 Delhi, 1161 Mumbai, 1162 Ahmedabad, 1163 Chennai. Boarding-pass description (flat site red), accordion T&C, day headlines, both hotels active, Codex thumbs per city + text-free banner. Old APPP 2026 pkgs 191,193,195,196,197,199,202,198 still Active — user never answered whether to deactivate.
-- CAC 2027 (TF 35, parent fixed to `cac-agrochem-2027`, venue NECC): updated 1015 Mumbai (now 4N5D Malaysia, ₹1,15,000), 1016 AMD, 1017 DEL, 1018 MAA (dates 22–27 Mar, Chennai country fixed); created 1164 Mumbai + Vietnam 6N7D (₹1,48,000, itin 384).
-- China Plas 2027 (TF 44, parent `chinaplas-2027`, venue Shenzhen, from ₹1,08,000): created 1165–1172 (8 pkgs incl. Canton/KL/Macau combos). Prices are LAND package prices (airfare quoted separately — stated in exclusions). Only 1165 verified live; others need a verify pass.
-- Trade fair fixes: Canton 70 (parent `canton-fair-china-2027`, ₹1,11,000), Gulfood 38 (`gulfood-2027`, ₹65,000), Print South China 47 (`printing-south-china-label-expo-2027`, ₹1,25,000).
-- Image gen set up (Codex CLI, ChatGPT Plus). Thumbs/banners in `assets/images/`.
+Inactive: fairs 122, 123, 114, 24; packages 1197–1202, 1207, 1208, 1211, 1159, 112, 1146–1148. Duplicates resolved. Mini-banners uploaded for all active fairs.
 
-## Next steps (exact)
-1. Ask user which duplicate set to keep; then set the losers Inactive via `tools/admin` (package status: `admin/category/list` select `changeStatus(value,id)`).
-2. Run `node tools/admin/verify.js tradefair/itinerary/<slug>` for 1166–1172 (expect: ticket, days, hotels:2+, flights, terms accordion).
-3. Air India logo missing for Print South China "with Hong Kong" flights (Wikimedia was rate-limiting) — B's versions 1177/1178 may already have it; check.
-4. Canton PDF Package 4 (Macau) says "Ex Delhi" but flights are HYD — confirm with user.
-5. Gulfood PDF: price is "land package ₹65,000" but inclusions mention Emirates airfare — confirm with user.
+## Pending
+1. Hotel photos needed from owner: Holiday Inn Shanghai Nanjing Rd, HIE Shenzhen North Stn, DoubleTree Al Jadaf, Guangzhou Asia Intl, THE FACE Style KL, Zhongtian Meijing, more of Parkhotel Frankfurt Airport.
+2. EVA Air and Etihad logos.
+3. Achema fair (TF 69) amount is 0.
+4. CPhI fair 55 amount should be 110000 (needs owner OK).
+5. Developer SEO email items: sitemap, blog redirect loop, soft-404, redirects, titles/H1, schema, llms.txt.
+6. SEO content plan: Canton 2027 pillar guide, then Trade Fair Calendar 2027 + PDF lead magnet.
+
+## Next step
+Wait for owner's next task; otherwise work Pending in order.
 
 ## How the site works (learned the hard way)
 - Flow: Trade Fair → Package (`category/package_add`, event = TF id, **parent_name must equal the TF's parent_name**, else the TF list card doesn't link to the packages) → Itinerary → Flight → Hotel.
@@ -52,3 +72,4 @@ Account B also set China Plas 1167 Inactive and renamed 1168 → "Chinaplas 2027
 - 2026-11-28 B: (inferred from admin) Gulfood, Print South China, Canton, TIMTOS, SIGN/DPES, WHX, GIFA packages created. B: please add details.
 - 2026-11-30 A: repo set up as shared memory (this file, CLAUDE.md, tools, images). Duplicates found, uploads stopped, awaiting user decision.
 - 2026-11-30 A: added `docs/HISTORY.md` (full log + decisions) and brochure text extracts.
+- 2026-11-30: status rewritten from latest handoff (duplicates resolved, fair/package IDs, pending list).
