@@ -59,6 +59,7 @@ Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bred
 3. Upload hotel photos / banners / logos as soon as owner sends them.
 
 ## History (newest first)
+- 2026-11-30 — Admin trade-fair form redesigned (sections, 'Homepage mini-banner' = thumb_image, 'Banner image', 'Exhibition logo'; category dropdowns still empty). Verified mini-banners = owner's carousel banners on APPP, CAC, Canton, PSC, WHX, ITMA, GIFA. No mini-banner yet for Chinaplas, Gulfood, TIMTOS, SIGN/DPES, Achema (owner to supply). Mini-banners not yet visible on public homepage.
 - 2026-11-30 — Achema 2027 uploaded (1209, 1210): parent_name/location fixed on fair 69, new day images it-expo-chemical-1/2 + it-city-frankfurt, Parkhotel official photo, SEO, FAQs, thumbs, city-block. Spec: tools/admin/specs/achema.py.
 - 2026-11-30 — Added docs/ and tools/admin/ (all automation scripts + fair specs) so the other account can continue without handover.
 - 2026-11-30 — Created PROJECT_STATUS.md; repo push still blocked (read-only clone).
