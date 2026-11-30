@@ -4,6 +4,9 @@ Shared memory for every Claude account working on this project. Read this first,
 
 _Last updated: 2026-11-30 (session_01TZSTLdvFfjkMpuVxQRszhx)_
 
+## Docs
+- docs/ADMIN_TOOLS.md (automation scripts in tools/admin/), docs/DECISIONS.md, docs/SEO_PLAN.md, docs/DEVELOPER_EMAIL.md, docs/SKILLS.md, docs-llms.txt
+
 ## Context
 - Site: https://rctrips.com (CodeIgniter, no source code in this repo). All content work is done through the admin panel `https://rctrips.com/admin` (Super Admin role, credentials are with the owner — never commit them).
 - Goal: organic Google/AI-search leads for trade-fair tour packages.
@@ -54,5 +57,6 @@ Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bred
 3. Upload hotel photos / banners / logos as soon as owner sends them.
 
 ## History (newest first)
+- 2026-11-30 — Added docs/ and tools/admin/ (all automation scripts + fair specs) so the other account can continue without handover.
 - 2026-11-30 — Created PROJECT_STATUS.md; repo push still blocked (read-only clone).
 - 2026-11-28/30 — Uploaded APPP, CAC, Chinaplas, Canton, PSC, Gulfood, WHX, TIMTOS, SIGN/DPES, GIFA 2027 packages; regrouped city-wise; thumbnails, itinerary images, official hotel photos, SEO fields, FAQs, banners, logo cards, priorities; installed SEO/blog skills; wrote developer SEO email and llms.txt.

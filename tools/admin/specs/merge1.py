@@ -1,0 +1,5 @@
+CF=(70,'Canton Fair China 2027')
+merge(1184,*CF,'Canton Fair 2027 Phase 1 From Delhi','1,11,000',[('Singapore Airlines • 14–19 Apr','₹1,11,000*'),('Thai Airways • 13–18 Apr','₹1,18,000*'),('Cathay Pacific • 14–19 Apr','₹1,18,000*'),('Cathay Pacific • 13–18 Apr','₹1,24,000*'),('Single Supplement','₹19,500*')],[1180,1183,1179])
+merge(1185,*CF,'Canton Fair 2027 Phase 1 From Mumbai','1,15,000',[('Singapore Airlines • 14–19 Apr','₹1,15,000*'),('Thai Airways • 14–19 Apr','₹1,22,000*'),('Singapore Airlines • 13–18 Apr','₹1,25,000*'),('Single Supplement','₹19,500*')],[1187,1181])
+merge(1186,*CF,'Canton Fair 2027 Phase 1 From Chennai','1,20,000',[('Singapore Airlines • 14–19 Apr','₹1,20,000*'),('Singapore Airlines • 13–18 Apr','₹1,22,000*'),('Single Supplement','₹19,500*')],[1182])
+merge(1188,*CF,'Canton Fair 2027 Phase 1 From Ahmedabad','1,21,000',[('Thai Airways • 14–19 Apr','₹1,21,000*'),('Single Supplement','₹19,500*')],[])
