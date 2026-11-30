@@ -44,6 +44,7 @@ Inactive: fairs 122, 123, 114, 24; packages 1197–1202, 1207, 1208, 1211, 1159,
 4. CPhI fair 55 amount should be 110000 (needs owner OK).
 5. Developer SEO email items: sitemap, blog redirect loop, soft-404, redirects, titles/H1, schema, llms.txt.
    Live check 2026-11-30: /blog <-> /blog/ 301 loop (still broken); unknown URLs return 200 (soft-404, still broken); http:// and www. return 200 with no redirect to https://rctrips.com (still broken); /llms.txt serves a blank HTML page titled " - Tour Package" (still broken); homepage has no H1 (only H2s); Canton fair page has no meta description and no JSON-LD schema; sitemap.xml OK (51 URLs, 15 fair pages for 2027), robots.txt OK; canonical tags present.
+5b. **Full indexing audit done 2026-11-30 → `docs/seo/INDEX_AUDIT.md` (+ CSV).** Key: sitemap has 51 URLs, 171 live pages missing incl. ALL 2027 package pages; 51 internal links 301-hop; 4 soft-404 fair pages in sitemap; 101 pages no H1; blogs share one title. Admin-side fixes listed at end of that file (owner said: no site updates without asking).
 6. SEO content plan: Canton 2027 pillar guide, then Trade Fair Calendar 2027 + PDF lead magnet.
 
 ## Next step
@@ -76,3 +77,5 @@ Wait for owner's next task; otherwise work Pending in order.
 - 2026-11-30: status rewritten from latest handoff (duplicates resolved, fair/package IDs, pending list).
 - 2026-11-30: live SEO check of the developer items (results under Pending 5).
 - 2026-11-30 A: audited all 11 active fair logos (official marks OK). TF 120 card showed only DPES → rebuilt with official SIGN China + DPES marks (cropped from brochure cover, same file name `assets/logo/sign-china-dpes-china-2027-card.jpg`). Etihad logo on flight 384, EVA Air logo on flight 374. Added `tools/admin/flogo.js`. Hotel photo sites blocked (see Pending 1).
+
+- 2026-11-30 A: crawled 223 URLs (`tools/seo/crawl.py`), wrote `docs/seo/INDEX_AUDIT.md` with developer + admin fix lists.
