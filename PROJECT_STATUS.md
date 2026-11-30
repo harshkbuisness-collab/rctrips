@@ -2,7 +2,7 @@
 
 Shared memory for every Claude account working on this project. Read this first, verify against the live site/admin, then continue from **Next steps**. Update it after every significant task (newest entry on top of the History section). Never delete another account's entries.
 
-_Last updated: 2026-11-30 (session_01TZSTLdvFfjkMpuVxQRszhx)_
+_Last updated: 2026-11-30 (session_01TZSTLdvFfjkMpuVxQRszhx) — Achema added_
 
 ## Docs
 - docs/ADMIN_TOOLS.md (automation scripts in tools/admin/), docs/DECISIONS.md, docs/SEO_PLAN.md, docs/DEVELOPER_EMAIL.md, docs/SKILLS.md, docs-llms.txt
@@ -36,6 +36,7 @@ Fair pages show one card per departure city; extra options live inside the city 
 | TIMTOS 2027 (119, new) | 1191 Del | Etihad/EVA logo = text placeholder |
 | SIGN China & DPES China 2027 (120, new) | 1192 Del | |
 | GIFA 2027 (121, new) | 1203 Del-Visitor, 1205 Mum+Swiss (1204 Exhibitor, 1206 Swiss land inside) | Etihad logo = text placeholder |
+| Achema 2027 (69) | 1209 Visitor 5N6D land (1210 Exhibitor 7N8D inside) | fair amount still 0; hotel: only 1 official photo (frankfurtairport-hotel.de) |
 | Duplicates made outside this session | 1197-1202, 1207, 1208 | set **Inactive** (unknown source — watch for more) |
 
 Done on all active packages: city thumbnails (Canton style), new photorealistic itinerary day images (`images/it-*.png`), SEO title/description/keywords (itinerary + package), FAQs + FAQPage JSON-LD on 8 fairs (in fair `faqs` field), trade-fair logo "cards" (16 fairs), carousel banners in fair Thumb Image, priorities by date with APPP→CAC→Chinaplas→Canton on top.
@@ -45,7 +46,8 @@ Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bred
 ## Pending / blocked
 1. Hotel photos still needed from owner (sites block automation or have no official site): Holiday Inn Shanghai Nanjing Road, Holiday Inn Express Shenzhen North Station, DoubleTree Al Jadaf Dubai, Guangzhou Asia International Hotel, THE FACE Style KL, Shenzhen Zhongtian Meijing.
 2. Chinaplas 2027 banner — owner has not supplied one.
-3. Real airline logos for EVA Air and Etihad (text placeholders now).
+3. Achema fair amount is 0 (land packages in EUR) — owner to give a 'from' INR price; Parkhotel Frankfurt Airport has only 1 good official photo — ask owner for more.
+4. Real airline logos for EVA Air and Etihad (text placeholders now).
 4. CPhI China & PMEC China 2026 (fair 55) amount got truncated to 1 — restore to 110000 (edit was blocked; needs owner OK).
 5. Developer email (technical SEO) — sent by owner? Items: dynamic sitemap, /blog redirect loop, soft-404, http/www 301, fair/blog titles + H1, Event/Product schema, llms.txt as text (content in `/home/user/llms.txt`, copy into repo when pushing), card CSS fix, admin dropdown/comma/hotel-status bugs.
 6. Questions for owner: WHX Hyderabad stays as its own card? Gulfood city-wise prices? GIFA "from" amount (set 180000).
@@ -57,6 +59,7 @@ Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bred
 3. Upload hotel photos / banners / logos as soon as owner sends them.
 
 ## History (newest first)
+- 2026-11-30 — Achema 2027 uploaded (1209, 1210): parent_name/location fixed on fair 69, new day images it-expo-chemical-1/2 + it-city-frankfurt, Parkhotel official photo, SEO, FAQs, thumbs, city-block. Spec: tools/admin/specs/achema.py.
 - 2026-11-30 — Added docs/ and tools/admin/ (all automation scripts + fair specs) so the other account can continue without handover.
 - 2026-11-30 — Created PROJECT_STATUS.md; repo push still blocked (read-only clone).
 - 2026-11-28/30 — Uploaded APPP, CAC, Chinaplas, Canton, PSC, Gulfood, WHX, TIMTOS, SIGN/DPES, GIFA 2027 packages; regrouped city-wise; thumbnails, itinerary images, official hotel photos, SEO fields, FAQs, banners, logo cards, priorities; installed SEO/blog skills; wrote developer SEO email and llms.txt.
