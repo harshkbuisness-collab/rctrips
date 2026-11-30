@@ -1,0 +1,58 @@
+# PROJECT_STATUS — RC Trips (rctrips.com)
+
+Shared memory for every Claude account working on this project. Read this first, verify against the live site/admin, then continue from **Next steps**. Update it after every significant task (newest entry on top of the History section). Never delete another account's entries.
+
+_Last updated: 2026-11-30 (session_01TZSTLdvFfjkMpuVxQRszhx)_
+
+## Context
+- Site: https://rctrips.com (CodeIgniter, no source code in this repo). All content work is done through the admin panel `https://rctrips.com/admin` (Super Admin role, credentials are with the owner — never commit them).
+- Goal: organic Google/AI-search leads for trade-fair tour packages.
+- This repo holds: process docs, image-generation tooling (`run.sh`, `launch.py`, `CLAUDE.md`), generated images (`images/`).
+
+## Admin facts (verified)
+- Packages list = `/admin/category/list`; edit `/admin/category/package_update/{id}`; status POST `/admin/category/updateStatus` (id,newStatus: 1 Active, 0 Inactive).
+- Itinerary edit `/admin/itinerary/itinerary_update/{iid}`; status `/admin/itinerary/updateStatus`. The site matches an itinerary to its package **by title = package name** — rename both together.
+- Hotels `/admin/hotels/update/{package_id}`, add `/admin/hotels/saving`; each hotel is its own record and new ones save **Inactive** → POST `/admin/hotels/status` (id = hotel row id, newStatus 1). Uploading `hotels[i][images][]` replaces that hotel's images only.
+- Flights `/admin/flight/add`, destination value `"{package name},{package id}"`.
+- Trade fair edit `/admin/tradefair/tradefair_update/{id}`. **Bugs:** Category/Sub-category dropdowns never load, so every save blanks them — always send category_name=1 (Business Tour), subcategory_name=5 (International). Amounts with commas get truncated ("1,10,000" → 1) — send plain numbers. Package edit form has the same dropdown bug (event value = `"{fair id},{fair name}"`).
+- Fair page `/tradefair/package/{slug}` lists packages whose `parent_name` = slug; slug = fair name lowercased, spaces→`-`. Header image = package inner banner. Package page `/tradefair/itinerary/{slug}`.
+- Display Priority: 3 High, 2 Mild, 1 None. Homepage sorts priority desc, then date asc.
+
+## Current state (verified 2026-11-30)
+Fair pages show one card per departure city; extra options live inside the city card (parent_name `{fair-slug}-{city}` or `-options`) and are linked from an "All … packages from {City}" block at the top of each package description (markers `<!--RC-OPTIONS-START-->…END`).
+
+| Fair (id) | Active packages (ids) | Notes |
+|---|---|---|
+| APPP EXPO 2027 (31) | 1160 Delhi, 1161 Mumbai, 1162 Ahmedabad, 1163 Chennai | |
+| CAC Agrochem 2027 (35) | 1017 Del, 1015 Mum (+1164 Vietnam inside), 1018 Che, 1016 Ahd | |
+| Chinaplas 2027 (44) | 1169 Del 4N5D (+1166 5N6D, 1172 Macau), 1168 Mum (+1165 Shenzhen tour), 1170 Che+Canton, 1171 Ahd+KL | 1167 inactive (merged) |
+| Canton Fair China 2027 (70) | 1184 Del (+1189 Shenzhen, 1190 Macau), 1185 Mum, 1186 Che, 1188 Ahd | 1179-1183,1187 inactive (merged) |
+| Printing South China & Label Expo 2027 (47) | 1174 Del (+1177 HK), 1175 Mum, 1176 Che, 1178 Ahd+HK | |
+| Gulfood 2027 (38) | 1173 land package | PDF has no cities |
+| WHX Dubai 2027 (111) | 1193 Del, 1194 Mum, 1195 Hyd (1196 Land inside each) | |
+| TIMTOS 2027 (119, new) | 1191 Del | Etihad/EVA logo = text placeholder |
+| SIGN China & DPES China 2027 (120, new) | 1192 Del | |
+| GIFA 2027 (121, new) | 1203 Del-Visitor, 1205 Mum+Swiss (1204 Exhibitor, 1206 Swiss land inside) | Etihad logo = text placeholder |
+| Duplicates made outside this session | 1197-1202, 1207, 1208 | set **Inactive** (unknown source — watch for more) |
+
+Done on all active packages: city thumbnails (Canton style), new photorealistic itinerary day images (`images/it-*.png`), SEO title/description/keywords (itinerary + package), FAQs + FAQPage JSON-LD on 8 fairs (in fair `faqs` field), trade-fair logo "cards" (16 fairs), carousel banners in fair Thumb Image, priorities by date with APPP→CAC→Chinaplas→Canton on top.
+
+Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bredeney, IntercityHotel Zurich, Caesar Park Banqiao, Regency Art Macau, Ramana Saigon (+ Harbour Plaza, Artyzen already official).
+
+## Pending / blocked
+1. Hotel photos still needed from owner (sites block automation or have no official site): Holiday Inn Shanghai Nanjing Road, Holiday Inn Express Shenzhen North Station, DoubleTree Al Jadaf Dubai, Guangzhou Asia International Hotel, THE FACE Style KL, Shenzhen Zhongtian Meijing.
+2. Chinaplas 2027 banner — owner has not supplied one.
+3. Real airline logos for EVA Air and Etihad (text placeholders now).
+4. CPhI China & PMEC China 2026 (fair 55) amount got truncated to 1 — restore to 110000 (edit was blocked; needs owner OK).
+5. Developer email (technical SEO) — sent by owner? Items: dynamic sitemap, /blog redirect loop, soft-404, http/www 301, fair/blog titles + H1, Event/Product schema, llms.txt as text (content in `/home/user/llms.txt`, copy into repo when pushing), card CSS fix, admin dropdown/comma/hotel-status bugs.
+6. Questions for owner: WHX Hyderabad stays as its own card? Gulfood city-wise prices? GIFA "from" amount (set 180000).
+7. Skills (installed per session, container is temporary): marketing-skills, claude-blog, claude-seo, humanizer, avoid-ai-writing (plugins), geo-seo-claude + Illyism seo-skills (~/.claude/skills), seomachine workspace. Ryze open-seo skipped (third-party connector). Consider an environment setup script to reinstall.
+
+## Next steps (in order)
+1. Get push access to this repo so this file and `images/` are shared (attach with push access, approved by owner).
+2. SEO content engine: Canton Fair 2027 topic cluster + pillar guide, then Trade Fair Calendar 2027 page + PDF lead magnet, then package-page conversion review (CTA/WhatsApp/form).
+3. Upload hotel photos / banners / logos as soon as owner sends them.
+
+## History (newest first)
+- 2026-11-30 — Created PROJECT_STATUS.md; repo push still blocked (read-only clone).
+- 2026-11-28/30 — Uploaded APPP, CAC, Chinaplas, Canton, PSC, Gulfood, WHX, TIMTOS, SIGN/DPES, GIFA 2027 packages; regrouped city-wise; thumbnails, itinerary images, official hotel photos, SEO fields, FAQs, banners, logo cards, priorities; installed SEO/blog skills; wrote developer SEO email and llms.txt.
