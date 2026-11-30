@@ -1,0 +1,89 @@
+<p>Hi,</p>
+
+<p>We checked rctrips.com in Google Search Console. Only 375 pages are indexed and 707 pages are not indexed. Search impressions dropped by about 60% since September. Most of the problems come from a few technical settings on the website. Please fix the points below in this order. For each point I have added a simple test so you can check it is done.</p>
+
+<p><strong>Urgent: 2 security issues (please fix first)</strong></p>
+<ol>
+  <li><strong>Admin URL is open without login:</strong> https://rctrips.com/admin/category/package_list_using_slug opens without logging in. Please protect it with the admin login check like other admin pages.<br>
+  <em>Test:</em> open the link in a private browser window. It should go to the admin login page.</li>
+  <li><strong>OTP and SMS URLs work with a simple GET request:</strong> /otp/email/send, /otp/whatsapp/send, /msg91/send-otp, /twilioController/send_otp and the resend/verify URLs. Anyone can call these and send SMS at our cost. Please allow only POST requests, add a check for the website session, and add rate limiting.<br>
+  <em>Test:</em> opening these URLs directly in the browser should return 405 (not 200).</li>
+</ol>
+
+<p><strong>1. Redirect all versions of the site to one version</strong></p>
+<p>Right now http://rctrips.com, http://www.rctrips.com and https://www.rctrips.com all open normally. Google sees every page 2 or 3 times. Please add a 301 redirect from all of them to <strong>https://rctrips.com</strong> (same path).<br>
+<em>Test:</em> http://www.rctrips.com/contact should 301 to https://rctrips.com/contact.</p>
+
+<p><strong>2. Fix internal links that go through a redirect</strong></p>
+<p>Fair pages link to /tradefair/itinerary/{slug}, and that URL then 301 redirects to /{slug}. Same for /domestic/itinerary/{slug}. Google is wasting crawl on these (296 URLs). Please change the links in the templates to point directly to the final URL /{slug}. Keep the old 301 redirect for old links.<br>
+<em>Test:</em> on https://rctrips.com/tradefair/package/chinaplas-2027 every package link should open with status 200, with no redirect.</p>
+
+<p><strong>3. One URL for each package</strong></p>
+<p>The same package opens under any category path. Example: best-of-bali opens at /international/itinerary/best-of-bali, /asia/itinerary/best-of-bali, /europe/itinerary/best-of-bali and /africa/itinerary/best-of-bali. Please allow only the real category of the package. Any other category path should 301 redirect to the correct URL. Each package page should have a canonical tag pointing to its own correct URL.<br>
+<em>Test:</em> /europe/itinerary/best-of-bali should 301 to the one correct URL.</p>
+
+<p><strong>4. Return correct status codes</strong></p>
+<ul>
+  <li>A fair page with no active package shows "Error 404" but returns status 200 (example: /tradefair/package/hannover-messe-2027, /tradefair/package/whx-labs-2027, /tradefair/package/cilf-2026). Please 301 redirect these to https://rctrips.com/tradefair/list, or return 410 if the fair is over.</li>
+  <li>Any URL that does not exist should return status 404, not 200. Example: https://rctrips.com/abc-test-123 should return 404.</li>
+  <li>The page https://rctrips.com/- should not exist (empty slug).</li>
+</ul>
+
+<p><strong>5. Block system URLs in robots.txt</strong></p>
+<p>Please add these lines to robots.txt and also send the header "X-Robots-Tag: noindex" on these URLs:</p>
+<pre>
+Disallow: /admin/
+Disallow: /otp/
+Disallow: /msg91/
+Disallow: /twilioController/
+Disallow: /coupons/
+Disallow: /promo/
+Disallow: /booking/
+Disallow: /OnlineBooking/
+Disallow: /razorPayBooking/
+Disallow: /search/
+Disallow: /gstcontroller/
+Disallow: /contact/enquiry_form_submit_using_ajax
+Disallow: /contact/booking_form
+Disallow: /contact/tradefair_list_popup_using_ajax
+</pre>
+<p>Also /promo/validate_code gives a 500 error, please check it.</p>
+
+<p><strong>6. Make the sitemap automatic</strong></p>
+<p>sitemap.xml has only 51 URLs. None of our 2027 package pages are in it. Please generate sitemap.xml from the database every day with:</p>
+<ul>
+  <li>all Active packages (final URL only, like https://rctrips.com/chinaplas-2027-from-delhi-4n5d)</li>
+  <li>all Active trade fair pages (/tradefair/package/{slug})</li>
+  <li>all blog posts, category pages, about, contact, services</li>
+  <li>no redirecting URLs, no inactive or expired pages</li>
+</ul>
+<p><em>Test:</em> sitemap.xml should list all live 2027 package pages and every URL in it should return 200.</p>
+
+<p><strong>7. Page template fixes</strong></p>
+<ul>
+  <li>Every page needs one H1 tag. Package pages, blog pages and the homepage have no H1 right now (101 pages). Use the package name or blog title as H1.</li>
+  <li>Every page needs a meta description and a self canonical tag (38 pages have no meta description, 17 have no canonical).</li>
+  <li>All 6 blog posts show the same title "top most visited places | family tour". Each blog should use its own title.</li>
+  <li>Please add schema markup: Event on trade fair pages, Product/Offer on package pages, Article and FAQPage on blog pages, Organization on the homepage.</li>
+</ul>
+
+<p><strong>8. Small fixes</strong></p>
+<ul>
+  <li>/blog and /blog/ redirect to each other in a loop. Please keep one and redirect the other.</li>
+  <li>/assets/logo/ has a redirect loop.</li>
+  <li>Some page has a broken image link /assets/hotel/${image} (a JavaScript template not filled). Please fix it.</li>
+  <li>Old URLs giving 404: please 301 redirect them:
+    <ul>
+      <li>/tradefiar/canton-fair and /tradefair/canton-fair-2024 to /tradefair/package/canton-fair-china-2027</li>
+      <li>/tradefairs/china-plas to /tradefair/package/chinaplas-2027</li>
+      <li>/tradefairs/anuga-with-switzerland-mumbai and /tradefairs/k-tradefair-with-switzerland-mumbai to /tradefair/list</li>
+    </ul>
+  </li>
+  <li>/llms.txt shows a blank page. Please serve a plain text file there (we will share the content).</li>
+</ul>
+
+<p>Once you finish, please reply with the list of points done. We will then submit the sitemap in Google Search Console and request indexing.</p>
+
+<p>The full list of all affected URLs is in the attached sheet (gsc_urls_checked_2026-11-30.csv).</p>
+
+<p>Thank you.</p>
