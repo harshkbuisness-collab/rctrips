@@ -12,9 +12,9 @@ def _ticket(expo, code, place, dest_code, dest_place, mid, stub_label, stub_big,
      f'<div style="flex:3 1 420px;padding:22px 24px">'
      f'<div style="display:flex;justify-content:space-between;align-items:center;color:{RED};font-weight:700;font-size:12px;letter-spacing:2px">RED CARPET TOURS • BUSINESS PASS<span style="color:{MUTED}">{expo.upper()}</span></div>'
      f'<div style="display:flex;align-items:center;justify-content:space-between;margin:18px 0">'
-     f'<div><div style="font-size:34px;font-weight:800;color:{INK};line-height:1">{code}</div><div style="color:{MUTED};font-size:13px">{place}</div></div>'
+     f'<div><div style="font-size:26px;font-weight:800;color:{INK};line-height:1.1">{code}</div><div style="color:{MUTED};font-size:13px">{place}</div></div>'
      f'<div style="flex:1;margin:0 18px;border-top:2px dashed {RED2};position:relative;text-align:center"><span style="position:relative;top:-14px;background:#fff;padding:0 8px;color:{RED}">{ic(PLANE,RED,26)}</span></div>'
-     f'<div style="text-align:right"><div style="font-size:34px;font-weight:800;color:{INK};line-height:1">{dest_code}</div><div style="color:{MUTED};font-size:13px">{dest_place}</div></div></div>'
+     f'<div style="text-align:right"><div style="font-size:26px;font-weight:800;color:{INK};line-height:1.1">{dest_code}</div><div style="color:{MUTED};font-size:13px">{dest_place}</div></div></div>'
      f'<div style="display:flex;flex-wrap:wrap;gap:22px">'
      + ''.join(f'<div><div style="font-size:11px;color:{MUTED};text-transform:uppercase;letter-spacing:1px">{l}</div><div style="font-weight:600;color:{INK}">{v}</div></div>' for l,v in mid)
      + f'</div></div>'
@@ -103,3 +103,5 @@ def flight_desc(city, airline, rows):
 def no_star(x):
     assert '★' not in x, 'star symbol not allowed'
     return x
+
+# NOTE 2026-11-30: owner wants full names, not airport codes, in the ticket. Pass code=city name, place=country (e.g. 'Delhi','India'), dest_code='Shanghai', dest_place='China'.
