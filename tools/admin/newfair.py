@@ -12,7 +12,8 @@ def create(f):
     t=S.get(B+'tradefair/list').text
     m=re.search(r'tradefair_update/(\d+)"[^<]*</a>',t)
     for r in re.findall(r'<tr.*?</tr>',t,re.S):
-        if re.search(r'>\s*\d+\.\s*%s\s*<'%re.escape(f['name']),html.unescape(r)) or ('>'+f['name']+'<') in r:
+        t=' '.join(html.unescape(re.sub(r'<[^>]+>',' ',r)).split())
+        if re.match(r'\d+\.\s+'+re.escape(f['name'])+r'\s+(Active|Inactive)\b',t):
             print('EXISTS',re.findall(r'tradefair_update/(\d+)',r)[:1]); return int(re.findall(r'tradefair_update/(\d+)',r)[0])
     data=[('name',f['name']),('category_name','1'),('subcategory_name','5'),('priority','3'),('industry_type',f['industry']),('location',f['venue']),('date',f['date']),('duration',f['dates']),('country',f['country']),('currency[]','INR'),('amount[]',f['amount']),('discount',''),('parent_name',f['slug']),('description',f['desc']),('faqs','<p><br></p>'),('terms_condition',''),('seo_description',f['seo']),('keywords',f['kw'])]
     fo=lambda p:(os.path.basename(p),open(p,'rb'),'image/jpeg')
