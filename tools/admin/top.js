@@ -1,0 +1,1 @@
+const {open}=require('./common');(async()=>{const {b,p}=await open();await p.goto('https://rctrips.com/admin/category/list',{waitUntil:'domcontentloaded'});console.log(await p.$$eval('table tbody tr',r=>r.slice(0,3).map(x=>x.children[1].innerText.trim()+' '+(x.querySelector('a[href*=package_update]')||{href:''}).href.split('/').pop())));await b.close();})();

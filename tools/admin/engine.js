@@ -7,7 +7,8 @@ const BASE='https://rctrips.com/admin/';
 (async()=>{ const {b,p}=await open(); const F='form[method=post] ';
   const set=async(n,v)=>{ if(v===undefined||v===null) return; await p.$eval(F+`[name="${n}"]`,(e,v)=>{e.value=v;},String(v)); };
   const submit=async()=>{ const btn=await p.$(F+'[type=submit], '+F+'button.btn-success, '+F+'button:not([type=button]):not(.add_field_button):not(.addRoomBtn):not(.remove-hotel-btn):not(.remove-room-btn)');
-    await Promise.all([p.waitForNavigation({waitUntil:'domcontentloaded',timeout:120000}).catch(e=>console.log('  nav',e.message)), btn.click()]); };
+    await Promise.all([p.waitForNavigation({waitUntil:'domcontentloaded',timeout:120000}).catch(e=>console.log('  nav',e.message)), btn.click()]);
+    if (/package_add|itinerary_add|flight\/add|hotels\/save/.test(p.url())) { const why=await p.evaluate(()=>{const f=document.querySelector('form[method=post]'); const bad=f?[...f.elements].filter(e=>e.name&&e.willValidate&&!e.checkValidity()).map(e=>e.name+': '+e.validationMessage):[]; const msg=[...document.querySelectorAll('.alert,.text-danger,.error,.invalid-feedback,.swal2-html-container')].map(x=>x.innerText.trim()).filter(Boolean); return {bad,msg:msg.slice(0,6)};}); console.log('  still on form:',JSON.stringify(why)); await p.screenshot({path:'/tmp/claude-0/-home-user-rctrips/dd2bc06e-f1c9-5694-9977-0d36eaa7aed5/scratchpad/form_fail.png',fullPage:true}).catch(()=>{}); } };
   const waitOpt=async(sel,test)=>{ for(let i=0;i<40;i++){ const v=await p.$eval(sel,(s,t)=>{const re=new RegExp(t,'i'); const o=[...s.options].find(o=>re.test(o.value)||re.test(o.text.trim())); return o?o.value:null;},test); if(v!==null) return v; await p.waitForTimeout(500);} throw new Error('no option '+test+' in '+sel); };
   const pkgList=async()=>{ await p.goto(BASE+'category/list',{waitUntil:'domcontentloaded'}); return p.$$eval('table tbody tr', r=>r.map(x=>({name:x.children[1].innerText.trim(), id:(x.querySelector('a[href*=package_update]')||{href:''}).href.split('/').pop()}))); };
 
@@ -21,7 +22,7 @@ const BASE='https://rctrips.com/admin/';
       await pick(p,F+'[name=subcategory_name]','International');
     }
     for (const k of ['package_name','industry_type','pax','price','discount','travel_date','check_out','duration','location','validity','parent_name','arrival_city','description','sdescription','seo_title','seo_sub_title','seo_description','seo_keywords']) await set(k,K[k]);
-    for (const k of ['departure_city','country','continent']) if (K[k]) await p.selectOption(F+`[name=${k}]`, K[k]);
+    for (const k of ['departure_city','country','continent']) if (K[k]) { if (k==='continent') { for (let w=0; w<20; w++) { if (await p.$eval(F+'[name=continent]',(e,v)=>[...e.options].some(o=>o.value===v),K[k]).catch(()=>false)) break; await p.waitForTimeout(300);} } const has=await p.$eval(F+`[name=${k}]`,(e,v)=>[...e.options].some(o=>o.value===v),K[k]).catch(()=>false); if (has) await p.selectOption(F+`[name=${k}]`, K[k]); else console.log('  skip '+k+'='+K[k]+' (option not in form)'); }
     for (const c of ['tour_manager','hotel','meals','transport','sightseeing','visa','flight','travel_insurance']) if (K.checks) { (K.checks.includes(c)) ? await p.check(F+`[name=${c}]`) : await p.uncheck(F+`[name=${c}]`); }
     if (K.banner) await p.setInputFiles(F+'[name=image]', K.banner);
     if (K.thumb) await p.setInputFiles(F+'[name=thumb_image]', K.thumb);
