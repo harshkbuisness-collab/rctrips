@@ -61,6 +61,7 @@ Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bred
 3. Upload hotel photos / banners / logos as soon as owner sends them.
 
 ## History (newest first)
+- 2026-12-01 — Owner-made illustrated banner set uploaded: Trade Fairs (packagetype 1), Honeymoon (packagetype 7), Domestic (subcategory 6 banner_image), International (subcategory 5 banner_image). MICE + Contact pages use hardcoded assets/slide/home_innerbanner2.svg (contact also bn6.jpg) — no admin field; need developer/cPanel. Files images/*-banner-2027.jpg.
 - 2026-12-01 — Inner page banners: .banner-header is fixed height 450px + background-size:cover, so make banners 1920x450 with content in centre 1300x400 safe zone, no border. Trade Fairs list banner now 1920x450 version.
 - 2026-12-01 — Trade Fairs list banner now = owner-made v3 (images/trade-fair-list-banner-2027.jpg). Owner prefers to make banners themselves from a prompt (colours #C1373B red, #D4A537 gold, #2B2B2B text, #FAF4F3 bg).
 - 2026-12-01 — Trade Fairs list page banner (/trade-fair/list) replaced: admin Package Type 1 (Business Tour) → update_banner field, /admin/packagetype/update/1. New design = world map + flight routes, no people, logo red #C1373B (source images/trade-fair-list-banner-2027.png). Rule: use logo red #C1373B, no people in banners.
