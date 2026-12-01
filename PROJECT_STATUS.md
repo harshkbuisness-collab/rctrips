@@ -61,6 +61,7 @@ Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bred
 3. Upload hotel photos / banners / logos as soon as owner sends them.
 
 ## History (newest first)
+- 2026-12-01 — Trade Fairs list page banner (/trade-fair/list) replaced: admin Package Type 1 (Business Tour) → update_banner field, /admin/packagetype/update/1. New design = world map + flight routes, no people, logo red #C1373B (source images/trade-fair-list-banner-2027.png). Rule: use logo red #C1373B, no people in banners.
 - 2026-11-30 — Developer SEO brief (docs/RC_Trips_SEO_Developer_Brief.docx, 12 fixes in 3 parts). Live check: none of the dev SEO fixes are done yet (sitemap 51 URLs, /blog loop, soft-404, http/www not redirected, llms.txt html, homepage no H1).
 - 2026-11-30 — Removed (set Inactive) Hotel Equipment Guangzhou 2026 (fair 114, pkg 1159) and Bearing Expo 2026 (fair 24, pkgs 112,1146,1147,1148) per owner. New mini-banners uploaded: APPP 31 (new design), Chinaplas 44 (official sharp SVG logo from chinaplasonline.com pasted by PIL — Codex blurs logos), Canton 70 (all 3 phases in one banner, logo pasted by PIL). Final files: images/final/. Tip: for logos, have Codex leave the logo area empty and paste the official logo with PIL.
 - 2026-11-30 — SIGN+LED mini-banner v3 uploaded to fair 120: official SIGN CHINA 2027 'Since 2003' logo (signchinashow.com header) + LED CHINA 2027 'Since 2005' (ledchina.com). Source: images/sign-led-china-2027-carousel-v3.png.
