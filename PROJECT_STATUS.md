@@ -30,7 +30,7 @@ Fair pages show one card per departure city; extra options live inside the city 
 | CAC Agrochem 2027 (35) | 1017 Del, 1015 Mum (+1164 Vietnam inside), 1018 Che, 1016 Ahd | |
 | Chinaplas 2027 (44) | 1169 Del 4N5D (+1166 5N6D, 1172 Macau), 1168 Mum (+1165 Shenzhen tour), 1170 Che+Canton, 1171 Ahd+KL | 1167 inactive (merged) |
 | Canton Fair China 2027 (70) | 1184 Del (+1189 Shenzhen, 1190 Macau), 1185 Mum, 1186 Che, 1188 Ahd | 1179-1183,1187 inactive (merged) |
-| Printing South China & Label Expo 2027 (47) | 1174 Del (+1177 HK), 1175 Mum, 1176 Che, 1178 Ahd+HK | |
+| Printing South China & Sino-Label 2027 (47) | 1174 Del (+1177 HK), 1175 Mum, 1176 Che, 1178 Ahd+HK | |
 | Gulfood 2027 (38) | 1173 land package | PDF has no cities |
 | WHX Dubai 2027 (111) | 1193 Del, 1194 Mum, 1195 Hyd (1196 Land inside each) | |
 | TIMTOS 2027 (119, new) | 1191 Del | Etihad/EVA logo = text placeholder |
@@ -61,6 +61,7 @@ Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bred
 3. Upload hotel photos / banners / logos as soon as owner sends them.
 
 ## History (newest first)
+- 2026-12-02 — Organizer request: fair 47 renamed 'Printing South China & Sino-Label 2027' (fair, packages 1174-1178, itineraries 394-398). Renaming changes slugs: fair slug now printing-south-china-sino-label-2027 (parent_name on fair + packages updated, 1177 keeps '-delhi' suffix), package slugs printing-south-china-sino-label-2027-from-*; option-block links fixed. Old URLs now empty. Pending: organizer logos (PSC&Sino-Label, Sino-Pack, PACKINNO) not yet received; Sino-Pack + PACKINNO listings to add.
 - 2026-12-01 — Updated from owner PDFs (SIGN_with_DPES_China_Feb_2027, CHINA_PLAS_Shenzhen_2027_R1.1): Chinaplas Ahmedabad+KL 1171 price 1,26,500→1,29,500 (also in the 'all packages' block on 1165-1172); SIGN/DPES 1192 trip dates 20–26 Feb 2027, LED China removed from SEO keywords. All other prices/dates already matched.
 - 2026-12-01 — Owner-made illustrated banner set uploaded: Trade Fairs (packagetype 1), Honeymoon (packagetype 7), Domestic (subcategory 6 banner_image), International (subcategory 5 banner_image). MICE + Contact pages use hardcoded assets/slide/home_innerbanner2.svg (contact also bn6.jpg) — no admin field; need developer/cPanel. Files images/*-banner-2027.jpg.
 - 2026-12-01 — Inner page banners: .banner-header is fixed height 450px + background-size:cover, so make banners 1920x450 with content in centre 1300x400 safe zone, no border. Trade Fairs list banner now 1920x450 version.
