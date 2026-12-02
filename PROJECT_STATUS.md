@@ -76,6 +76,7 @@ Wait for owner's next task; otherwise work Pending in order.
 - 2026-11-30 A: added `docs/HISTORY.md` (full log + decisions) and brochure text extracts.
 - 2026-11-30: status rewritten from latest handoff (duplicates resolved, fair/package IDs, pending list).
 - 2026-11-30: live SEO check of the developer items (results under Pending 5).
+- 2026-12-02: Canton Fair 2027 Meta-ads campaign assets pushed to `campaigns/canton-2027/` (landing page + Google Sheet/WhatsApp form, 18 final creatives with all 3 phases at ₹1,18,000, earlier versions, brochures). See its README for TODOs (landing page → 3 phases; developer hosting URL pending).
 - 2026-11-30 A: audited all 11 active fair logos (official marks OK). TF 120 card showed only DPES → rebuilt with official SIGN China + DPES marks (cropped from brochure cover, same file name `assets/logo/sign-china-dpes-china-2027-card.jpg`). Etihad logo on flight 384, EVA Air logo on flight 374. Added `tools/admin/flogo.js`. Hotel photo sites blocked (see Pending 1).
 
 - 2026-11-30 A: crawled 223 URLs (`tools/seo/crawl.py`), wrote `docs/seo/INDEX_AUDIT.md` with developer + admin fix lists.
