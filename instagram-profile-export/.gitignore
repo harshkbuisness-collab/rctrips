@@ -1,0 +1,5 @@
+session.txt
+cookies.txt
+exports/
+venv/
+__pycache__/

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram Profile Export</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1000px;margin:30px auto;padding:0 16px;color:#111}
+h1{font-size:1.6rem;margin-bottom:4px}.sub{color:#555;margin-top:0}
+input,button{font:inherit;padding:10px;border:1px solid #ccc;border-radius:8px}
+#url{flex:1;min-width:260px}.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}
+button{background:#111;color:#fff;cursor:pointer}button:disabled{opacity:.5}
+.box{background:#f6f6f6;padding:14px;border-radius:8px;margin:12px 0}
+.err{color:#b00}.ok{color:#070}
+details summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid #eee;padding:6px;text-align:left}th{background:#1F4E78;color:#fff;position:sticky;top:0}
+td.n{text-align:right}.cap{max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar{height:8px;background:#ddd;border-radius:4px;overflow:hidden}#fill{height:100%;width:0;background:#1F4E78}
+</style></head><body>
+<h1>Instagram Profile Export</h1>
+<p class="sub">Paste a profile link and get all posts and reels with views, likes and comments in Excel.</p>
+
+<div class="row">
+ <input id="url" placeholder="https://www.instagram.com/username/">
+ <input id="max" type="number" min="0" placeholder="Max posts (empty = all)" style="width:190px">
+ <button id="go">Get all posts</button>
+</div>
+
+<div class="box">
+ <details {{ '' if has_session else 'open' }}>
+  <summary>Instagram login (sessionid): <span id="sstate" class="{{ 'ok' if has_session else 'err' }}">{{ 'saved' if has_session else 'not added, you will only get the latest 12 posts' }}</span></summary>
+  <ol>
+   <li>Open Chrome and log in to instagram.com (a second/spare account is safest).</li>
+   <li>Press <b>F12</b>. Click the <b>Application</b> tab at the top (click <b>&raquo;</b> if you cannot see it).</li>
+   <li>On the left, open <b>Cookies</b> then click <b>https://www.instagram.com</b>.</li>
+   <li>Find the row named <b>sessionid</b>. Double-click its <b>Value</b>, press Ctrl+C.</li>
+   <li>Paste it below and click Save. It is stored only on your computer (session.txt). Never share it.</li>
+  </ol>
+  <div class="row"><input id="sid" type="password" placeholder="Paste sessionid here" style="flex:1"><button id="save">Save</button></div>
+ </details>
+</div>
+
+<div id="prog" class="box" hidden><div id="msg"></div><div id="bar"><div id="fill"></div></div></div>
+<div id="result"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=v=>v==null?'':Number(v).toLocaleString('en-IN');
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('save').onclick=async()=>{const r=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionid:$('sid').value})});
+ const j=await r.json();$('sstate').className=j.has_session?'ok':'err';$('sstate').textContent=j.has_session?'saved':'not added';$('sid').value='';};
+$('go').onclick=async()=>{
+ $('go').disabled=true;$('result').innerHTML='';$('prog').hidden=false;$('msg').className='';$('fill').style.width='0';
+ const r=await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('url').value,max_posts:$('max').value})});
+ const {job_id}=await r.json();
+ const t=setInterval(async()=>{
+  const j=await (await fetch('/api/status/'+job_id)).json();
+  $('msg').textContent=j.message;if(j.total)$('fill').style.width=Math.min(100,100*j.done/j.total)+'%';
+  if(j.status==='running')return;
+  clearInterval(t);$('go').disabled=false;
+  if(j.status==='error'){$('msg').className='err';return}
+  $('fill').style.width='100%';$('msg').className='ok';
+  const p=j.profile;
+  let h=`<div class="box"><b>@${esc(p.username)}</b> ${esc(p.full_name)} · ${fmt(p.followers)} followers · ${fmt(p.total_posts)} posts
+   <div class="row"><a href="/download/${encodeURIComponent(j.file)}"><button>Download Excel</button></a></div>
+   ${j.note?`<div class="err">${esc(j.note)}</div>`:''}</div>
+   <table><tr><th>#</th><th>Type</th><th>Link</th><th>Date</th><th>Views</th><th>Likes</th><th>Comments</th><th>Caption</th></tr>`;
+  j.posts.forEach((x,i)=>{h+=`<tr><td>${i+1}</td><td>${x.type}</td><td><a href="${x.url}" target="_blank">open</a></td><td>${x.date}</td>
+   <td class="n">${fmt(x.views)}</td><td class="n">${fmt(x.likes)}</td><td class="n">${fmt(x.comments)}</td><td class="cap" title="${esc(x.caption)}">${esc(x.caption)}</td></tr>`});
+  $('result').innerHTML=h+'</table>';
+ },1500);
+};
+</script></body></html>
