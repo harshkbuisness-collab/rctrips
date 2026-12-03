@@ -24,7 +24,7 @@ function body(fmt){return JSON.stringify({url:$('url').value,language:$('lang').
 function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
 $('go').onclick=async()=>{$('go').disabled=true;$('out').className='';$('out').textContent='Fetching audio and transcribing...';
  try{const r=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:body()});
-  const j=await r.json();if(!r.ok)throw new Error(j.error);last=j;
+  const raw=await r.text();let j;try{j=JSON.parse(raw)}catch{throw new Error('Server error '+r.status+': '+raw.slice(0,300))}if(!r.ok)throw new Error(j.error);last=j;
   $('out').textContent=j.text||'(no speech detected)';['copy','txt','srt'].forEach(i=>$(i).disabled=false)}
  catch(e){$('out').className='err';$('out').textContent=e.message}finally{$('go').disabled=false}};
 $('copy').onclick=()=>navigator.clipboard.writeText(last.text);
