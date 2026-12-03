@@ -51,40 +51,43 @@ def make(c,out):
     circle(sm,P(500),P(330),P(78),P(6),base=base)
     d=ImageDraw.Draw(base)
     # Red Carpet logo
-    rl=RED.resize((P(128),P(131)),Image.LANCZOS); base.paste(rl,(P(722),P(20)))
+    rl=RED.resize((P(148),P(152)),Image.LANCZOS); base.paste(rl,(P(706),P(14)))
     # fair logo
-    lg=Image.open(c['logo']).convert('RGBA'); lg=fit(lg,P(c.get('logo_w',250)),P(c.get('logo_h',80)))
-    base.alpha_composite(lg,(P(52),P(40)+(P(c.get('logo_h',80))-lg.height)//2))
-    y=P(40)+P(c.get('logo_h',80))+P(26)
-    d.text((P(54),y),c['dates'],font=F('Inter-SemiBold.otf',25),fill=(25,25,25)); y+=P(46)
-    fv=F('Inter-Medium.otf',21)
-    for ln in wrap(d,c['venue'],fv,P(395))[:3]: d.text((P(54),y),ln,font=fv,fill=(35,35,35)); y+=P(29)
+    lg=Image.open(c['logo']).convert('RGBA'); LW,LH=c.get('logo_w',250)*1.3,c.get('logo_h',80)*1.3
+    lg=fit(lg,P(LW),P(LH))
+    base.alpha_composite(lg,(P(50),P(28)+(P(LH)-lg.height)//2))
+    y=P(28)+P(LH)+P(20)
+    d.text((P(52),y),c['dates'],font=F('Inter-Bold.otf',32),fill=(25,25,25)); y+=P(50)
+    fv=F('Inter-Medium.otf',24)
+    for ln in wrap(d,c['venue'],fv,P(415))[:3]: d.text((P(52),y),ln,font=fv,fill=(35,35,35)); y+=P(31)
     # highlights strip
-    sx0,sy0,sx1,sy1=P(50),P(345),P(450),P(438)
-    d.rounded_rectangle([P(50),P(306),P(240),P(356)],P(18),fill=dark+(255,))
-    d.text((P(68),P(314)),'Package Highlights',font=F('Inter-SemiBold.otf',17),fill=hl)
+    sx0,sy0,sx1,sy1=P(40),P(350),P(470),P(446)
+    d.rounded_rectangle([P(40),P(306),P(262),P(362)],P(18),fill=dark+(255,))
+    d.text((P(58),P(313)),'Package Highlights',font=F('Inter-Bold.otf',20),fill=hl)
     d.rounded_rectangle([sx0,sy0,sx1,sy1],P(16),fill=acc+(255,))
-    items=c.get('items',[('','Flights'),('','Transport'),('','Hotel Stay'),('','Meals'),('','Sightseeing'),('','24x7 Support')])
+    items=c.get('items',[('','Flights'),('','Transport'),('','Hotel Stay'),('','Meals'),('','Sightseeing'),('','24x7'+chr(10)+'Support')])
     cw=(sx1-sx0)/len(items)
     for i,(ic,lb) in enumerate(items):
         cx=sx0+cw*i+cw/2
-        f1=fa(21); tw=d.textlength(ic,font=f1); d.text((cx-tw/2,sy0+P(16)),ic,font=f1,fill='white')
-        f2=F('Inter-SemiBold.otf',8.6); tw=d.textlength(lb,font=f2); d.text((cx-tw/2,sy0+P(60)),lb,font=f2,fill='white')
+        f1=fa(29); tw=d.textlength(ic,font=f1); d.text((cx-tw/2,sy0+P(12)),ic,font=f1,fill='white')
+        f2=F('Inter-Bold.otf',10.8); lines=lb.split(chr(10))
+        for k,l2 in enumerate(lines):
+            tw=d.textlength(l2,font=f2); d.text((cx-tw/2,sy0+P(56 if len(lines)==1 else 50)+k*P(14)),l2,font=f2,fill='white')
         if i: d.line([(sx0+cw*i,sy0+P(16)),(sx0+cw*i,sy1-P(16))],fill=(255,255,255,140),width=P(1))
     # BOOK NOW badge
-    bx,by,br=P(800),P(400),P(56)
+    bx,by,br=P(800),P(392),P(64)
     sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).ellipse([bx-br,by-br+P(5),bx+br,by+br+P(5)],fill=(0,0,0,100)); sh=sh.filter(ImageFilter.GaussianBlur(P(6))); base.alpha_composite(sh)
     d=ImageDraw.Draw(base); d.ellipse([bx-br,by-br,bx+br,by+br],fill=(255,255,255,255)); d.ellipse([bx-br+P(5),by-br+P(5),bx+br-P(5),by+br-P(5)],fill=acc+(255,))
-    t=Image.new('RGBA',(2*br,2*br),(0,0,0,0)); td=ImageDraw.Draw(t); fb=F('Inter-Black.otf',24)
+    t=Image.new('RGBA',(2*br,2*br),(0,0,0,0)); td=ImageDraw.Draw(t); fb=F('Inter-Black.otf',28)
     for j,s in enumerate(('BOOK','NOW')):
-        tw=td.textlength(s,font=fb); td.text((br-tw/2,br-P(30)+j*P(28)),s,font=fb,fill='white')
+        tw=td.textlength(s,font=fb); td.text((br-tw/2,br-P(35)+j*P(32)),s,font=fb,fill='white')
     t=t.rotate(14,resample=Image.BICUBIC); base.alpha_composite(t,(bx-br,by-br))
     # bottom bar
-    d=ImageDraw.Draw(base); d.rectangle([0,P(458),W,H],fill=dark+(255,))
-    r=fit(RCW,P(115),P(36)); base.alpha_composite(r,(P(28),P(482)-r.height//2))
-    fb=F('Inter-Bold.otf',17); fi=fa(15)
-    for x,ic,txt in ((P(178),'','+91 72900 12474'),(P(385),'','info@rctrips.com'),(P(620),'','www.rctrips.com')):
-        d.text((x,P(472)),ic,font=fi,fill='white'); d.text((x+P(28),P(470)),txt,font=fb,fill='white')
+    d=ImageDraw.Draw(base); d.rectangle([0,P(454),W,H],fill=dark+(255,))
+    r=fit(RCW,P(140),P(40)); base.alpha_composite(r,(P(22),P(480)-r.height//2))
+    fb=F('Inter-Bold.otf',20); fi=fa(18)
+    for x,ic,txt in ((P(188),'','+91 72900 12474'),(P(412),'','info@rctrips.com'),(P(648),'','www.rctrips.com')):
+        d.text((x,P(469)),ic,font=fi,fill='white'); d.text((x+P(28),P(466)),txt,font=fb,fill='white')
     base.convert('RGB').save(out,quality=92)
 if __name__=='__main__':
     cfg=json.load(open(sys.argv[1]))

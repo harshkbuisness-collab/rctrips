@@ -6,7 +6,8 @@
   "venue": "National Exhibition & Convention Center (NECC), Shanghai",
   "accent": "#E8730C",
   "dark": "#5a2a00",
-  "photo": "ph/appp.png"
+  "photo": "ph/appp.png",
+  "logo_h": 75
  },
  {
   "id": "cac-agrochem-2027",
@@ -16,7 +17,8 @@
   "accent": "#1E7A1E",
   "dark": "#0d3d12",
   "photo": "ph/cac.png",
-  "logo_w": 220
+  "logo_w": 220,
+  "logo_h": 75
  },
  {
   "id": "chinaplas-2027",
@@ -37,7 +39,7 @@
   "accent": "#B1252B",
   "dark": "#4d0d10",
   "photo": "ph/canton1.png",
-  "logo_h": 100
+  "logo_h": 75
  },
  {
   "id": "canton-fair-2027-phase-2",
@@ -47,7 +49,7 @@
   "accent": "#B1252B",
   "dark": "#4d0d10",
   "photo": "ph/canton2.png",
-  "logo_h": 100
+  "logo_h": 75
  },
  {
   "id": "printing-south-china-2027",
@@ -57,7 +59,8 @@
   "accent": "#5B2C83",
   "dark": "#24103a",
   "photo": "ph/psc.png",
-  "logo_w": 290
+  "logo_w": 290,
+  "logo_h": 75
  },
  {
   "id": "gulfood-2027",
@@ -90,9 +93,10 @@
    ],
    [
     "\uf590",
-    "24x7 Support"
+    "24x7\nSupport"
    ]
-  ]
+  ],
+  "logo_h": 75
  },
  {
   "id": "whx-dubai-2027",
@@ -102,7 +106,8 @@
   "accent": "#0F6E5A",
   "dark": "#06302a",
   "photo": "ph/whx.png",
-  "logo_w": 330
+  "logo_w": 330,
+  "logo_h": 75
  },
  {
   "id": "timtos-2027",
@@ -114,7 +119,7 @@
   "hl": "#F2C200",
   "photo": "ph/timtos.png",
   "logo_w": 200,
-  "logo_h": 95
+  "logo_h": 75
  },
  {
   "id": "sign-china-dpes-china-2027",
@@ -124,7 +129,7 @@
   "accent": "#D7191F",
   "dark": "#4d0a0c",
   "photo": "ph/sign.png",
-  "logo_h": 90
+  "logo_h": 75
  },
  {
   "id": "gifa-2027",
@@ -135,7 +140,7 @@
   "dark": "#04121f",
   "photo": "ph/gifa.png",
   "logo_w": 280,
-  "logo_h": 80
+  "logo_h": 75
  },
  {
   "id": "achema-2027",
@@ -146,7 +151,7 @@
   "dark": "#002a45",
   "photo": "ph/achema.png",
   "logo_w": 200,
-  "logo_h": 90,
+  "logo_h": 75,
   "items": [
    [
     "\uf145",
@@ -170,7 +175,7 @@
    ],
    [
     "\uf590",
-    "24x7 Support"
+    "24x7\nSupport"
    ]
   ]
  }
