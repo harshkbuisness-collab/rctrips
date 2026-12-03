@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram Reel Transcript</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;color:#111}
+h1{font-size:1.6rem}input,select,button{font:inherit;padding:10px;border:1px solid #ccc;border-radius:8px}
+#url{width:100%;box-sizing:border-box}.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}
+button{background:#111;color:#fff;cursor:pointer}button:disabled{opacity:.5}
+#out{white-space:pre-wrap;background:#f6f6f6;padding:16px;border-radius:8px;min-height:120px}
+.err{color:#b00}
+</style></head><body>
+<h1>Instagram Reel Transcript</h1>
+<input id="url" placeholder="Paste Instagram Reel URL here...">
+<div class="row">
+<select id="lang"><option value="">Auto-detect language</option><option value="en">English</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option></select>
+<label><input type="checkbox" id="tr"> Translate to English</label>
+<button id="go">Transcribe</button>
+</div>
+<div class="row"><button id="copy" disabled>Copy</button><button id="txt" disabled>Download .txt</button><button id="srt" disabled>Download .srt</button></div>
+<div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);let last=null;
+function body(fmt){return JSON.stringify({url:$('url').value,language:$('lang').value,translate:$('tr').checked,format:fmt})}
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
+$('go').onclick=async()=>{$('go').disabled=true;$('out').className='';$('out').textContent='Fetching audio and transcribing...';
+ try{const r=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:body()});
+  const j=await r.json();if(!r.ok)throw new Error(j.error);last=j;
+  $('out').textContent=j.text||'(no speech detected)';['copy','txt','srt'].forEach(i=>$(i).disabled=false)}
+ catch(e){$('out').className='err';$('out').textContent=e.message}finally{$('go').disabled=false}};
+$('copy').onclick=()=>navigator.clipboard.writeText(last.text);
+$('txt').onclick=()=>dl(last.id+'.txt',last.text);
+$('srt').onclick=async()=>{const r=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:body('srt')});dl(last.id+'.srt',await r.text())};
+</script></body></html>
