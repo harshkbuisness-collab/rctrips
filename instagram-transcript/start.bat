@@ -7,6 +7,6 @@ if not exist venv\Scripts\python.exe (
   venv\Scripts\python -m pip install -r requirements.txt
   if errorlevel 1 ( echo Setup failed. Send a screenshot of this window. & pause & exit /b )
 )
-echo Starting... your browser will open. Keep this window open while you use the tool.
+echo Starting... then open http://localhost:5000 in your browser. Keep this window open while you use the tool.
 venv\Scripts\python app.py
 pause
