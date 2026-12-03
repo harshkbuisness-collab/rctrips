@@ -1,0 +1,177 @@
+[
+ {
+  "id": "appp-expo-2027",
+  "logo": "lg/appp.png",
+  "dates": "3 \u2013 6 March, 2027",
+  "venue": "National Exhibition & Convention Center (NECC), Shanghai",
+  "accent": "#E8730C",
+  "dark": "#5a2a00",
+  "photo": "ph/appp.png"
+ },
+ {
+  "id": "cac-agrochem-2027",
+  "logo": "lg/cac.png",
+  "dates": "24 \u2013 26 March, 2027",
+  "venue": "National Exhibition & Convention Center, Shanghai",
+  "accent": "#1E7A1E",
+  "dark": "#0d3d12",
+  "photo": "ph/cac.png",
+  "logo_w": 220
+ },
+ {
+  "id": "chinaplas-2027",
+  "logo": "lg/chinaplas.png",
+  "dates": "13 \u2013 16 April, 2027",
+  "venue": "Shenzhen World Exhibition & Convention Center (Bao'an), Shenzhen",
+  "accent": "#C8102E",
+  "dark": "#4a0610",
+  "photo": "ph/chinaplas.png",
+  "logo_w": 330,
+  "logo_h": 50
+ },
+ {
+  "id": "canton-fair-2027-phase-1",
+  "logo": "lg/canton1.png",
+  "dates": "15 \u2013 19 April, 2027",
+  "venue": "China Import & Export Fair Complex (Pazhou), Guangzhou",
+  "accent": "#B1252B",
+  "dark": "#4d0d10",
+  "photo": "ph/canton1.png",
+  "logo_h": 100
+ },
+ {
+  "id": "canton-fair-2027-phase-2",
+  "logo": "lg/canton2.png",
+  "dates": "23 \u2013 27 April, 2027",
+  "venue": "China Import & Export Fair Complex (Pazhou), Guangzhou",
+  "accent": "#B1252B",
+  "dark": "#4d0d10",
+  "photo": "ph/canton2.png",
+  "logo_h": 100
+ },
+ {
+  "id": "printing-south-china-2027",
+  "logo": "lg/psc.png",
+  "dates": "4 \u2013 6 March, 2027",
+  "venue": "China Import & Export Fair Complex (Pazhou), Guangzhou",
+  "accent": "#5B2C83",
+  "dark": "#24103a",
+  "photo": "ph/psc.png",
+  "logo_w": 290
+ },
+ {
+  "id": "gulfood-2027",
+  "logo": "lg/gulfood.png",
+  "dates": "15 \u2013 19 March, 2027",
+  "venue": "Dubai World Trade Centre (DWTC) & Dubai Exhibition Centre, Dubai",
+  "accent": "#A6192E",
+  "dark": "#2b0a0f",
+  "photo": "ph/gulfood.png",
+  "items": [
+   [
+    "\uf145",
+    "Fair Entry"
+   ],
+   [
+    "\uf207",
+    "Transport"
+   ],
+   [
+    "\uf594",
+    "Hotel Stay"
+   ],
+   [
+    "\uf2e7",
+    "Meals"
+   ],
+   [
+    "\uf1e5",
+    "Sightseeing"
+   ],
+   [
+    "\uf590",
+    "24x7 Support"
+   ]
+  ]
+ },
+ {
+  "id": "whx-dubai-2027",
+  "logo": "lg/whx.png",
+  "dates": "25 \u2013 28 January, 2027",
+  "venue": "Expo City Dubai & Dubai World Trade Centre (DWTC)",
+  "accent": "#0F6E5A",
+  "dark": "#06302a",
+  "photo": "ph/whx.png",
+  "logo_w": 330
+ },
+ {
+  "id": "timtos-2027",
+  "logo": "lg/timtos.png",
+  "dates": "2 \u2013 6 March, 2027",
+  "venue": "Taipei Nangang Exhibition Center, Halls 1 & 2, Taipei",
+  "accent": "#2B2B2B",
+  "dark": "#111111",
+  "hl": "#F2C200",
+  "photo": "ph/timtos.png",
+  "logo_w": 200,
+  "logo_h": 95
+ },
+ {
+  "id": "sign-china-dpes-china-2027",
+  "logo": "lg/sign.png",
+  "dates": "21 \u2013 27 February, 2027",
+  "venue": "Shenzhen Convention & Exhibition Center | Canton Fair Complex, Guangzhou",
+  "accent": "#D7191F",
+  "dark": "#4d0a0c",
+  "photo": "ph/sign.png",
+  "logo_h": 90
+ },
+ {
+  "id": "gifa-2027",
+  "logo": "lg/gifa.png",
+  "dates": "21 \u2013 25 June, 2027",
+  "venue": "Messe D\u00fcsseldorf, Germany",
+  "accent": "#0B2A4A",
+  "dark": "#04121f",
+  "photo": "ph/gifa.png",
+  "logo_w": 280,
+  "logo_h": 80
+ },
+ {
+  "id": "achema-2027",
+  "logo": "lg/achema.png",
+  "dates": "14 \u2013 18 June, 2027",
+  "venue": "Messe Frankfurt, Frankfurt, Germany",
+  "accent": "#00609C",
+  "dark": "#002a45",
+  "photo": "ph/achema.png",
+  "logo_w": 200,
+  "logo_h": 90,
+  "items": [
+   [
+    "\uf145",
+    "Fair Entry"
+   ],
+   [
+    "\uf207",
+    "Transport"
+   ],
+   [
+    "\uf594",
+    "Hotel Stay"
+   ],
+   [
+    "\uf2e7",
+    "Meals"
+   ],
+   [
+    "\uf1e5",
+    "Sightseeing"
+   ],
+   [
+    "\uf590",
+    "24x7 Support"
+   ]
+  ]
+ }
+]
