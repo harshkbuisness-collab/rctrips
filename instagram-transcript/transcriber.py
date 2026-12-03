@@ -9,12 +9,13 @@ from faster_whisper import WhisperModel
 
 IG_URL = re.compile(r"^https?://(www\.)?instagram\.com/(reel|reels|p|tv)/[\w-]+", re.I)
 MODEL_SIZE = os.getenv("WHISPER_MODEL", "small")  # tiny/base/small/medium/large-v3
+DEVICE = os.getenv("WHISPER_DEVICE", "cpu")  # "cuda" only if NVIDIA CUDA 12 + cuDNN are installed
 COOKIES = os.getenv("IG_COOKIES")  # optional cookies.txt for private/rate-limited reels
 
 
 @lru_cache(maxsize=1)
-def get_model():
-    return WhisperModel(MODEL_SIZE, device="auto", compute_type="int8")
+def get_model(device: str = DEVICE):
+    return WhisperModel(MODEL_SIZE, device=device, compute_type="int8")
 
 
 def download_audio(url: str, outdir: str) -> tuple[str, dict]:
@@ -37,9 +38,15 @@ def download_audio(url: str, outdir: str) -> tuple[str, dict]:
 
 
 def transcribe_file(path: str, language: str | None = None, translate: bool = False) -> dict:
-    segments, info = get_model().transcribe(
-        path, language=language or None, task="translate" if translate else "transcribe", vad_filter=True
-    )
+    kwargs = dict(language=language or None, task="translate" if translate else "transcribe", vad_filter=True)
+    try:
+        segments, info = get_model().transcribe(path, **kwargs)
+        segments = list(segments)
+    except RuntimeError as e:  # GPU libraries missing -> fall back to CPU
+        if not any(k in str(e).lower() for k in ("cublas", "cudnn", "cuda")):
+            raise
+        segments, info = get_model("cpu").transcribe(path, **kwargs)
+        segments = list(segments)
     segs = [{"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip()} for s in segments]
     return {"language": info.language, "text": " ".join(s["text"] for s in segs), "segments": segs}
 
