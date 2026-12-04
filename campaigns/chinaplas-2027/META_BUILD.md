@@ -20,7 +20,24 @@ Cities: Ahmedabad 40, Surat, Rajkot, Mumbai 40, Ludhiana, Chennai 40, Coimbatore
 - Flyer5 Pain: 351c92440961b0e7a5b9717ff12bdc31
 - Flyer6 Package Venue: def817283fcfe10097cf29793ed5002f
 
+## Lead form
+Form ID 2345170106325295 (owner created in Ads Manager, 6 questions: city, package, travellers, business, booking timeline, passport).
+
+## Creatives (all Advantage+ creative enhancements OPT_OUT, AI disclosure left blank per owner)
+| Creative | ID | CTA |
+|---|---|---|
+| Pain / Going To (Flyer5) | 1137264982552666 | Get quote |
+| Offer / Complete Package (Flyer4) | 1133893415928935 | Book travel |
+| Combo / 2 Fairs 1 Trip (Flyer3) | 2770471950017543 | Get quote |
+| Proof / Champion Agency (Flyer2) | 1132640576219683 | Sign up |
+| Extension / Business Then Explore (Flyer1) | 4351409441838004 | Get quote |
+
+## Ads (draft)
+- Ad set 1 Broad: 120251485108110633 Pain, 120251485108670633 Offer, 120251485108880633 Combo, 120251485109140633 Proof
+- Ad set 2 Interest: 120251485109410633 Pain, 120251485110420633 Offer, 120251485110690633 Combo, 120251485111180633 Proof
+- Ad set 3 RT: 120251485111380633 Offer, 120251485111700633 Extension
+
 ## Pending
-- Instant form: MCP cannot create lead forms. Owner creates "RC | CP27 | Lead Form | Higher Intent" in Ads Manager (spec: ad-pack plan section 5, privacy URL https://rctrips.com/legal/privacypolicy) and shares the form ID. Then ads + creatives get created (copy from plan section 6).
+- Owner approval to publish. On publish: keep Ad set 3 (RT) PAUSED until Day 8.
 - Plastics-specific interests (Plastic, Injection moulding, Polymer, Packaging): add in Ads Manager to ad set 2 (no targeting-search tool here).
 - Carousel card 3 not made.
