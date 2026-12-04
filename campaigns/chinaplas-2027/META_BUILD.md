@@ -1,6 +1,6 @@
 # CHINAPLAS 2027 – Meta build status (ad account 1556926605150418)
 
-Built 2026-12-04, all in Ads Manager **DRAFT** (nothing live, nothing spending).
+Built and published 2026-12-04.
 
 | Object | ID | Notes |
 |---|---|---|
@@ -38,6 +38,6 @@ Form ID 2345170106325295 (owner created in Ads Manager, 6 questions: city, packa
 - Ad set 3 RT: 120251485111380633 Offer, 120251485111700633 Extension
 
 ## Pending
-- Owner approval to publish. On publish: keep Ad set 3 (RT) PAUSED until Day 8.
+- PUBLISHED 2026-12-04 (owner said "A publish kar do"). Ad sets 1+2 ACTIVE (₹750 each), Ad set 3 RT PAUSED until Day 8 (~12 Dec): then lower 1+2 to ₹650 and activate RT ₹200. No edits Days 1-7.
 - Plastics-specific interests (Plastic, Injection moulding, Polymer, Packaging): add in Ads Manager to ad set 2 (no targeting-search tool here).
 - Carousel card 3 not made.
