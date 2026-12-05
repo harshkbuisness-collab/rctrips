@@ -61,6 +61,7 @@ Official-site hotel photos done: Days Inn Guangzhou, Novotel Baoshan, Hotel Bred
 3. Upload hotel photos / banners / logos as soon as owner sends them.
 
 ## History (newest first)
+- 2026-12-05 — Carousel banners re-done with space above/below text: Codex outpaint (original at ~85% centred, background extended), 1500x500, rounded corners, WebP: images/carousel-padded/*-slide.webp, uploaded to all 15 fairs (scratchpad round/cxrun.sh prompt).
 - 2026-12-05 — Homepage carousel (fair thumb_image = "Homepage mini-banner", 15 fairs) now rounded corners: same images, radius 2.2% baked in as transparent WebP (images/carousel-round/, old URLs in orig_urls.json). New carousel banners: run same rounding before upload (tools/admin/tfthumb.py <fid> file.webp). Cleaner alternative for developer: CSS .tfb27-banner-image{border-radius:24px}.
 - 2026-12-05 — Fair cards with EUR+INR amounts showed decimals (site converts EUR). Set Achema 69 = INR 115000, ITMA 118 = INR 135000 (single INR, rounded). Rule: fair amount[] always single round INR. Other EUR fairs (14 CPhI Milan, 19 Glasstec, 76 Automechanika) are old/not shown on homepage.
 - 2026-12-05 — Chinaplas fair 44 banner replaced with ITMA-style banner (Codex art, no people + official Chinaplas logo): images/chinaplas-2027-banner-new.jpg. Old: assets/banner/CHINAPLAS 2027 Trade Fair Banner.jpg. Dates verified on chinaplasonline.com: 13–16 Apr 2027, Shenzhen World Exhibition & Convention Center (Bao'An) — site text correct; old banner (20–23 Apr) was wrong.
