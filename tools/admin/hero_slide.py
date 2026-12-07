@@ -4,14 +4,16 @@ from PIL import Image,ImageDraw,ImageFilter
 import numpy as np
 from banner_logo_comp import load_logo,f
 W,H=1550,630; RED=(193,55,59); DK=(31,41,55); GR=(100,116,139)
-def make(art,crop,logo,lw,title,dates,place,line,price,out,accent=RED):
+def make(art,crop,logo,lw,title,dates,place,line,price,out,accent=RED,lh=140):
     im=Image.new('RGB',(W,H),'white')
     a=Image.open(art).convert('RGB').crop(crop); aw=860; a=a.resize((aw,H),Image.LANCZOS)
     m=np.ones((H,aw),'float32'); fw=300; m[:,:fw]=np.linspace(0,1,fw)[None,:]**1.6
     im.paste(a,(W-aw,0),Image.fromarray((m*255).astype('uint8')))
     d=ImageDraw.Draw(im); x=80
-    lg=load_logo(logo); A=np.array(lg); A[...,3]=np.where(A[...,:3].min(2)>225,0,A[...,3]); lg=Image.fromarray(A); s=lw/lg.width; lg=lg.resize((lw,round(lg.height*s)),Image.LANCZOS); y0=50 if len(dates)>2 else 70; im.paste(lg,(x,y0),lg); y=y0+lg.height+22
-    d.text((x,y),title,font=f('Inter-Black.otf',58),fill=DK); y+=84
+    lg=load_logo(logo); A=np.array(lg); A[...,3]=np.where(A[...,:3].min(2)>225,0,A[...,3]); lg=Image.fromarray(A); s=min(lw/lg.width,lh/lg.height); lg=lg.resize((round(lg.width*s),round(lg.height*s)),Image.LANCZOS); n=len(dates); blk=lg.height+22+84+n*(48 if n>2 else 52)+(44 if n>2 else 50)+(48 if n>2 else 52)+56; y0=max(40,int((586-blk)/2)); im.paste(lg,(x,y0),lg); y=y0+lg.height+22
+    ts=58
+    while d.textlength(title,font=f('Inter-Black.otf',ts))>620: ts-=2
+    d.text((x,y+(58-ts)//2),title,font=f('Inter-Black.otf',ts),fill=DK); y+=84
     for lab,val in dates:
         d.rounded_rectangle([x,y,x+118,y+40],8,fill=accent); d.text((x+59,y+20),lab,font=f('Inter-Bold.otf',20),fill='white',anchor='mm')
         d.text((x+134,y+20),val,font=f('Inter-SemiBold.otf',28),fill=DK,anchor='lm'); y+=(48 if len(dates)>2 else 52)
