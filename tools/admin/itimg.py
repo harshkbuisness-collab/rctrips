@@ -1,7 +1,7 @@
 import sys,os,re,json; sys.path.insert(0,os.path.dirname(__file__))
 from rc import *
 S=sess(); SPD='/tmp/claude-0/-home-user/36413d30-39e8-58e9-935b-f68711ce968e/scratchpad/'
-FID={**{p:31 for p in [1160,1161,1162,1163]},**{p:35 for p in [1015,1016,1017,1018,1164]},**{p:44 for p in [1165,1166,1168,1169,1170,1171,1172]},**{p:70 for p in [1184,1185,1186,1188,1189,1190]},1173:38,**{p:47 for p in [1174,1175,1176,1177,1178]},1191:119,1192:120,**{p:111 for p in [1193,1194,1195,1196]}}
+FID={**{p:31 for p in [1160,1161,1162,1163]},**{p:35 for p in [1015,1016,1017,1018,1164]},**{p:44 for p in [1165,1166,1168,1169,1170,1171,1172,1220,1221]},**{p:70 for p in [1184,1185,1186,1188,1189,1190]},1173:38,**{p:47 for p in [1174,1175,1176,1177,1178]},1191:119,1192:120,**{p:111 for p in [1193,1194,1195,1196]}}
 def run(pid,iid,keys,fid=None):
     q,t=form(S,f'itinerary/itinerary_update/{iid}')
     nd=sum(1 for k,v in q.f if k=='day[]')

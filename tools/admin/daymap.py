@@ -3,7 +3,7 @@ from rc import *
 from regroup import itin_id
 S=sess()
 IND={**{p:'printing' for p in [1160,1161,1162,1163,1174,1175,1176,1177,1178]},**{p:'agro' for p in [1015,1016,1017,1018,1164]},
- **{p:'plastics' for p in [1165,1166,1168,1169,1170,1171,1172]},**{p:'electronics' for p in [1184,1185,1186,1188,1189,1190]},
+ **{p:'plastics' for p in [1165,1166,1168,1169,1170,1171,1172,1220,1221]},**{p:'electronics' for p in [1184,1185,1186,1188,1189,1190]},
  1173:'food',1191:'machine',1192:'sign',**{p:'health' for p in [1193,1194,1195,1196]}}
 CITY=[('macau to shenzhen','it-coach'),('macau to guangzhou','it-coach'),('huangpu','it-city-shanghai'),('mekong','it-city-hcmc'),('cu chi','it-city-hcmc'),('pearl river','it-pearl-river-cruise'),('huaqiangbei','it-shenzhen-market'),('market tour','it-shenzhen-market'),('macau','it-city-macau'),('kuala','it-city-kl'),('vietnam','it-city-hcmc'),('ho chi minh','it-city-hcmc'),('saigon','it-city-hcmc'),('taipei 101','it-city-taipei'),('hong kong city','it-city-hongkong'),('hongkong city','it-city-hongkong'),('shenzhen city','it-city-shenzhen'),('dubai city','it-city-dubai'),('kuala lumpur city','it-city-kl'),('ho chi minh city tour','it-city-hcmc'),('shanghai city','it-city-shanghai')]
 def classify(pid,days):
