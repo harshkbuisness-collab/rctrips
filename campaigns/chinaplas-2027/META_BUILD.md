@@ -41,3 +41,7 @@ Form ID 2345170106325295 (owner created in Ads Manager, 6 questions: city, packa
 - PUBLISHED 2026-12-04 (owner said "A publish kar do"). Ad sets 1+2 ACTIVE (₹750 each), Ad set 3 RT PAUSED until Day 8 (~12 Dec): then lower 1+2 to ₹650 and activate RT ₹200. No edits Days 1-7.
 - Plastics-specific interests (Plastic, Injection moulding, Polymer, Packaging): add in Ads Manager to ad set 2 (no targeting-search tool here).
 - Carousel card 3 not made.
+
+## 2026-12-11: Flyer 3 date fix
+Canton Fair Phase 1 on Flyer 3 changed "15 to 17 April" -> "15 to 19 April" (owner request). New image hash c348d4c0993e58887efdf2536726f7e2, creative 4807642646182248.
+New ads: 120251598391160633 (Broad), 120251598391230633 (Interest). Old Combo ads 120251485108880633 + 120251485110690633 PAUSED.
