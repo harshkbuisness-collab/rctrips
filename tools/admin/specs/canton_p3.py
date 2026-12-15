@@ -1,0 +1,47 @@
+"""Canton Fair 2027 Phase 3 (1-5 May 2027) from owner PDF Canton_Fair_Apr_2027_Phase_3_Package:
+P1 Delhi CX/CZ 4N5D ₹1,17,000 (single 22,000); P2 Delhi & Chennai SQ 5N6D ₹1,22,000 (single 26,000, Zhongda Fabric Market)."""
+import sys; sys.path.insert(0,'/tmp/claude-0/-home-user/36413d30-39e8-58e9-935b-f68711ce968e/scratchpad/bin')
+from gen import *
+SP='/tmp/claude-0/-home-user/36413d30-39e8-58e9-935b-f68711ce968e/scratchpad/'; U=SP+'img/cf/use/'; PU=SP+'img/psc/use/'; L=SP+'img/logo/'; I=SP+'itj/'
+FAIR=dict(id=70,name='Canton Fair China 2027',slug='canton-fair-china-2027',industry='Textiles, Garments, Shoes, Bags, Food, Medical Devices, Toys & Office Supplies',venue='China Import and Export Fair Complex (Pazhou), Guangzhou',dates='01 - 05 May 2027 (Phase 3)',country='China',city='Guangzhou')
+intro='<strong style="color:#111">CANTON FAIR 2027 – PHASE 3</strong>, the 141st China Import and Export Fair, will be held from <strong style="color:#111">1 – 5 May 2027</strong> at the <strong style="color:#111">China Import and Export Fair Complex (Pazhou), Guangzhou</strong>. Phase 3 showcases home textiles, garments, shoes, bags, food, medicines & medical devices, toys, kids\' wear and office supplies – the platform to explore new products, connect with Chinese manufacturers and negotiate competitive prices.'
+DET=[('Edition','141st Canton Fair – Phase 3'),('Dates','1 – 5 May 2027'),('Days','Saturday – Wednesday'),('Venue','China Import and Export Fair Complex (Pazhou)'),('Location','Guangzhou, China'),('Since','1957')]
+FOC=['Home textiles, carpets & tapestries, textile raw materials & fabrics','Men & women\'s clothing, sportswear, underwear & kids\' wear','Shoes, cases & bags, fashion accessories, furs & leather','Food, medicines, health products & medical devices','Toys, baby & maternity products, pet products & food','Office supplies, toiletries, personal care, sports & travel products']
+FACTS=facts([('Edition','141st China Import and Export Fair (Canton Fair)'),('Venue','China Import and Export Fair Complex (Pazhou), Guangzhou'),('Phase 3 – 1 to 5 May 2027','Home Textiles, Carpets & Tapestries, Garments, Underwear, Sports & Casual Wear, Furs, Leather & Down, Fashion Accessories, Textile Raw Materials & Fabrics, Shoes, Cases & Bags, Food, Sports, Travel & Recreation Products, Medicines, Health Products & Medical Devices, Pet Products & Food, Toiletries, Personal Care, Office Supplies, Toys, Kids\' Wear, Baby & Maternity Products'),('Phase 1 – 15 to 19 April 2027','Consumer Electronics, Household Electrical Appliances, Lighting, Hardware & Tools'),('Phase 2 – 23 to 27 April 2027','Ceramics, Household Items, Gifts, Home Decor, Building Materials & Furniture'),('Bonus','Exclusive B2B buyer–seller meetings for Indian delegates with a complimentary networking dinner')])
+VISA='Passport clear scan copy with at least 6 months validity//Passport size current clear visible photo//144 hour Visa charges are included//Pre-Arrival Registration (PAR) for Hong Kong is mandatory for eligible Indian passport holders before travelling to Hong Kong'
+EXC='\r\n'.join(["Optional Activities: Any activities or excursions not mentioned in the inclusions are not covered by the package.","Personal Expenses: Items of a personal nature such as laundry, souvenirs, phone calls, and minibar charges are not included.","Additional Travel Insurance Cost depending upon the age of the traveler ie 55 years and above.","Visa Services: Courier charges & express visa charges are not included.","GST @ 05 % will be payable on total package cost.","TCS @ 02 % will be payable on total package cost.","Tips to Guide 25 USD.","Any increase in visa & insurance charges."])
+DI_DESC=hotel_desc('88 Yunxiao Road, Baiyun District, Guangzhou, Guangdong 510403 (Phone: +86-20-86638838)','Comfortable rooms close to Baiyun International Airport and the Zhu River','24-hour front desk, bar, business centre, buffet breakfast, high-speed internet, meeting room, restaurant','Pazhou Complex (Canton Fair) 30 min, Guangzhou Baiyun Airport (CAN) 35 min, Hong Kong Airport 2 hrs 30 min')
+def DI(ss): return dict(name='Days Inn by Wyndham Guangzhou',stars=4,desc=DI_DESC,rooms=[('Standard','Twin',0),('Standard','Single',ss)],images=[PU+f'days-inn-guangzhou-{i}.jpg' for i in (1,2,3)])
+V='Visit CANTON FAIR 2027 – Phase 3.'
+def it(long):
+    d=[(day('29 – 30 April 2027','Arrival in Hong Kong & Transfer to Guangzhou',['Arrive at Hong Kong airport.','Transfer to the hotel via Shenzhen cross-border coach.','Dinner at the comfort of the hotel.']),PU+'psc-day-hotel.jpg'),
+       (day('1 May 2027','Visit CANTON FAIR 2027',['Breakfast at the hotel.',V,'Return back to the hotel.','Dinner at the comfort of the hotel.']),PU+'psc-day-expo-hall.jpg'),
+       (day('2 May 2027','CANTON FAIR 2027 & B2B Buyer–Seller Meetings',['Breakfast at the hotel.',V,'Exclusive B2B buyer–seller meetings for Indian delegates, including a complimentary networking dinner.','Return back to the hotel.']),U+'cf-day-b2b.jpg'),
+       (day('3 May 2027','CANTON FAIR 2027 & Evening Pearl River Cruise',['Breakfast at the hotel.',V,'Evening Pearl River Cruise.','Gala dinner at the comfort of the hotel.']),PU+'psc-day-canton-complex.jpg')]
+    if long: d+=[(day('4 May 2027','Visit to Zhongda Fabric Market, Guangzhou',['Breakfast at the hotel.','Visit Zhongda Fabric Market, Guangzhou – one of Asia\'s largest textile & fabric wholesale markets.','Return back to the hotel & dinner at the comfort of the hotel.']),I+'it-shopping.jpg'),
+                 (day('5 May 2027','Departure',['Breakfast at the hotel & check-out.','Transfer to Hong Kong airport via Shenzhen cross-border coach, return back to India. Tour ends.']),PU+'psc-day-departure.jpg')]
+    else: d+=[(day('4 May 2027','Departure',['Breakfast at the hotel & check-out.','Transfer to Guangzhou airport, return back to India. Tour ends.']),PU+'psc-day-departure.jpg')]
+    return d
+CODE={'Delhi':'DEL','Chennai':'MAA'}
+ALLP=[('Delhi','₹1,17,000*'),('Chennai','₹1,22,000*')]
+def mk(long,city,air,logo,price,legs,start,end,name,tiles):
+    ss=26000 if long else 22000
+    tr="Hong Kong airport arrival & departure transfers by Shenzhen cross-border coach as per group." if long else "Hong Kong airport to hotel transfer by Shenzhen cross-border coach & 1 way hotel to Guangzhou airport transfer as per group."
+    inc=[("05" if long else "04")+" night's accommodation at Days Inn by Wyndham Guangzhou 4* or similar.",tr,"Fairground transfers by luxury AC coach as per group.","Daily buffet breakfast at the hotel.","Daily Indian dinner at the comfort of the hotel with soft and hard drinks (soda, soft drinks, juice, whiskey and beer).","Complimentary networking gala dinner.","Evening Pearl River Cruise.","City tour with shopping drop as per group."]
+    if long: inc.append("Day visit to Zhongda Fabric Market, Guangzhou as per the itinerary.")
+    inc+=["144 hour Visa charges.","Overseas Travel Insurance.","Exclusive Travel Kit.","Services of Red Carpet's Tour Manager."]
+    dfair=desc(intro,'CANTON FAIR 2027 – PHASE 3',('INDIA','Delhi • Chennai'),('CAN','Guangzhou, China'),[('From '+a,b) for a,b in ALLP],'₹1,17,000*','1 – 5 May 2027 • Guangzhou',DET,FOC)
+    dp=desc(intro,'CANTON FAIR 2027 – PHASE 3',(CODE[city],city+', India'),('CAN','Guangzhou, China'),tiles+[('Single Supplement','₹{:,}*'.format(ss))],'₹'+price+'*','1 – 5 May 2027 • Guangzhou',DET,FOC)
+    dur='05 Nights 06 Days' if long else '04 Nights 05 Days'
+    return dict(fair=FAIR,name=name,start=start,end=end,price=price,**{'from':city},desc_fair=dfair,desc_pkg=dp,
+      seo=f'{name}: Canton Fair Phase 3, 1 - 5 May 2027 at China Import and Export Fair Complex, Guangzhou. {dur} package with flights, hotel, visa, meals & transfers. From ₹{price}.',
+      kw=f'Canton Fair 2027, Canton Fair 2027 Phase 3, Canton Fair May 2027, Canton Fair Phase 3 tour package, Canton Fair 2027 from {city}, 141st Canton Fair, Guangzhou trade fair 2027',
+      icons=['tour_manager','hotel','meals','transport','sightseeing','visa','flight','travel_insurance'],banner=SP+'up/canton-fair-2027-banner.jpg',thumb=U+'canton-2027-thumb-740x450.jpg',
+      duration=dur,facts=FACTS,visa=VISA,inc='\r\n'.join(inc),exc=EXC,days=it(long),hotels=[DI(ss)],
+      flight=dict(airline=air,logo=L+logo,legs=legs,desc=flight_desc(f'Ex {city} – {air}',legs)))
+DT=[('Cathay Pacific & China Southern • 4N/5D','₹1,17,000*'),('Singapore Airlines • 5N/6D','₹1,22,000*')]
+SPECS=[
+ mk(False,'Delhi','Cathay Pacific & China Southern','cxcz.png','1,17,000',[('CX 698','2027-04-29','DEL 22:45','HKG 06:40+1'),('CZ 359','2027-05-04','CAN 15:35','DEL 19:00')],'2027-04-29','2027-05-04','Canton Fair 2027 Phase 3 From Delhi',DT),
+ mk(True,'Delhi','Singapore Airlines','sq.png','1,22,000',[('SQ 403','2027-04-29','DEL 21:55','SIN 06:10+1'),('SQ 874','2027-04-30','SIN 07:25','HKG 11:20'),('SQ 895','2027-05-05','HKG 18:50','SIN 22:40'),('SQ 402','2027-05-06','SIN 02:35','DEL 05:40')],'2027-04-29','2027-05-06','Canton Fair 2027 Phase 3 From Delhi via Singapore Airlines 5N6D',DT),
+ mk(True,'Chennai','Singapore Airlines','sq.png','1,22,000',[('SQ 529','2027-04-29','MAA 23:15','SIN 06:10+1'),('SQ 874','2027-04-30','SIN 07:25','HKG 11:20'),('SQ 893','2027-05-05','HKG 15:40','SIN 19:25'),('SQ 528','2027-05-06','SIN 20:25','MAA 22:00')],'2027-04-29','2027-05-06','Canton Fair 2027 Phase 3 From Chennai',[('Singapore Airlines • 5N/6D','₹1,22,000*')]),
+]
