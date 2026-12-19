@@ -1,0 +1,28 @@
+Hi, next SEO fix for rctrips.com: *one domain only*
+
+Right now the site opens on 4 addresses (all HTTP 200):
+- http://rctrips.com
+- http://www.rctrips.com
+- https://www.rctrips.com
+- https://rctrips.com  ← keep only this one
+
+Google has indexed 321 http:// pages as duplicates.
+
+*Task:* 301 redirect every request to https://rctrips.com with the same path and query, in ONE hop.
+Example: http://www.rctrips.com/about → https://rctrips.com/about
+
+Server is Apache, so add this at the TOP of .htaccess (before the CodeIgniter rules):
+
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://rctrips.com/$1 [R=301,L]
+
+(If the server is behind a proxy/load balancer, use  RewriteCond %{HTTP:X-Forwarded-Proto} !https  instead of  %{HTTPS} off.)
+
+⚠️ Please check after:
+- https://rctrips.com pages still open normally (no redirect loop)
+- the existing 301 redirects and the 404s still work
+- the admin panel and online booking still work
+
+Please confirm once done. Thanks!

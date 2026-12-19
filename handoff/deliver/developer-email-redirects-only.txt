@@ -1,0 +1,19 @@
+Subject: rctrips.com – 301 redirects for old trade fair pages (urgent)
+
+Hi,
+
+Many of our old 2025/2026 trade fair pages still rank on Google, but they now show "Error 404" or a blank page. Because of this we are losing traffic, so please redirect them to the new 2027 pages.
+
+Attached: RCTrips_301_Redirects.xlsx (269 rows).
+
+- Add a permanent 301 redirect from each "Old URL" to its "New URL".
+- Use a single hop only, with no redirect chains.
+- Keep all redirects in one table or file so we can add more later.
+- Please do the rows marked HIGH first (the top 50). They carry about 97% of the traffic.
+- Note: /tradefair/package/cac-agrochem-2026 already redirects to the 2027 page, so the same method can be used.
+
+Please reply once this is live so we can verify it.
+
+Thanks,
+Harsh
+Red Carpet Tours / RC Trips

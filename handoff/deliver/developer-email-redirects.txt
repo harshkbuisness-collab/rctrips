@@ -1,0 +1,51 @@
+Subject: Urgent SEO fix – 301 redirects for old trade fair pages (rctrips.com)
+
+Hi,
+
+We exported our Google Search Console data and found that many of our best-ranking old pages (2025/2026 fairs) now show "Error 404" or a blank "- Tour Package" page, while still returning HTTP 200. Together these URLs had about 1.5 million impressions in Google. We need to pass this ranking to the new 2027 pages.
+
+Please do the following (attached: rctrips-gsc-redirect-plan.xlsx):
+
+1. 301 redirects (sheet "Developer redirects" – 269 URLs)
+   Add a permanent 301 redirect from each "from" URL to its "to" URL. Single hop only (no chains), and keep it in one place (e.g. a redirect table or routes file) so we can add more later.
+   Top priority:
+1. https://rctrips.com/tradefair/package/canton-fair-2026  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+2. https://rctrips.com/canton-fair-october-2026  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+3. https://rctrips.com/canton-fair-2026  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+4. https://rctrips.com/canton-fair-2026-phase-1-from-chennai---singapore-airlines  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+5. https://rctrips.com/canton-fair-2026-phase-3  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+6. https://rctrips.com/tradefair/packages/canton-fair-2026-phase-1  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+7. https://rctrips.com/tradefair/package/chinaplas-2026  →  https://rctrips.com/tradefair/package/chinaplas-2027
+8. https://rctrips.com/tradefair/itinerary/canton-fair-2026  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+9. https://rctrips.com/tradefair/package/whx-dubai-2026  →  https://rctrips.com/tradefair/package/whx-dubai-2027
+10. https://rctrips.com/tradefair/package/cac-agrochem-2026  →  https://rctrips.com/tradefair/package/cac-agrochem-2027
+11. https://rctrips.com/canton-fair-2026-phase-2  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+12. https://rctrips.com/tradefair/package/apppexpo-2026  →  https://rctrips.com/tradefair/package/appp-expo-2027
+13. https://rctrips.com/tradefair/package/china-refrigeration-expo-2026  →  https://rctrips.com/tradefair/package/china-refrigeration-2027
+14. https://rctrips.com/tradefair/package/canton-fair-october-2026  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+15. https://rctrips.com/canton-fair-2025-phase-3-from-mumbai  →  https://rctrips.com/tradefair/package/canton-fair-china-2027
+
+   Note: /tradefair/package/cac-agrochem-2026 already redirects to the 2027 page, so the same method can be used for the rest.
+
+2. Real 404 for missing pages
+   Any URL that does not exist currently returns HTTP 200 with the title "- Tour Package" (for example, https://rctrips.com/abcxyz-test). It must return HTTP 404 (or 410) with a proper 404 page.
+   This includes /tradefair/package/canton-fair-2026, which currently shows "Error 404" with HTTP 200. That page will be covered by the redirect in point 1.
+
+3. One domain version
+   http://rctrips.com, http://www.rctrips.com and https://www.rctrips.com all load the page without redirecting (321 indexed URLs are on http). Please 301 every request to https://rctrips.com with the same path, in one hop.
+
+4. Sitemap (https://rctrips.com/sitemap.xml)
+   a. Add the individual package pages (https://rctrips.com/<package-slug>, around 33 URLs).
+   b. Add <lastmod> to every /tradefair/package/* entry.
+   c. Exclude fairs with no active packages (currently whx-labs-2027 and hannover-messe-2027).
+
+5. Fair info pages
+   /<fair-slug> (for example /canton-fair-china-2027) is the fair info page and competes with /tradefair/package/<fair-slug>, which is the page we want ranked. Please either 301 the info page to the listing page, or set its canonical to the listing page. Only do this when the fair has active packages.
+
+Later (we will send the list as 2027 pages are created): around 500 old URLs for fairs that have no 2027 page yet (CMEF, China Glass, CPhI, SNEC, Interpack and others – sheet "3 No 2027 page yet"). Please keep these pages live for now.
+
+When done, please reply with confirmation. We will then resubmit the sitemap and request indexing in Search Console.
+
+Thanks,
+Harsh
+Red Carpet Tours / RC Trips

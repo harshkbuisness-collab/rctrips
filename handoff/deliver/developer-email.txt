@@ -1,0 +1,36 @@
+Subject: rctrips.com – SEO fixes: 301 redirects, 404, domain and sitemap
+
+Hi,
+
+We checked our Google Search Console data. Many of our old 2025/2026 trade fair pages still rank on Google, but they now show "Error 404" or a blank "- Tour Package" page (with HTTP 200). Together these pages had about 1.5 million impressions on Google, so we are losing that traffic.
+
+Please complete the following. Everything is in the attached sheet, RCTrips_Developer_SEO_Fixes.xlsx.
+
+1. 301 redirects (sheet "1 Redirects (301)", 269 rows)
+   - Add a permanent 301 redirect from each Old URL to its New URL.
+   - Use a single hop only, with no redirect chains.
+   - Keep all redirects in one table or file so we can add more later.
+   - Please do the rows marked HIGH first (top 50). They carry about 97% of the traffic.
+   - Note: /tradefair/package/cac-agrochem-2026 already redirects to the 2027 page, so the same method can be used.
+
+2. Real 404 for missing pages
+   - Any URL that does not exist currently returns HTTP 200 with the title "- Tour Package" (for example, https://rctrips.com/abcxyz-test).
+   - It should return HTTP 404 with a proper 404 page.
+
+3. One domain version
+   - http://rctrips.com, http://www.rctrips.com and https://www.rctrips.com all open separately.
+   - Please 301 all of them to https://rctrips.com, keeping the same path, in one hop.
+
+4. Sitemap (https://rctrips.com/sitemap.xml)
+   - Add the 33 package page URLs from sheet "2 Sitemap - add".
+   - Add <lastmod> to every /tradefair/package/* entry.
+   - Remove the 2 URLs in sheet "3 Sitemap - remove" until those fairs have packages.
+
+5. Fair info pages
+   - For fairs that have packages, set the canonical of the fair info page (e.g. /canton-fair-china-2027) to /tradefair/package/<same-slug>.
+
+Please reply once this is live. We will then verify it and resubmit the sitemap in Google Search Console.
+
+Thanks,
+Harsh
+Red Carpet Tours / RC Trips

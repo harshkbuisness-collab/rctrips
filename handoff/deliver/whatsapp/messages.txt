@@ -1,0 +1,40 @@
+===== STEP 1 (send with Step1_Top50_Redirects.xlsx) =====
+Hi, we have an urgent SEO fix for rctrips.com.
+
+Our old 2025/2026 trade fair pages still rank on Google, but now they show *Error 404* or a blank page. Because of this we are losing traffic.
+
+*Task:* add a *301 redirect* for every row in the attached Excel. Each row goes from the old URL to the new 2027 URL.
+• Use a single redirect only (no chains).
+• Keep the redirects in one table or file so we can add more later.
+
+These 50 URLs carry *97% of our Google traffic*, so please do them first.
+(CAC Agrochem 2026 already redirects to 2027 the same way.)
+
+Please confirm once they are live.
+
+===== STEP 2 (after Step 1 is done; send with Step2_Remaining_Redirects.xlsx) =====
+Thanks for Step 1 👍
+
+*Step 2:* the same 301 redirect for the remaining 219 old URLs in the attached Excel. Each row goes from the old URL to the new URL.
+
+Please confirm once done.
+
+===== STEP 3 (no Excel) =====
+*Step 3: two server fixes*
+
+1️⃣ *Real 404:* any URL that doesn't exist currently opens with HTTP 200 and the title "- Tour Package".
+Example: https://rctrips.com/abcxyz-test
+It should return *HTTP 404* with a proper 404 page.
+
+2️⃣ *One domain:* http://rctrips.com, http://www.rctrips.com and https://www.rctrips.com all open separately.
+Please *301 all of them to https://rctrips.com* with the same path, in one hop.
+
+===== STEP 4 (send with Step4_Sitemap.xlsx) =====
+*Step 4: sitemap.xml*
+
+1. Add the 33 package page URLs from the Excel (sheet 1).
+2. Add <lastmod> to every /tradefair/package/* entry.
+3. Remove whx-labs-2027 and hannover-messe-2027 (sheet 2) until they have packages.
+4. Fair info page (e.g. /canton-fair-china-2027): set its canonical to /tradefair/package/<same-slug>, but only for fairs that have packages.
+
+Please confirm once done, and then we will resubmit the sitemap in Google Search Console.

@@ -1,0 +1,14 @@
+Hi, one SEO fix for rctrips.com:
+
+*Real 404 page*
+Right now any URL that does not exist opens with *HTTP 200* and a blank page titled "- Tour Package".
+Examples:
+- https://rctrips.com/abcxyz-test
+- https://rctrips.com/vietnam-tour
+- https://rctrips.com/contact-us
+
+These should return *HTTP 404* (status code, not just the text) with a proper "Page not found" page that has a link to the homepage and the trade fairs page.
+
+⚠️ Please make sure that real pages and redirects keep working: fair pages, package pages, /tradefair/package/..., and the 301 redirects you added.
+
+Please confirm once done. Thanks!
