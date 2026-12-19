@@ -40,7 +40,7 @@ Continuation notes for the leads / CRM work (separate from the rctrips.com admin
 1. Owner to paste the `plGet_` fix into CrmLoginGuard.gs and check the `pipelineRun` trigger exists (it seemed stalled once).
 2. DONE in repo 19-Dec (owner to paste into Apps Script): `branchFill_(allRows, waitMs)` returns -1 if lock busy; menu calls
    (`branchFillNow`, `branchAndAgentFillNow`, `branchFillAll`) wait 30 s, then toast "Sheet busy hai…". Files: BranchFill.gs, AgentFill.gs.
-3. Agent Rules: GIFA → Serena Nathan row added (row 27, above Chennai catch-all) 19-Dec. Still open: Chinaplas → CRM has Umesh/Trupti/Panara/Prashant (rules say Riya), owner to give branch mapping. Serena's email blank in Employees.
+3. Agent Rules: GIFA → Serena Nathan row added (row 27, above Chennai catch-all) 19-Dec. Chinaplas rules set from CRM assignments 19-Dec (owner: "do it own"): Ahmedabad → Panara, Trupti, Prashant (round robin); Chennai → Christine (no Chennai employee has Chinaplas in CRM); others → Umesh Gururani (was Riya). Riya is not on Chinaplas in CRM. Serena's email blank in Employees.
 4. `plMatchFair_` assumes current year when fair name has no year (offer: pick the upcoming edition) — awaiting OK.
 5. CRM lead #9389 (Malaysia booking, Mayank) is marked Closed/Lost — owner/Mayank to correct.
 6. Old CRM lead #9528 (visa) still assigned to Riya; new #9856 assigned to Pallavi.
