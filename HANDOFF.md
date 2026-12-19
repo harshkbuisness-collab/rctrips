@@ -1,4 +1,4 @@
-# HANDOFF — rctrips.com work (updated 2026-12-19)
+# HANDOFF — rctrips.com work (updated 2026-12-19, re-checked)
 
 Start here in a new Claude account:
 1. `git clone` this repo, `git checkout claude/shared-memory`, `git pull`.
@@ -24,13 +24,12 @@ Start here in a new Claude account:
 All files sent to the owner are in `handoff/deliver/` (redirect sheets, sitemap.xml 88 URLs, 404 designs 1–5, blog/404 pages, developer emails, tracking links).
 - Latest: `handoff/deliver/RCTrips_Tracking_Links_Canton_GIFA_TIMTOS.xlsx` — 24 UTM links (utm_source=whatsapp&utm_medium=broadcast&utm_campaign=<fair>_2027&utm_content=<pkg id>).
 
-## OPEN — developer
-1. 81 CMEF/Glass/CPHI 301 redirects (handoff/deliver/RCTrips_Developer_Pending_SEO.xlsx) — 0/81 done.
-2. Real 404 status (/abcxyz-test, /blogs still 200) + /blog ↔ /blog/ loop.
-3. Upload handoff/deliver/sitemap.xml (88 URLs).
-4. Redirect /hotel-equipment-guangzhou-2026 → /trade-fair/list.
-5. REMOVE wrong redirects that hijack LIVE packages (they 301 to the listing): /canton-fair-2027-phase-1-from-mumbai (1185), -from-ahmedabad (1188), -from-delhi-with-shenzhen-market-tour-5n6d (1189). Also check whether cac-agrochem-2027-from-mumbai, chinaplas-2027-from-delhi-5n6d, printing-south-china-2027-from-delhi-with-hong-kong are active packages; if so, remove those too.
-6. Tracking fixes: homepage dataLayer misfire, contact-page event, duplicate GTM container.
+## OPEN — developer (re-checked 2026-12-19)
+DONE: 81 CMEF/Glass/CPHI redirects (81/81 OK), real 404 (/abcxyz-test, /blogs), sitemap.xml live (88 URLs), single domain.
+1. /blog <-> /blog/ redirect loop still there (301 back and forth).
+2. Redirect /hotel-equipment-guangzhou-2026 -> /trade-fair/list (still 404, ~545 WhatsApp visits).
+3. REMOVE wrong redirects that hijack LIVE packages (301 to listing): /canton-fair-2027-phase-1-from-mumbai (1185), -from-ahmedabad (1188), -from-delhi-with-shenzhen-market-tour-5n6d (1189). Also check cac-agrochem-2027-from-mumbai, chinaplas-2027-from-delhi-5n6d, printing-south-china-2027-from-delhi-with-hong-kong.
+4. Tracking: homepage dataLayer misfire (destination dropdown), contact page sends no event, duplicate GTM container. GA4 key events = 0.
 
 ## OPEN — waiting on owner
 - Pick 404 design (handoff/deliver/404_Option1..5).
