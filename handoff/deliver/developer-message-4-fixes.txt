@@ -6,10 +6,12 @@ Hi, thanks, the redirects, 404 and sitemap are all working ✅
 
 2. Please add a 301 redirect from /hotel-equipment-guangzhou-2026 to /trade-fair/list. It still shows a 404 and gets traffic from WhatsApp.
 
-3. Please REMOVE these 3 redirects. They are live packages, but right now they send people to the listing page:
+3. Please REMOVE these 5 redirects. They are live packages, but right now they send people to the listing page:
 /canton-fair-2027-phase-1-from-mumbai
 /canton-fair-2027-phase-1-from-ahmedabad
 /canton-fair-2027-phase-1-from-delhi-with-shenzhen-market-tour-5n6d
+/chinaplas-2027-from-delhi-5n6d
+/printing-south-china-2027-from-delhi-with-hong-kong
 
 4. Tracking:
 a) The homepage destination dropdown fires 'form_submission_success'. It should fire only after an enquiry form is submitted.
