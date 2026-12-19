@@ -47,6 +47,9 @@ Inactive: fairs 122, 123, 114, 24; packages 1197–1202, 1207, 1208, 1211, 1159,
 5b. **Full indexing audit done 2026-11-30 → `docs/seo/INDEX_AUDIT.md` (+ CSV).** Key: sitemap has 51 URLs, 171 live pages missing incl. ALL 2027 package pages; 51 internal links 301-hop; 4 soft-404 fair pages in sitemap; 101 pages no H1; blogs share one title. Admin-side fixes listed at end of that file (owner said: no site updates without asking).
 6. SEO content plan: Canton 2027 pillar guide, then Trade Fair Calendar 2027 + PDF lead magnet.
 
+## Leads → CRM pipeline (separate workstream)
+See `docs/handoff/LEADS_CRM_HANDOFF.md` (systems, live state, open items) and code copies in `tools/leads-pipeline/`.
+
 ## Next step
 Wait for owner's next task; otherwise work Pending in order.
 
@@ -92,3 +95,4 @@ Wait for owner's next task; otherwise work Pending in order.
   - **Admin form changes found:** package banner max **200 KB**, thumb max **80 KB** (client validation blocks save silently); continent options load only after country is chosen. `engine.js` now waits for continent, skips missing options and prints the validation reason when a form doesn't submit.
 - 2026-12-19: VISA campaign 120251303698730633 PAUSED (owner: "stop visa ads"). Reason: 81 CRM leads, 0 qualified, 47 never contacted.
 - 2026-12-19: BAKU campaign 120251326360250633 PAUSED (owner: "stop baku, no closure"). BAKU AUG 31 (120250159645780633) was already paused.
+- 2026-12-19: Leads/CRM handoff added (`docs/handoff/LEADS_CRM_HANDOFF.md`, `tools/leads-pipeline/*.gs`). Pending rows 17–19 Dec pushed to CRM (#9815–#9857); Employees tab synced with CRM; CrmLoginGuard `plGet_` re-login fix written (owner to paste).
