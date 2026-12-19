@@ -1,0 +1,19 @@
+Hi, thanks, the redirects, 404 and sitemap are all working ✅
+
+4 things are left:
+
+1. Blog loop: /blog sends you to /blog/, and /blog/ sends you back to /blog. Please keep only one of them so the blog page opens.
+
+2. Please add a 301 redirect from /hotel-equipment-guangzhou-2026 to /trade-fair/list. It still shows a 404 and gets traffic from WhatsApp.
+
+3. Please REMOVE these 3 redirects. They are live packages, but right now they send people to the listing page:
+/canton-fair-2027-phase-1-from-mumbai
+/canton-fair-2027-phase-1-from-ahmedabad
+/canton-fair-2027-phase-1-from-delhi-with-shenzhen-market-tour-5n6d
+
+4. Tracking:
+a) The homepage destination dropdown fires 'form_submission_success'. It should fire only after an enquiry form is submitted.
+b) Please add the same 'form_submission_success' event to the contact page form, after it is submitted.
+c) Please remove the extra GTM container GTM-WHJHLLTN from the homepage. Keep only GTM-WNLLHVKK.
+
+Thank you!
