@@ -113,7 +113,8 @@ function agentFill_() {
 // Menu: fair name → Branch (BranchFill.gs) → Sales Agent.
 function branchAndAgentFillNow() {
   const f = fairNameFill_();
-  const nb = (typeof branchFill_ === 'function') ? branchFill_(true) : 0;
+  let nb = (typeof branchFill_ === 'function') ? branchFill_(true, 30000) : 0;
+  if (nb < 0) { SpreadsheetApp.getActive().toast('Sheet busy hai (pipeline chal raha hai), 1 min baad dobara try karo', '⏳ Branch + Agent', 8); return; }
   const a = agentFill_();
   SpreadsheetApp.getActive().toast('Fair naam theek: ' + f.fixed + (f.moved ? ' (leisure→tradefair: ' + f.moved + ')' : '') + (f.unknown.length ? ' (CRM mein nahi: rows ' + f.unknown.join(', ') + ')' : '') +
     ' · Branch: ' + nb + ' · Sales Agent: ' + a.filled +

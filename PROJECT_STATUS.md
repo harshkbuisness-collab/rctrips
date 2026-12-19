@@ -96,3 +96,4 @@ Wait for owner's next task; otherwise work Pending in order.
 - 2026-12-19: VISA campaign 120251303698730633 PAUSED (owner: "stop visa ads"). Reason: 81 CRM leads, 0 qualified, 47 never contacted.
 - 2026-12-19: BAKU campaign 120251326360250633 PAUSED (owner: "stop baku, no closure"). BAKU AUG 31 (120250159645780633) was already paused.
 - 2026-12-19: Leads/CRM handoff added (`docs/handoff/LEADS_CRM_HANDOFF.md`, `tools/leads-pipeline/*.gs`). Pending rows 17–19 Dec pushed to CRM (#9815–#9857); Employees tab synced with CRM; CrmLoginGuard `plGet_` re-login fix written (owner to paste).
+- 2026-12-19: Leads: BranchFill lock fix (30 s wait + "Sheet busy" toast) in `tools/leads-pipeline/` (owner to paste); Agent Rules GIFA → Serena row added. Chinaplas mapping pending owner.

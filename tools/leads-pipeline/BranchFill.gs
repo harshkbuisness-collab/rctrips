@@ -128,9 +128,10 @@ function bfSeriesOnly_(p) {
   return { branch: 'Delhi', how: 'Series ' + s + ' kisi list mein nahi — Delhi default rakha, Truecaller se check karo', colour: BF.RED };
 }
 
-function branchFill_(allRows) {
+// waitMs: menu calls wait up to 30 s for the pipeline's lock; returns -1 if the sheet stays busy.
+function branchFill_(allRows, waitMs) {
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(1000)) return 0;
+  if (!lock.tryLock(waitMs || 1000)) return -1;
   try {
     const sh = SpreadsheetApp.getActive().getSheetByName(BF.SHEET);
     const last = sh.getLastRow();
@@ -161,7 +162,8 @@ function branchFillAuto() { branchFill_(false); }   // not scheduled any more (k
 
 // Menu "📍 Branch" → "Sab leads ki branch bharo": fills every empty Branch now and shows how many.
 function branchFillNow() {
-  const n = branchFill_(true);
+  const n = branchFill_(true, 30000);
+  if (n < 0) { SpreadsheetApp.getActive().toast('Sheet busy hai (pipeline chal raha hai), 1 min baad dobara try karo', '⏳ Branch', 8); return; }
   SpreadsheetApp.getActive().toast(n ? n + ' leads ki branch bhar di ✅' : 'Sab leads ki branch pehle se bhari hai ✅', '📍 Branch', 6);
 }
 
@@ -220,7 +222,7 @@ function branchOldLeads() {
   ss.toast('Old leads: ' + msg, '📍 Location Branch', 10);
   Logger.log('Old leads: ' + msg);
 }                                   // trigger, every 5 min
-function branchFillAll() { Logger.log('Branch bhari: ' + branchFill_(true) + ' rows'); }   // run once for old rows
+function branchFillAll() { const n = branchFill_(true, 30000); Logger.log(n < 0 ? 'Sheet busy, dobara chalao' : 'Branch bhari: ' + n + ' rows'); }   // run once for old rows
 
 // You change a Branch by hand (after Truecaller) → that number is remembered (installable onEdit).
 function branchOnEdit(e) {

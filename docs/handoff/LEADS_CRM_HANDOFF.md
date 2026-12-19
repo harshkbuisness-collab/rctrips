@@ -38,12 +38,14 @@ Continuation notes for the leads / CRM work (separate from the rctrips.com admin
 
 ## Open items
 1. Owner to paste the `plGet_` fix into CrmLoginGuard.gs and check the `pipelineRun` trigger exists (it seemed stalled once).
-2. `BranchFill.gs`: lock wait is 1 s → toast falsely says "Sab leads ki branch pehle se bhari hai" when the pipeline holds the lock.
-   Proposed fix (awaiting OK): wait 30 s and show "Sheet busy" instead.
-3. Agent Rules vs CRM assignments mismatch: Chinaplas → CRM has Umesh/Trupti/Panara/Prashant (rules say Riya); add GIFA → Serena.
+2. DONE in repo 19-Dec (owner to paste into Apps Script): `branchFill_(allRows, waitMs)` returns -1 if lock busy; menu calls
+   (`branchFillNow`, `branchAndAgentFillNow`, `branchFillAll`) wait 30 s, then toast "Sheet busy hai…". Files: BranchFill.gs, AgentFill.gs.
+3. Agent Rules: GIFA → Serena Nathan row added (row 27, above Chennai catch-all) 19-Dec. Still open: Chinaplas → CRM has Umesh/Trupti/Panara/Prashant (rules say Riya), owner to give branch mapping. Serena's email blank in Employees.
 4. `plMatchFair_` assumes current year when fair name has no year (offer: pick the upcoming edition) — awaiting OK.
 5. CRM lead #9389 (Malaysia booking, Mayank) is marked Closed/Lost — owner/Mayank to correct.
 6. Old CRM lead #9528 (visa) still assigned to Riya; new #9856 assigned to Pallavi.
+
+7. Check 19-Dec: 2 new rows waiting (Dubai leisure Mumbai: J blank though leisure rule exists → check AgentFill; Vietnam: H blank). 18-Dec manual row (Printing South China) still "queued", not in CRM.
 
 ## Owner rules for this work
 - Plan first for code changes; change only after OK. Never break the Meta form → Sheet → CRM sync.
