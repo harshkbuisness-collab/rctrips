@@ -91,3 +91,4 @@ Wait for owner's next task; otherwise work Pending in order.
   - Old URL `/cac-agrochem-2027-from-mumbai` now returns 200 blank "- Tour Package" → developer should 301 it to `/cac-agrochem-2027-from-mumbai-with-kuala-lumpur`.
   - **Admin form changes found:** package banner max **200 KB**, thumb max **80 KB** (client validation blocks save silently); continent options load only after country is chosen. `engine.js` now waits for continent, skips missing options and prints the validation reason when a form doesn't submit.
 - 2026-12-19: VISA campaign 120251303698730633 PAUSED (owner: "stop visa ads"). Reason: 81 CRM leads, 0 qualified, 47 never contacted.
+- 2026-12-19: BAKU campaign 120251326360250633 PAUSED (owner: "stop baku, no closure"). BAKU AUG 31 (120250159645780633) was already paused.
