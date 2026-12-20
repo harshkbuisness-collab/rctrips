@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC Humanizer</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d2330}
+header{padding:18px 28px;background:#fff;border-bottom:1px solid #e3e6ea;font-weight:700;font-size:20px}
+main{max-width:1200px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:16px}
+textarea{width:100%;height:340px;border:1px solid #d5d9df;border-radius:8px;padding:12px;font:15px/1.5 inherit;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+select,button,label{font-size:14px}select{padding:7px;border-radius:6px;border:1px solid #d5d9df}
+button{padding:9px 16px;border:0;border-radius:8px;background:#2f6fed;color:#fff;font-weight:600;cursor:pointer}
+button.sec{background:#e9edf5;color:#1d2330}button:disabled{opacity:.5;cursor:wait}
+.muted{color:#6b7380;font-size:13px}.err{color:#c0392b;margin-top:10px}
+.tabs button{background:#e9edf5;color:#1d2330;margin-right:6px}.tabs button.on{background:#2f6fed;color:#fff}
+.out{white-space:pre-wrap;line-height:1.6;min-height:340px;border:1px solid #d5d9df;border-radius:8px;padding:12px;margin-top:10px}
+.score{font-weight:700;font-size:15px}.s-lo{background:#e6f6ea}.s-mid{background:#fff4d6}.s-hi{background:#fde2e0}
+span[data-r]{border-radius:3px;cursor:help}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header>RC Humanizer</header>
+<main>
+<section class="card">
+ <textarea id="in" placeholder="Paste your AI-generated text here..."></textarea>
+ <div class="muted"><span id="wc">0</span> words</div>
+ <div class="row">
+  <select id="tone"></select>
+  <select id="lang"><option value="auto">Language: auto</option><option>English</option><option>Hindi</option><option>Spanish</option><option>French</option><option>German</option><option>Arabic</option></select>
+  <select id="var"><option value="1">1 version</option><option value="2">2 versions</option><option value="3">3 versions</option><option value="5">5 versions</option></select>
+  <label><input type="checkbox" id="enh"> Enhanced (2 passes, slower)</label>
+ </div>
+ <div class="row"><button id="go">Humanize</button><button class="sec" id="chk">Check AI patterns</button></div>
+ <div class="err" id="err"></div>
+</section>
+<section class="card">
+ <div class="tabs" id="tabs"></div>
+ <div class="row"><span class="score" id="sc"></span><span class="muted" id="burst"></span>
+  <button class="sec" id="copy" style="margin-left:auto">Copy</button></div>
+ <div class="out" id="out"><span class="muted">Results appear here. Hover a highlighted sentence to see why it looks AI-written.</span></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let results=[],cur=0,plain="";
+fetch('/api/tones').then(r=>r.json()).then(t=>$('tone').innerHTML=t.map(x=>`<option value="${x}">Tone: ${x}</option>`).join(''));
+$('in').oninput=()=>$('wc').textContent=$('in').value.trim().split(/\s+/).filter(Boolean).length;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const cls=s=>s<40?'s-lo':s<65?'s-mid':'s-hi';
+function render(text,a,label){plain=text;
+ $('sc').textContent=`${label}AI-pattern score: ${a.overall}% `+(a.overall<40?'(reads human)':a.overall<65?'(mixed)':'(looks AI)');
+ $('burst').textContent=`sentence variety ${a.burstiness}`;
+ $('out').innerHTML=a.sentences.map(s=>`<span data-r class="${cls(s.score)}" title="${esc(s.score+'%: '+(s.reasons.join('; ')||'no strong signals'))}">${esc(s.text)}</span>`).join(' ');}
+function tabs(){$('tabs').innerHTML=results.map((_,i)=>`<button class="${i==cur?'on':''}" onclick="cur=${i};show()">Version ${i+1}</button>`).join('');}
+function show(){tabs();const r=results[cur];render(r.text,r.analysis,'');}
+async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');return j;}
+$('chk').onclick=async()=>{$('err').textContent='';try{const a=await post('/api/detect',{text:$('in').value});results=[];$('tabs').innerHTML='';render($('in').value,a,'Input ');}catch(e){$('err').textContent=e.message}};
+$('go').onclick=async()=>{$('err').textContent='';$('go').disabled=true;$('go').textContent='Humanizing...';
+ try{const j=await post('/api/humanize',{text:$('in').value,tone:$('tone').value,language:$('lang').value,enhanced:$('enh').checked,variations:+$('var').value});
+  results=j.results;cur=0;show();$('burst').textContent+=` | input was ${j.input_score}%`;}
+ catch(e){$('err').textContent=e.message}finally{$('go').disabled=false;$('go').textContent='Humanize'}};
+$('copy').onclick=()=>navigator.clipboard.writeText(plain);
+</script></body></html>
