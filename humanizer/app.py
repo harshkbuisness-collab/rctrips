@@ -59,4 +59,8 @@ def humanize():
 
 
 if __name__ == "__main__":
+    import threading, webbrowser
+    port = int(os.environ.get("PORT", "5000"))
+    threading.Timer(1.5, lambda: webbrowser.open(f"http://127.0.0.1:{port}")).start()
+    print(f"RC Humanizer running at http://127.0.0.1:{port}  (close this window to stop)")
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")), debug=False)

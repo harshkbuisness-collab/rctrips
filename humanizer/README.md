@@ -4,42 +4,20 @@ Your own in-house version of an AI humanizer. Paste AI text, pick a tone, get na
 
 Uses Claude (model `claude-opus-5-5`). You pay Anthropic per use; there is no monthly plan.
 
-## Setup (one time)
+## Setup and run (easy way)
 
-1. **Install Python.** Go to https://www.python.org/downloads/ and install Python 3.11 or newer. On Windows, tick **"Add Python to PATH"** on the first screen.
-2. **Get the code.** On GitHub open the `rctrips` repo, switch to branch `claude/vigilant-hypatia-52ftm6`, click **Code > Download ZIP**, and unzip it. Open the `humanizer` folder.
-3. **Get a Claude API key.** Go to https://console.anthropic.com, sign in, add billing credit, then **API Keys > Create Key**. Copy the key (starts with `sk-ant-`).
-4. **Open a terminal in the `humanizer` folder.**
-   - Windows: open the folder, click the address bar, type `cmd`, press Enter.
-   - Mac: right-click the folder > **New Terminal at Folder**.
-5. **Install the libraries** (type and press Enter):
+1. **Install Python** from https://www.python.org/downloads/ (3.11 or newer). On Windows, tick **"Add Python to PATH"** on the first install screen.
+2. **Get a Claude API key:** go to https://console.anthropic.com, sign in, add billing credit, then **API Keys > Create Key**. Copy it (starts with `sk-ant-`).
+3. **Download the code:** on GitHub open the `rctrips` repo, switch to branch `claude/vigilant-hypatia-52ftm6`, click **Code > Download ZIP**, unzip it, and open the `humanizer` folder.
+4. **Double-click the launcher:**
+   - Windows: `start-windows.bat` (if Windows shows "protected your PC", click **More info > Run anyway**).
+   - Mac: right-click `start-mac.command` > **Open** > **Open** (first time only, because it is downloaded).
+5. First time only: wait for the install to finish, then paste your API key when asked and press Enter. It is saved in `api_key.txt` in the same folder, so you are not asked again.
+6. Your browser opens the app at http://127.0.0.1:5000. Keep the black window open while you use it; close it to stop.
 
-```bash
-pip install -r requirements.txt
-```
+Next time, just double-click the launcher again.
 
-## Run it (every time)
-
-1. In the terminal, set your key.
-   - Windows:
-
-```bash
-set ANTHROPIC_API_KEY=sk-ant-your-key-here
-```
-
-   - Mac:
-
-```bash
-export ANTHROPIC_API_KEY=sk-ant-your-key-here
-```
-
-2. Start the app:
-
-```bash
-python app.py
-```
-
-3. Open http://127.0.0.1:5000 in your browser. Keep the terminal open while you use it. Press `Ctrl+C` in the terminal to stop.
+To change the key later, delete `api_key.txt` and run the launcher again. Never share or upload that file.
 
 ## Using it
 - Paste text (20 to 3,000 words), choose tone, language, number of versions.

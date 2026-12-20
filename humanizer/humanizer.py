@@ -1,7 +1,14 @@
 """Rewrites AI-sounding text so it reads like a person wrote it (Claude API)."""
 from concurrent.futures import ThreadPoolExecutor
 
+import os
+from pathlib import Path
+
 import anthropic
+
+_key_file = Path(__file__).with_name("api_key.txt")
+if not os.environ.get("ANTHROPIC_API_KEY") and _key_file.exists():
+    os.environ["ANTHROPIC_API_KEY"] = _key_file.read_text().strip()
 
 MODEL = "claude-opus-5-5"
 client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY or an `ant auth login` profile
