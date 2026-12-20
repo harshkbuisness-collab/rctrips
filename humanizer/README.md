@@ -29,14 +29,15 @@ Double-click the launcher in the `humanizer` folder:
 - Windows: `start-windows.bat` (if Windows shows "protected your PC", click **More info > Run anyway**).
 - Mac: right-click `start-mac.command` > **Open** > **Open** (first time only).
 
-The first run installs a few things (about a minute). Then your browser opens http://127.0.0.1:5000. Keep the black window open while you use it; close it to stop.
+The first run installs everything, including a free AI detector (5 to 10 minutes, about 1 GB download). After an update, it installs once more. Then your browser opens http://127.0.0.1:5000. Keep the black window open while you use it; close it to stop.
 
 Optional: if you ever get an Anthropic API key, put it in a file named `api_key.txt` in this folder and the app will use it instead.
 
 ## Using it
 - Paste text (20 to 3,000 words), choose tone, language, number of versions.
-- Tick **Enhanced** for the best quality (2 passes, slower, uses about 2x your usage).
-- **Check AI patterns** scores your text for free (uses no Claude usage). Green = human, yellow = mixed, red = AI-like. Hover a sentence to see why.
+- **Standard**: one quick rewrite (a few seconds).
+- **Enhanced** (recommended): rewrites each paragraph 3 ways, checks them with the local AI detector, keeps the most human one, and repeats up to 3 times. Takes about 20 to 60 seconds and uses more of your Claude usage.
+- **Check AI patterns** scores any text for free (uses no Claude usage). Green = human, yellow = mixed, red = AI-like. Hover a paragraph to see why.
 
 ## Common errors
 | Message | Fix |
@@ -48,6 +49,6 @@ Optional: if you ever get an Anthropic API key, put it in a file named `api_key.
 | Page does not open | Make sure the terminal still shows the app running |
 
 ## Files
-- `app.py` web server, `humanizer.py` Claude rewriting logic and prompts, `detector.py` free AI-pattern checker, `static/index.html` the page, `FINDINGS.md` what we learned from writehuman.ai.
+- `app.py` web server, `humanizer.py` Claude rewriting logic and prompts, `ai_detector.py` free local AI detector model, `detector.py` simple pattern checker, `static/index.html` the page, `FINDINGS.md` what we learned from writehuman.ai.
 
-Note: the built-in checker is a guide, not a guarantee. Commercial detectors (Turnitin, GPTZero, etc.) use their own models.
+Note: the built-in detector is an open-source model, not the same as Turnitin, GPTZero or WriteHuman's checker, so their scores can differ. Commercial detectors (Turnitin, GPTZero, etc.) use their own models.

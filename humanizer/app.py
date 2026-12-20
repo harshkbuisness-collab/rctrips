@@ -4,6 +4,7 @@ import subprocess
 
 from flask import Flask, jsonify, request, send_from_directory
 
+import ai_detector
 import detector
 import humanizer
 
@@ -21,10 +22,16 @@ def tones():
     return jsonify(list(humanizer.TONES.keys()))
 
 
+def _analyze(text: str) -> dict:
+    a = detector.analyze(text)
+    a["model"] = ai_detector.score_text(text) if ai_detector.available() else None
+    return a
+
+
 @app.post("/api/detect")
 def detect():
     text = (request.get_json(force=True) or {}).get("text", "")
-    return jsonify(detector.analyze(text))
+    return jsonify(_analyze(text))
 
 
 @app.post("/api/humanize")
@@ -49,8 +56,8 @@ def humanize():
     except Exception as e:  # API errors, Claude Code errors, usage limits
         return jsonify(error=str(e)[:500]), 500
     return jsonify(
-        input_score=detector.analyze(text)["overall"],
-        results=[{"text": o, "analysis": detector.analyze(o)} for o in outs],
+        input=_analyze(text),
+        results=[{"text": o, "analysis": _analyze(o)} for o in outs],
     )
 
 
