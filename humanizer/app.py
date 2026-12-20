@@ -1,7 +1,7 @@
 """RC Humanizer: local web app. Run: python app.py  then open http://127.0.0.1:5000"""
 import os
+import subprocess
 
-import anthropic
 from flask import Flask, jsonify, request, send_from_directory
 
 import detector
@@ -44,14 +44,10 @@ def humanize():
             enhanced=bool(d.get("enhanced")),
             variations=d.get("variations", 1),
         )
-    except anthropic.AuthenticationError:
-        return jsonify(error="API key missing or wrong. See README step 3."), 500
-    except anthropic.RateLimitError:
-        return jsonify(error="Rate limited. Wait a minute and try again."), 429
-    except anthropic.APIConnectionError:
-        return jsonify(error="Could not reach the Claude API. Check internet."), 502
-    except (anthropic.APIStatusError, RuntimeError) as e:
-        return jsonify(error=str(e)), 500
+    except subprocess.TimeoutExpired:
+        return jsonify(error="Took too long. Try shorter text or fewer versions."), 504
+    except Exception as e:  # API errors, Claude Code errors, usage limits
+        return jsonify(error=str(e)[:500]), 500
     return jsonify(
         input_score=detector.analyze(text)["overall"],
         results=[{"text": o, "analysis": detector.analyze(o)} for o in outs],
@@ -62,5 +58,6 @@ if __name__ == "__main__":
     import threading, webbrowser
     port = int(os.environ.get("PORT", "5000"))
     threading.Timer(1.5, lambda: webbrowser.open(f"http://127.0.0.1:{port}")).start()
+    print(f"Using: {'Claude API key' if humanizer.BACKEND == 'api' else 'Claude Code (your subscription)'}")
     print(f"RC Humanizer running at http://127.0.0.1:{port}  (close this window to stop)")
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")), debug=False)

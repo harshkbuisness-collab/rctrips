@@ -2,34 +2,49 @@
 
 Your own in-house version of an AI humanizer. Paste AI text, pick a tone, get natural human-sounding versions, and see which sentences still look AI-written.
 
-Uses Claude (model `claude-opus-5-5`). You pay Anthropic per use; there is no monthly plan.
+Uses your **Claude subscription** through Claude Code on your computer. No API key and no extra cost; each rewrite counts toward your normal Claude usage limits.
 
-## Setup and run (easy way)
+## Setup (one time)
 
 1. **Install Python** from https://www.python.org/downloads/ (3.11 or newer). On Windows, tick **"Add Python to PATH"** on the first install screen.
-2. **Get a Claude API key:** go to https://console.anthropic.com, sign in, add billing credit, then **API Keys > Create Key**. Copy it (starts with `sk-ant-`).
-3. **Download the code:** on GitHub open the `rctrips` repo, switch to branch `claude/vigilant-hypatia-52ftm6`, click **Code > Download ZIP**, unzip it, and open the `humanizer` folder.
-4. **Double-click the launcher:**
-   - Windows: `start-windows.bat` (if Windows shows "protected your PC", click **More info > Run anyway**).
-   - Mac: right-click `start-mac.command` > **Open** > **Open** (first time only, because it is downloaded).
-5. First time only: wait for the install to finish, then paste your API key when asked and press Enter. It is saved in `api_key.txt` in the same folder, so you are not asked again.
-6. Your browser opens the app at http://127.0.0.1:5000. Keep the black window open while you use it; close it to stop.
+2. **Install the `claude` command.** The Claude Code desktop app alone does not add it, so do this once:
+   - Windows: press the Windows key, type `PowerShell`, open it, paste this and press Enter:
 
-Next time, just double-click the launcher again.
+```bash
+irm https://claude.ai/install.ps1 | iex
+```
 
-To change the key later, delete `api_key.txt` and run the launcher again. Never share or upload that file.
+   - Mac: open the **Terminal** app, paste this and press Enter:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+3. **Sign in once.** Close and reopen PowerShell/Terminal, type `claude` and press Enter. Choose to log in with your **Claude account (subscription)** and finish in the browser. When you see the Claude prompt, type `/exit`.
+4. **Download the code:** on GitHub open the `rctrips` repo, switch to branch `claude/vigilant-hypatia-52ftm6`, click **Code > Download ZIP**, unzip it, and open the `humanizer` folder.
+
+## Run it (every time)
+
+Double-click the launcher in the `humanizer` folder:
+- Windows: `start-windows.bat` (if Windows shows "protected your PC", click **More info > Run anyway**).
+- Mac: right-click `start-mac.command` > **Open** > **Open** (first time only).
+
+The first run installs a few things (about a minute). Then your browser opens http://127.0.0.1:5000. Keep the black window open while you use it; close it to stop.
+
+Optional: if you ever get an Anthropic API key, put it in a file named `api_key.txt` in this folder and the app will use it instead.
 
 ## Using it
 - Paste text (20 to 3,000 words), choose tone, language, number of versions.
-- Tick **Enhanced** for the best quality (2 passes, slower, about 2x cost).
-- **Check AI patterns** scores your text for free (no API cost). Green = human, yellow = mixed, red = AI-like. Hover a sentence to see why.
+- Tick **Enhanced** for the best quality (2 passes, slower, uses about 2x your usage).
+- **Check AI patterns** scores your text for free (uses no Claude usage). Green = human, yellow = mixed, red = AI-like. Hover a sentence to see why.
 
 ## Common errors
 | Message | Fix |
 |---|---|
 | `pip is not recognized` | Reinstall Python with "Add to PATH" ticked, or use `python -m pip install -r requirements.txt` |
-| `API key missing or wrong` | Repeat Run step 1 in the same terminal window, check the key has no spaces |
-| `Rate limited` | Wait a minute |
+| `claude command was not found` | Do Setup step 2, then restart your computer |
+| `Claude Code is not signed in` | Do Setup step 3 |
+| Usage limit message | You hit your Claude subscription limit; wait until it resets |
 | Page does not open | Make sure the terminal still shows the app running |
 
 ## Files

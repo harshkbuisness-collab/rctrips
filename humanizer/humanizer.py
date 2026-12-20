@@ -1,17 +1,25 @@
-"""Rewrites AI-sounding text so it reads like a person wrote it (Claude API)."""
+"""Rewrites AI-sounding text so it reads like a person wrote it.
+
+Two ways to reach Claude:
+- "cli" (default when no API key): uses Claude Code on this computer, which is
+  signed in to your Claude subscription. No API key or extra cost.
+- "api": uses an Anthropic API key from ANTHROPIC_API_KEY or api_key.txt.
+"""
 from concurrent.futures import ThreadPoolExecutor
-
 import os
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
-
-import anthropic
 
 _key_file = Path(__file__).with_name("api_key.txt")
 if not os.environ.get("ANTHROPIC_API_KEY") and _key_file.exists():
     os.environ["ANTHROPIC_API_KEY"] = _key_file.read_text().strip()
 
 MODEL = "claude-opus-5-5"
-client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY or an `ant auth login` profile
+BACKEND = "api" if os.environ.get("ANTHROPIC_API_KEY") else "cli"
+CLAUDE_BIN = shutil.which("claude")
+_client = None
 
 TONES = {
     "standard": "Neutral, clear, everyday writing.",
@@ -42,8 +50,13 @@ Rules:
 CRITIC = """Here is your rewrite. Edit it once more. Find any sentence that still sounds machine-written (stock phrases, even rhythm, generic filler, symmetrical structure, em dashes, over-polished transitions) and fix only those. Keep the meaning and facts identical. Output ONLY the final text."""
 
 
-def _call(messages, effort: str) -> str:
-    resp = client.beta.messages.create(
+def _call_api(messages, effort: str) -> str:
+    global _client
+    import anthropic
+
+    if _client is None:
+        _client = anthropic.Anthropic()
+    resp = _client.beta.messages.create(
         model=MODEL,
         max_tokens=16000,
         system=SYSTEM,
@@ -55,6 +68,44 @@ def _call(messages, effort: str) -> str:
     if resp.stop_reason == "refusal":
         raise RuntimeError("The model declined this text.")
     return "".join(b.text for b in resp.content if b.type == "text").strip()
+
+
+def _call_cli(messages, effort: str) -> str:
+    if not CLAUDE_BIN:
+        raise RuntimeError(
+            "Claude Code command line was not found. See README section "
+            "'Install the claude command'."
+        )
+    # Flatten the conversation into one prompt for a single headless run.
+    parts = []
+    for m in messages:
+        tag = "PREVIOUS DRAFT" if m["role"] == "assistant" else "INSTRUCTIONS"
+        parts.append(f"[{tag}]\n{m['content']}")
+    prompt = "\n\n".join(parts)
+    cmd = [
+        CLAUDE_BIN, "-p",
+        "--system-prompt", SYSTEM,
+        "--tools", "",
+        "--strict-mcp-config",
+        "--no-session-persistence",
+        "--output-format", "text",
+        "--effort", effort,
+    ]
+    with tempfile.TemporaryDirectory() as empty_dir:  # no project files in reach
+        r = subprocess.run(
+            cmd, input=prompt, capture_output=True, text=True,
+            encoding="utf-8", cwd=empty_dir, timeout=600,
+        )
+    if r.returncode != 0:
+        msg = (r.stderr or r.stdout).strip()[-400:]
+        if "login" in msg.lower() or "auth" in msg.lower():
+            msg = "Claude Code is not signed in. Open a terminal, run: claude  then type /login"
+        raise RuntimeError(msg or "Claude Code failed.")
+    return r.stdout.strip()
+
+
+def _call(messages, effort: str) -> str:
+    return _call_api(messages, effort) if BACKEND == "api" else _call_cli(messages, effort)
 
 
 def humanize_one(text: str, tone: str, language: str, enhanced: bool, seed: int) -> str:
@@ -72,6 +123,6 @@ def humanize_one(text: str, tone: str, language: str, enhanced: bool, seed: int)
 
 def humanize(text: str, tone="standard", language="auto", enhanced=False, variations=1) -> list[str]:
     variations = max(1, min(5, int(variations)))
-    with ThreadPoolExecutor(max_workers=variations) as pool:
+    with ThreadPoolExecutor(max_workers=min(variations, 3)) as pool:
         futs = [pool.submit(humanize_one, text, tone, language, enhanced, i) for i in range(variations)]
         return [f.result() for f in futs]

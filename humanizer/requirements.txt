@@ -1,2 +1,2 @@
-anthropic>=1.0.0
 flask>=3.0
+# Optional, only if you use an API key: anthropic>=1.0.0
