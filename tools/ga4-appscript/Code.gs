@@ -16,6 +16,9 @@ function onOpen() {
     .addSeparator()
     .addItem('4. Check GA4 settings (read only)', 'checkGa4Settings')
     .addItem('5. Apply GA4 fixes', 'applyGa4Fixes')
+    .addSeparator()
+    .addItem('6. Check GTM (read only)', 'checkGtm')
+    .addItem('7. Apply GTM Meta Lead fix (publishes)', 'applyGtmLeadFix')
     .addToUi();
 }
 
