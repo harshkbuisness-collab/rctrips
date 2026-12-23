@@ -12,6 +12,9 @@ function onOpen() {
     .addItem('1. Setup config sheet', 'setup')
     .addItem('2. Refresh all reports', 'refreshAll')
     .addItem('3. Turn on daily auto refresh (7am)', 'createDailyTrigger')
+    .addSeparator()
+    .addItem('4. Check GA4 settings (read only)', 'checkGa4Settings')
+    .addItem('5. Apply GA4 fixes', 'applyGa4Fixes')
     .addToUi();
 }
 
