@@ -10,7 +10,7 @@ const TARGET = {
   measurementId: 'G-3DBM3KV46V',
   keyEvent: 'generate_lead',
   retention: 'FOURTEEN_MONTHS',
-  dim: { parameterName: 'form_name', displayName: 'Form Name', scope: 'EVENT' },
+  dims: [{ parameterName: 'form_name', displayName: 'Form Name', scope: 'EVENT' }, { parameterName: 'button_text', displayName: 'Button Text', scope: 'EVENT' }],
   channelGroupName: 'RC Trips Channels'
 };
 
@@ -57,7 +57,8 @@ function readState_() {
 
 function checkGa4Settings() {
   const s = readState_();
-  const hasDim = s.dims.some(d => d.parameterName === TARGET.dim.parameterName);
+  const missingDims = TARGET.dims.filter(t => !s.dims.some(d => d.parameterName === t.parameterName)).map(t => t.parameterName);
+  const hasDim = missingDims.length === 0;
   const hasCg = s.cgs.some(c => c.displayName === TARGET.channelGroupName);
   const rows = [
     ['Setting', 'Now', 'Target', 'OK?'],
@@ -65,7 +66,7 @@ function checkGa4Settings() {
     ['1. Form interactions (Read More counted as form_submit)', String(s.em.formInteractionsEnabled), 'false', s.em.formInteractionsEnabled ? 'NO' : 'yes'],
     ['2. Key events', s.kes.join(', ') || '(none)', 'includes ' + TARGET.keyEvent, s.kes.indexOf(TARGET.keyEvent) >= 0 ? 'yes' : 'NO'],
     ['3. Data retention', s.ret.eventDataRetention, TARGET.retention, s.ret.eventDataRetention === TARGET.retention ? 'yes' : 'NO'],
-    ['4. Custom dimension form_name', hasDim ? 'exists' : 'missing', 'exists', hasDim ? 'yes' : 'NO'],
+    ['4. Custom dimensions form_name, button_text', hasDim ? 'exist' : 'missing: ' + missingDims.join(', '), 'exist', hasDim ? 'yes' : 'NO'],
     ['5. Channel group "' + TARGET.channelGroupName + '"', hasCg ? 'exists' : 'missing', 'exists (Meta Ads + Google Ads for medium sponsored)', hasCg ? 'yes' : 'NO'],
     ['Other enhanced measurement', 'page views ' + s.em.streamEnabled + ', scrolls ' + s.em.scrollsEnabled + ', outbound ' + s.em.outboundClicksEnabled + ', search ' + s.em.siteSearchEnabled + ', downloads ' + s.em.fileDownloadsEnabled, 'keep on', ''],
     ['Checked at', new Date(), '', '']
@@ -98,7 +99,7 @@ function googleAdsRule_() {
 function applyGa4Fixes() {
   const ui = SpreadsheetApp.getUi();
   const s = checkGa4Settings();
-  const ok = ui.alert('Apply GA4 fixes to ' + s.prop + '?\n\n1. Form interactions OFF\n2. generate_lead as key event\n3. Data retention 14 months\n4. Custom dimension Form Name\n5. Channel group RC Trips Channels\n\nOnly items marked NO in GA4_Settings_Check will change.', ui.ButtonSet.YES_NO);
+  const ok = ui.alert('Apply GA4 fixes to ' + s.prop + '?\n\n1. Form interactions OFF\n2. generate_lead as key event\n3. Data retention 14 months\n4. Custom dimensions Form Name + Button Text\n5. Channel group RC Trips Channels\n\nOnly items marked NO in GA4_Settings_Check will change.', ui.ButtonSet.YES_NO);
   if (ok !== ui.Button.YES) { ui.alert('Nothing changed.'); return; }
   const log = [];
   const step = (name, fn) => { try { log.push(name + ': ' + fn()); } catch (e) { log.push(name + ': ERROR ' + e.message); } };
@@ -119,9 +120,10 @@ function applyGa4Fixes() {
     return 'set to 14 months';
   });
   step('4. Custom dimension', () => {
-    if (s.dims.some(d => d.parameterName === TARGET.dim.parameterName)) return 'already exists';
-    api_('post', 'v1beta/' + s.prop + '/customDimensions', TARGET.dim);
-    return 'created';
+    const todo = TARGET.dims.filter(t => !s.dims.some(d => d.parameterName === t.parameterName));
+    if (!todo.length) return 'already exist';
+    todo.forEach(t => api_('post', 'v1beta/' + s.prop + '/customDimensions', t));
+    return 'created ' + todo.map(t => t.parameterName).join(', ');
   });
   step('5. Channel group', () => {
     if (s.cgs.some(c => c.displayName === TARGET.channelGroupName)) return 'already exists';

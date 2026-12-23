@@ -11,6 +11,7 @@ function onOpen() {
     .addItem('0. Delete old data tabs', 'cleanOldData')
     .addItem('1. Setup config sheet', 'setup')
     .addItem('2. Refresh all reports', 'refreshAll')
+    .addItem('2b. Refresh only channel tabs (7 to 10)', 'refreshChannelsMenu')
     .addItem('3. Turn on daily auto refresh (7am)', 'createDailyTrigger')
     .addSeparator()
     .addItem('4. Check GA4 settings (read only)', 'checkGa4Settings')
@@ -143,6 +144,8 @@ function refreshAll() {
     ['screenPageViews', 'activeUsers', 'keyEvents'],
     null, 'screenPageViews'));
 
+  try { out.push.apply(out, refreshChannels()); } catch (e) { out.push('Channel tabs ERROR: ' + e.message); }
+
   SpreadsheetApp.getActive().getSheetByName(CONFIG_SHEET).getRange('B5').setValue(new Date());
   Logger.log(out.join('\n'));
   try { SpreadsheetApp.getUi().alert('Done\n' + out.join('\n')); } catch (e) {}
@@ -152,4 +155,9 @@ function createDailyTrigger() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'refreshAll').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('refreshAll').timeBased().everyDays(1).atHour(7).create();
   SpreadsheetApp.getUi().alert('Daily refresh at about 7am is on.');
+}
+
+function refreshChannelsMenu() {
+  const log = refreshChannels();
+  SpreadsheetApp.getUi().alert('Done\n' + log.join('\n'));
 }
