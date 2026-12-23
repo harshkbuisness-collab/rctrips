@@ -6,11 +6,15 @@ S=sess(); FID=31; OFFER='1,05,000'
 PK={1160:('Delhi','1,20,000',380),1161:('Mumbai','1,22,000',381)}
 S1,S2='<!--RC-OFFER-START-->','<!--RC-OFFER-END-->'
 def box(old=None):
-    price=(f"<s style='opacity:.8'>&#8377;{old}</s> &nbsp;" if old else '')+f"<strong style='font-size:26px'>&#8377;{OFFER}</strong> per person"
-    note=('' if old else 'Delhi &amp; Mumbai departures. ')+'Valid on bookings till <strong>5 January 2027</strong>.'
-    return (S1+"<div style='font-family:Poppins,Inter,sans-serif;background:linear-gradient(90deg,#C1373B,#E8730C);color:#fff;border-radius:14px;padding:16px 20px;margin:0 0 20px;text-align:center'>"
-            "<div style='font-size:20px;font-weight:700'>&#127876; Christmas &amp; New Year Offer &#127881;</div>"
-            f"<div style='font-size:18px;margin-top:6px'>{price}</div><div style='font-size:14px;margin-top:6px'>{note}</div></div>"+S2)
+    was=f"<span style='color:#94a3b8;text-decoration:line-through;font-size:15px;margin-right:8px'>&#8377;{old}</span>" if old else ''
+    who='' if old else "<span style='color:#64748b;font-size:13px'> &middot; Delhi &amp; Mumbai departures</span>"
+    return (S1+"<div style='font-family:Poppins,Inter,sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"
+            "background:#fff;border:1px solid #e5e7eb;border-left:4px solid #C1373B;border-radius:10px;padding:14px 18px;margin:0 0 20px;box-shadow:0 1px 3px rgba(15,23,42,.06)'>"
+            "<div><div style='font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#C1373B'>Limited-period offer</div>"
+            f"<div style='font-size:16px;font-weight:600;color:#1f2937;margin-top:2px'>Christmas &amp; New Year Special Fare{who}</div>"
+            "<div style='font-size:13px;color:#64748b;margin-top:2px'>Valid on bookings until 5 January 2027</div></div>"
+            f"<div style='text-align:right'>{was}<span style='font-size:24px;font-weight:700;color:#111827'>&#8377;{OFFER}</span>"
+            "<div style='font-size:12px;color:#64748b'>per person, twin sharing</div></div></div>"+S2)
 strip=lambda h: re.sub(re.escape(S1)+'.*?'+re.escape(S2),'',h,flags=re.S)
 def offer_prices(h):  # boarding-pass + FAQ prices
     h=h.replace('From Delhi</div><div style="font-weight:600;color:#1f2937">₹1,20,000*','From Delhi</div><div style="font-weight:600;color:#1f2937">₹1,05,000*')
