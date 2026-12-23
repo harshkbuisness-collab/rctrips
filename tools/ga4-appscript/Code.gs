@@ -8,10 +8,25 @@ const CONFIG_SHEET = 'Config';
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('RC Trips GA4')
+    .addItem('0. Delete old data tabs', 'cleanOldData')
     .addItem('1. Setup config sheet', 'setup')
     .addItem('2. Refresh all reports', 'refreshAll')
     .addItem('3. Turn on daily auto refresh (7am)', 'createDailyTrigger')
     .addToUi();
+}
+
+/** Deletes every tab except Config, after showing the list and asking YES/NO. */
+function cleanOldData() {
+  const ss = SpreadsheetApp.getActive();
+  const ui = SpreadsheetApp.getUi();
+  if (!ss.getSheetByName(CONFIG_SHEET)) ss.insertSheet(CONFIG_SHEET);
+  const toDelete = ss.getSheets().filter(sh => sh.getName() !== CONFIG_SHEET);
+  if (!toDelete.length) { ui.alert('No old tabs to delete.'); return; }
+  const names = toDelete.map(sh => '- ' + sh.getName()).join('\n');
+  const ok = ui.alert('These tabs will be DELETED:\n\n' + names + '\n\nOld data can still be restored from File > Version history. Continue?', ui.ButtonSet.YES_NO);
+  if (ok !== ui.Button.YES) { ui.alert('Nothing deleted.'); return; }
+  toDelete.forEach(sh => ss.deleteSheet(sh));
+  ui.alert('Deleted ' + toDelete.length + ' tabs. Now run "1. Setup config sheet".');
 }
 
 function setup() {
