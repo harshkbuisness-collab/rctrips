@@ -6,15 +6,17 @@ S=sess(); FID=31; OFFER='1,05,000'
 PK={1160:('Delhi','1,20,000',380),1161:('Mumbai','1,22,000',381)}
 S1,S2='<!--RC-OFFER-START-->','<!--RC-OFFER-END-->'
 def box(old=None):
-    was=f"<span style='color:#9ca3af;text-decoration:line-through;font-size:16px;margin-right:10px'>&#8377;{old}</span>" if old else ''
-    who='' if old else "<div style='font-size:13px;color:#7f1d1d;margin-top:2px'>Delhi &amp; Mumbai departures</div>"
-    return (S1+"<div style='font-family:Poppins,Inter,sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;"
-            "background:linear-gradient(90deg,#FFF1F1,#FFF8F3);border:1.5px solid #C1373B;border-radius:12px;padding:18px 22px;margin:0 0 22px;box-shadow:0 6px 18px rgba(193,55,59,.15)'>"
-            "<div><span style='display:inline-block;background:#C1373B;color:#fff;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:4px 10px;border-radius:20px'>Limited-period offer</span>"
-            "<div style='font-size:20px;font-weight:700;color:#7f1d1d;margin-top:8px'>Christmas &amp; New Year Special Fare</div>"+who+
-            "<div style='font-size:13px;color:#6b7280;margin-top:4px'>Valid on bookings until <strong style='color:#111827'>5 January 2027</strong></div></div>"
-            f"<div style='text-align:right'>{was}<span style='font-size:30px;font-weight:800;color:#C1373B'>&#8377;{OFFER}</span>"
-            "<div style='font-size:12px;color:#6b7280'>per person, twin sharing</div></div></div>"+S2)
+    was=f"<span style='color:#fecaca;text-decoration:line-through;font-size:17px;margin-right:10px'>&#8377;{old}</span>" if old else ''
+    who='' if old else "<div style='font-size:14px;color:#fde68a;margin-top:2px;font-weight:600'>Delhi &amp; Mumbai departures</div>"
+    return (S1+"<div style='font-family:Poppins,Inter,sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;"
+            "background:linear-gradient(115deg,#7a1418 0%,#C1373B 55%,#d8504a 100%);color:#fff;border-radius:14px;padding:20px 24px;margin:0 0 22px;"
+            "box-shadow:0 10px 24px rgba(122,20,24,.30);border:2px solid #F5C542'>"
+            "<div><span style='display:inline-block;background:#F5C542;color:#5a1010;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:5px 12px;border-radius:20px'>&#9733; Limited-period offer</span>"
+            "<div style='font-size:23px;font-weight:800;margin-top:9px;line-height:1.2'>Christmas &amp; New Year Special Fare</div>"+who+
+            "<div style='font-size:13px;color:#fde2e2;margin-top:5px'>Valid on bookings until <strong style='color:#fff'>5 January 2027</strong></div></div>"
+            f"<div style='text-align:right'>{was}<span style='font-size:34px;font-weight:800;color:#FFD95A'>&#8377;{OFFER}</span>"
+            "<div style='font-size:12px;color:#fde2e2'>per person, twin sharing</div>"
+            "<a href='tel:+917290012474' style='display:inline-block;margin-top:8px;background:#fff;color:#C1373B;font-weight:700;font-size:13px;padding:7px 16px;border-radius:22px;text-decoration:none'>Call to book: +91 72900 12474</a></div></div>"+S2)
 strip=lambda h: re.sub(re.escape(S1)+'.*?'+re.escape(S2),'',h,flags=re.S)
 def offer_prices(h):  # boarding-pass + FAQ prices
     h=h.replace('From Delhi</div><div style="font-weight:600;color:#1f2937">₹1,20,000*','From Delhi</div><div style="font-weight:600;color:#1f2937">₹1,05,000*')
