@@ -46,3 +46,6 @@ Form ID 2345170106325295 (owner created in Ads Manager, 6 questions: city, packa
 Canton Fair Phase 1 on Flyer 3 changed "15 to 17 April" -> "15 to 19 April" (owner request). New image hash c348d4c0993e58887efdf2536726f7e2, creative 4807642646182248.
 New ads: 120251598391160633 (Broad), 120251598391230633 (Interest). Old Combo ads 120251485108880633 + 120251485110690633 PAUSED.
 REVERTED same day (owner: "jese phele tha wese hi rehne do"): v2 ads 120251598391160633 + 120251598391230633 PAUSED, original Combo ads re-activated. Repo flyer restored to original (17 April). Do not edit without asking.
+
+## 2026-12-23: Combo flyer date swap (owner approved: "Haan swap karo")
+Activated v2 19Apr ads 120251598391160633 (Broad) + 120251598391230633 (Interest), both ACTIVE. Paused old 17Apr Combo ads 120251485108880633 (PAUSED) + 120251485110690633 (status PAUSED, effective IN_PROCESS at check).
