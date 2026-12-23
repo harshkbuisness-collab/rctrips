@@ -73,6 +73,7 @@ Wait for owner's next task; otherwise work Pending in order.
 - Source brochure text (pdftotext, bank details removed): `docs/source_pdfs/*.txt`. Original PDFs are NOT in git (contain bank details/QR) — ask user if images from them are needed. Full history, decisions, user preferences, open questions: `docs/HISTORY.md`.
 
 ## Task history
+- 2026-12-23: Morning "CRM employee list not found" fixed: removed duplicate plGet_ from LeadPipeline.gs (CrmLoginGuard.gs version must be the only one). Owner must delete it in Apps Script too.
 - 2026-11-28 A: audited admin flow; APPP 2027 uploaded + redesigned; CAC 2027 updated/created; China Plas 2027 created; TF fixes; Codex image setup.
 - 2026-11-28 B: (inferred from admin) Gulfood, Print South China, Canton, TIMTOS, SIGN/DPES, WHX, GIFA packages created. B: please add details.
 - 2026-11-30 A: repo set up as shared memory (this file, CLAUDE.md, tools, images). Duplicates found, uploads stopped, awaiting user decision.

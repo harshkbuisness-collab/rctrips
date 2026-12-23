@@ -496,16 +496,9 @@ function plSearch_(jar, phone) {
   return out;
 }
 
-// GET that never mistakes the host's "One moment, please..." bot-check page for a real (empty) result —
-// otherwise a duplicate check could see "no leads" and create the lead twice.
-function plGet_(url, jar) {
-  for (let i = 0; i < 4; i++) {
-    const res = crmFetch_(url, jar);
-    if (!/<title>\s*One moment, please/i.test(res.text)) return res;
-    Utilities.sleep(3000 * (i + 1));
-  }
-  throw new Error('CRM busy (bot check page) — will retry next run');
-}
+// plGet_ lives in CrmLoginGuard.gs only (bot-check retry + one re-login on the login page).
+// A second copy here overrode it, so after the overnight session expiry the first morning run
+// failed with "CRM employee list not found" instead of logging in again.
 
 function plSession_(props) {
   const hit = CacheService.getScriptCache().get('rct_crm_jar');
