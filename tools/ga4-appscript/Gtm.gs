@@ -10,6 +10,10 @@ const GTM = 'https://tagmanager.googleapis.com/tagmanager/v2/';
 const GTM_PUBLIC_ID = 'GTM-WHJHLLTN';
 const GTM_EVENT = 'form_submission_success';
 const GTM_TAG_NAME = 'Meta - Lead on form success';
+const CTA_TAG_NAME = 'GA4 - cta_click';
+const CTA_TRIGGER_NAME = 'Click - CTA buttons';
+const CTA_REGEX = 'enquire|callback|get quote|read more|itinerary|package details|book|join the|whatsapp';
+const GA4_ID = 'G-3DBM3KV46V';
 const GTM_TAG_HTML = "<script>if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: document.title }); }</script>";
 
 function gtm_(method, path, body) {
@@ -45,7 +49,9 @@ function gtmState_() {
   const tags = gtm_('get', ws.path + '/tags').tag || [];
   const leadTags = tags.filter(t => t.name === GTM_TAG_NAME ||
     (t.parameter || []).some(p => p.key === 'html' && /fbq\(\s*['"]track['"]\s*,\s*['"]Lead['"]/.test(p.value || '')));
-  return { container, ws, changes, trig, triggers, tags, leadTags, conflicts: (status.mergeConflict || []).length };
+  const ctaTag = tags.find(t => t.name === CTA_TAG_NAME || (t.parameter || []).some(p => p.key === 'eventName' && p.value === 'cta_click'));
+  const ctaTrig = triggers.find(t => t.name === CTA_TRIGGER_NAME);
+  return { container, ws, changes, trig, triggers, tags, leadTags, ctaTag, ctaTrig, conflicts: (status.mergeConflict || []).length };
 }
 
 function checkGtm() {
@@ -58,6 +64,7 @@ function checkGtm() {
     ['Merge conflicts', s.conflicts],
     ['Trigger for ' + GTM_EVENT, s.trig ? s.trig.name + ' (id ' + s.trig.triggerId + ')' : 'missing (will be created)'],
     ['Existing Meta Lead tags', s.leadTags.length ? s.leadTags.map(t => t.name + ' (id ' + t.tagId + ')').join(', ') : 'none (will be created)'],
+    ['Button click tag (cta_click)', s.ctaTag ? 'exists: ' + s.ctaTag.name : 'missing (will be created)'],
     ['Total tags / triggers', s.tags.length + ' / ' + s.triggers.length],
     ['Checked at', new Date()]
   ];
@@ -79,12 +86,14 @@ function applyGtmLeadFix() {
       '\n\nPublishing now would also make those live. Nothing was changed. Send this to Claude.');
     return;
   }
-  if (s.leadTags.length) {
-    ui.alert('A Meta Lead tag already exists: ' + s.leadTags.map(t => t.name).join(', ') + '\nNothing was changed. Send this to Claude.');
+  if (s.leadTags.length && s.ctaTag) {
+    ui.alert('Both tags already exist (Meta Lead and cta_click). Nothing to do.');
     return;
   }
   const ok = ui.alert('Publish to ' + s.container.publicId + '?\n\n1. ' + (s.trig ? 'Use trigger "' + s.trig.name + '"' : 'Create trigger for ' + GTM_EVENT) +
-    '\n2. Create tag "' + GTM_TAG_NAME + '" (Meta Lead only after a successful form)\n3. Create a version and PUBLISH it live', ui.ButtonSet.YES_NO);
+    '\n2. ' + (s.leadTags.length ? 'Meta Lead tag already there, skip' : 'Create tag "' + GTM_TAG_NAME + '" (Meta Lead only after a successful form)') +
+    '\n3. ' + (s.ctaTag ? 'cta_click tag already there, skip' : 'Create tag "' + CTA_TAG_NAME + '" (GA4 event for Enquire, Callback, Read More, WhatsApp... clicks)') +
+    '\n4. Create a version and PUBLISH it live', ui.ButtonSet.YES_NO);
   if (ok !== ui.Button.YES) { ui.alert('Nothing changed.'); return; }
 
   let trig = s.trig;
@@ -92,13 +101,32 @@ function applyGtmLeadFix() {
     trig = gtm_('post', s.ws.path + '/triggers', { name: 'CE - ' + GTM_EVENT, type: 'customEvent',
       customEventFilter: [{ type: 'equals', parameter: [{ type: 'template', key: 'arg0', value: '{{_event}}' }, { type: 'template', key: 'arg1', value: GTM_EVENT }] }] });
   }
-  const tag = gtm_('post', s.ws.path + '/tags', { name: GTM_TAG_NAME, type: 'html', tagFiringOption: 'oncePerEvent',
-    parameter: [{ type: 'template', key: 'html', value: GTM_TAG_HTML }, { type: 'boolean', key: 'supportDocumentWrite', value: 'false' }],
-    firingTriggerId: [trig.triggerId] });
-  const ver = gtm_('post', s.ws.path + ':create_version', { name: 'Meta Lead on form success', notes: 'Added by RC Trips script: Meta Lead fires only on ' + GTM_EVENT });
+  const done = [];
+  if (!s.leadTags.length) {
+    const tag = gtm_('post', s.ws.path + '/tags', { name: GTM_TAG_NAME, type: 'html', tagFiringOption: 'oncePerEvent',
+      parameter: [{ type: 'template', key: 'html', value: GTM_TAG_HTML }, { type: 'boolean', key: 'supportDocumentWrite', value: 'false' }],
+      firingTriggerId: [trig.triggerId] });
+    done.push('Meta Lead tag id ' + tag.tagId + ' on ' + trig.name);
+  }
+  if (!s.ctaTag) {
+    try { gtm_('post', s.ws.path + '/built_in_variables?type=clickText&type=clickUrl&type=clickElement&type=clickClasses&type=clickId'); }
+    catch (e) { if (!/already|exist|409/i.test(e.message)) throw e; }
+    let ct = s.ctaTrig;
+    if (!ct) ct = gtm_('post', s.ws.path + '/triggers', { name: CTA_TRIGGER_NAME, type: 'click',
+      filter: [{ type: 'matchRegex', parameter: [{ type: 'template', key: 'arg0', value: '{{Click Text}}' },
+        { type: 'template', key: 'arg1', value: CTA_REGEX }, { type: 'boolean', key: 'ignore_case', value: 'true' }] }] });
+    const map = (k, v) => ({ type: 'map', map: [{ type: 'template', key: 'parameter', value: k }, { type: 'template', key: 'parameterValue', value: v }] });
+    const cta = gtm_('post', s.ws.path + '/tags', { name: CTA_TAG_NAME, type: 'gaawe', tagFiringOption: 'oncePerEvent',
+      parameter: [{ type: 'template', key: 'eventName', value: 'cta_click' },
+        { type: 'template', key: 'measurementIdOverride', value: GA4_ID },
+        { type: 'list', key: 'eventSettingsTable', list: [map('button_text', '{{Click Text}}'), map('page_path', '{{Page Path}}'), map('click_url', '{{Click URL}}')] }],
+      firingTriggerId: [ct.triggerId] });
+    done.push('cta_click tag id ' + cta.tagId + ' on ' + ct.name);
+  }
+  const ver = gtm_('post', s.ws.path + ':create_version', { name: 'Meta Lead fix + cta_click', notes: 'Added by RC Trips script: ' + done.join('; ') });
   if (ver.compilerError || !ver.containerVersion) throw new Error('Version not created: ' + JSON.stringify(ver).slice(0, 300));
   const pub = gtm_('post', ver.containerVersion.path + ':publish');
-  ui.alert('Done\n\nTag id ' + tag.tagId + ' on trigger ' + trig.name + '\nPublished version ' +
+  ui.alert('Done\n\n' + done.join('\n') + '\nPublished version ' +
     (pub.containerVersion ? pub.containerVersion.containerVersionId : '?') +
     '\n\nLast manual step: Events Manager > dataset 1560588521608372 > delete the 2 button Lead rules ("Get a Callback", "Submit").');
 }
