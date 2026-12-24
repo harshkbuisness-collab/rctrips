@@ -50,7 +50,7 @@ REVERTED same day (owner: "jese phele tha wese hi rehne do"): v2 ads 12025159839
 ## 2026-12-23: Combo flyer date swap (owner approved: "Haan swap karo")
 Activated v2 19Apr ads 120251598391160633 (Broad) + 120251598391230633 (Interest), both ACTIVE. Paused old 17Apr Combo ads 120251485108880633 (PAUSED) + 120251485110690633 (status PAUSED, effective IN_PROCESS at check).
 
-## 2026-12-23: Website leads campaign (DRAFT, not published)
+## 2026-12-23: Website leads campaign (PUBLISHED 24 Dec, ₹500/day)
 Campaign 120251731506860633 "CHINAPLAS 2027 || WEBSITE LEADS || Dec24", ₹500/day CBO, ad set 120251731512860633 (website, pixel LEAD, Broad copy, A+A off).
 New flyers (website-creatives/v2) uploaded: Combo 1f6b2092..., Offer bdef6a06..., Proof dd2a5290..., Pain 7d648889...
 Draft ads now use v2 creatives: Combo ad ...517080633 -> cr 1494661032644677, Offer ...517260633 -> 1496781469301046, Proof ...517280633 -> 1641708517214697, Pain ...517310633 -> 2038534310174198. UTM utm_source=meta&utm_medium=sponsored&utm_campaign=chinaplas-2027-web-{combo|offer|proof|pain}.
