@@ -12,6 +12,7 @@ function onOpen() {
     .addItem('1. Setup config sheet', 'setup')
     .addItem('2. Refresh all reports', 'refreshAll')
     .addItem('2b. Refresh only channel tabs (7 to 10)', 'refreshChannelsMenu')
+    .addItem('2c. Refresh only lead source tab (11)', 'refreshLeadSourceMenu')
     .addItem('3. Turn on daily auto refresh (7am)', 'createDailyTrigger')
     .addSeparator()
     .addItem('4. Check GA4 settings (read only)', 'checkGa4Settings')
@@ -148,6 +149,7 @@ function refreshAll() {
     null, 'screenPageViews'));
 
   try { out.push.apply(out, refreshChannels()); } catch (e) { out.push('Channel tabs ERROR: ' + e.message); }
+  try { out.push.apply(out, refreshLeadSource()); } catch (e) { out.push('Lead source tab ERROR: ' + e.message); }
 
   SpreadsheetApp.getActive().getSheetByName(CONFIG_SHEET).getRange('B5').setValue(new Date());
   Logger.log(out.join('\n'));
