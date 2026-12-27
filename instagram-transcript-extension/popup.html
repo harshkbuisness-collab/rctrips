@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Settings</title>
+<style>
+  body { width: 290px; margin: 16px; font: 14px/1.45 system-ui, sans-serif; color: #222; }
+  h1 { font-size: 16px; margin: 0 0 12px; } label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  select { width: 100%; padding: 8px; font: inherit; } p { color: #555; font-size: 12.5px; margin: 6px 0; }
+</style>
+<h1>Instagram Transcript</h1>
+<label for="language">Language spoken in the Reels</label>
+<select id="language">
+  <option value="auto">Detect automatically</option><option value="hi">Hindi</option><option value="en">English</option>
+  <option value="ur">Urdu</option><option value="pa">Punjabi</option><option value="bn">Bengali</option>
+  <option value="gu">Gujarati</option><option value="mr">Marathi</option><option value="ta">Tamil</option>
+  <option value="te">Telugu</option><option value="kn">Kannada</option><option value="ml">Malayalam</option>
+  <option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option>
+  <option value="de">German</option><option value="pt">Portuguese</option><option value="id">Indonesian</option>
+</select>
+<p>Automatic writes Hindi for both Hindi and Urdu speech. For Urdu letters, choose Urdu. If a wrong language is detected, choose the right one here.</p>
+<label for="quality">Quality</label>
+<select id="quality">
+  <option value="best">Best (recommended)</option><option value="fast">Fast, less accurate</option>
+</select>
+<label for="device">Run on</label>
+<select id="device">
+  <option value="auto">Automatic (graphics card if possible)</option><option value="cpu">Processor only (slower)</option>
+</select>
+<p>If the text is garbage or it gets stuck, choose Processor only.</p>
+<p>The speech model is downloaded once, the first time you use it.</p>
+<script src="popup.js"></script></html>

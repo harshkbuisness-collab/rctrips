@@ -1,0 +1,28 @@
+.ytd-dl {
+  position: absolute; top: 12px; right: 12px; z-index: 70;
+  display: flex; border-radius: 18px; overflow: hidden;
+  background: rgba(0, 0, 0, .75); font: 500 13px/1 Roboto, Arial, sans-serif;
+  transition: opacity .15s;
+}
+.ytd-dl.short { top: 72px; }
+.ytd-dl[hidden] { display: none; }
+.ytd-dl button {
+  all: unset; box-sizing: border-box; padding: 11px 13px; color: #fff; cursor: pointer;
+}
+.ytd-dl button + button { border-left: 1px solid rgba(255, 255, 255, .3); }
+.ytd-dl button:hover, .ytd-dl button:focus-visible { background: #c00; }
+.ytd-dl.busy button { cursor: wait; opacity: .6; }
+/* Hide together with YouTube's own controls while the video is playing. */
+.ytp-autohide > .ytd-dl:not(.busy):not(.short) { opacity: 0; pointer-events: none; }
+.ytd-dl-toast {
+  position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 2147483647;
+  max-width: 80vw; padding: 13px 18px; border-radius: 8px;
+  background: #0f0f0f; color: #fff; border: 1px solid #444; font: 14px/1.4 Roboto, Arial, sans-serif;
+}
+.ytd-dl-toast.error { background: #a00; }
+/* Channel page button */
+.ytd-dl-bulk { position: fixed; top: auto; right: 24px; bottom: 24px; z-index: 2147483646; background: #c00; }
+.ytd-dl-bulk button { padding: 14px 18px; }
+.ytd-dl-bulk button:hover, .ytd-dl-bulk button:focus-visible { background: #900; }
+.ytd-dl-bulk button[hidden] { display: none; }
+.ytd-dl-frame { position: fixed; left: -2000px; top: 0; width: 480px; height: 270px; border: 0; }
