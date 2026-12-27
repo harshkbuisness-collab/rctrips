@@ -6,6 +6,12 @@ One click downloads the transcript in the language spoken in the video, never a 
 - **⬇ Transcript**: clean text file (`.txt`)
 - **SRT**: subtitle file with timings (`.srt`)
 
+## All videos of a channel in one file
+
+Open a channel's **Shorts**, **Videos** or **Live** tab and click the red **⬇ All … transcripts (1 file)** button at the bottom right.
+You get one `.txt` with the title, views, link and transcript of every video, newest first.
+Keep the tab open and in front while it counts up. **Stop & save** downloads what is ready so far.
+
 No account, API key or server. Works in Chrome, Edge and Brave.
 
 ## Install
@@ -29,4 +35,4 @@ Do not delete or move the folder afterwards; Chrome loads the extension from it.
 
 ## Test
 
-`LC_ALL=C.UTF-8 node test/test.js` (needs Playwright) runs the extension in Chromium against a simulated YouTube page.
+`LC_ALL=C.UTF-8 node test/test.js` and `node test/channel.js` (need Playwright) run the extension in Chromium against a simulated YouTube page.
