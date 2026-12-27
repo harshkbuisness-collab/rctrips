@@ -12,6 +12,8 @@ fs.writeFileSync(ext + '/manifest.json', JSON.stringify(manifest));
 
 (async () => {
   const hits = {};
+  let blocked = false; // true: every data request refused; 'lists': only the profile lists
+  let lookups = 0;
   const server = http.createServer((q, r) => {
     hits[q.url] = (hits[q.url] || 0) + 1;
     const f = path.join(media, path.basename(q.url));
@@ -20,7 +22,7 @@ fs.writeFileSync(ext + '/manifest.json', JSON.stringify(manifest));
   }).listen(0, '127.0.0.1');
   await new Promise((r) => server.once('listening', r));
   const at = (f) => `http://127.0.0.1:${server.address().port}/${f}`;
-  const reel = (code, file, views, text) => ({ code, media_type: 2, play_count: views, user: { username: 'demo' }, caption: { text }, has_audio: true,
+  const reel = (code, file, views, text) => ({ code, media_type: 2, play_count: views, user: { username: 'demo', pk: '42' }, caption: { text }, has_audio: true,
     video_dash_manifest: `<MPD><Period><AdaptationSet><Representation codecs="mp4a.40.42"><BaseURL>${at('wrong.mp4')}</BaseURL></Representation></AdaptationSet></Period></MPD>`, video_versions: [{ url: at(file) }] });
   const all = {
     HINDI000001: reel('HINDI000001', 'hi.mp4', 1234567, 'हिन्दी रील: पहली\n#tag'),
@@ -35,6 +37,17 @@ fs.writeFileSync(ext + '/manifest.json', JSON.stringify(manifest));
   const ctx = await chromium.launchPersistentContext(profileDir, { channel: 'chromium', args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
   await ctx.route('https://www.instagram.com/**', (route) => {
     const q = route.request(), u = new URL(q.url());
+    const json = (o) => `<script type="application/json">${JSON.stringify({ require: [{ deep: o }] })}</script>`;
+    const html = (body) => route.fulfill({ contentType: 'text/html', body: '<meta charset=utf-8><body style="height:5000px">' + body });
+    if (blocked === 'lists' && u.pathname.includes('web_profile_info')) return route.fulfill({ status: 404, body: '<html>' });
+    if (blocked === 'lists' && u.pathname.includes('clips/user')) { lookups += new URLSearchParams(q.postData()).get('target_user_id') === '42'; return route.fulfill({ status: 400, json: { status: 'fail' } }); }
+    if (blocked === 'lists' && u.pathname.includes('feed/user/42')) return route.fulfill({ status: 400, json: { status: 'fail' } });
+    if (blocked === true && u.pathname.startsWith('/api/')) return route.fulfill({ status: 400, json: { message: 'useragent mismatch', status: 'fail' } });
+    if (blocked && u.pathname === '/graphql/query') return route.fulfill({ json: { data: { media: { ...all.ENGLISH0002, code: 'VIEWER00006', caption: { text: 'From viewer' } } } } });
+    if (blocked && u.pathname === '/reels/VIEWER00006/') return html(`<script>const x=new XMLHttpRequest();x.open('POST','/graphql/query');x.send()</script>`);
+    if (blocked && u.pathname === '/demo/reels/') return html(['HINDI000001', 'ENGLISH0002'].map((c) => `<a href="/demo/reel/${c}/">r</a>`).join('') + json({ media: { code: 'ENGLISH0002', play_count: 777, caption: null } })
+      + `<script>addEventListener('scroll',()=>setTimeout(()=>{if(!window.d){d=1;document.body.insertAdjacentHTML('beforeend','<a href="/demo/reel/MUSIC000003/">r</a>')}},300))</script>`);
+    if (blocked && all[u.pathname.split('/')[2]]) return html(json({ items: [all[u.pathname.split('/')[2]]] }));
     if (!u.pathname.startsWith('/api/')) return route.fulfill({ contentType: 'text/html', headers: { 'content-security-policy': "script-src 'none'" }, body: '<meta charset=utf-8><body style="background:#fafafa">' });
     assert.equal(q.headers()['x-ig-app-id'], '936619743392459');
     if (u.pathname.includes('web_profile_info')) return route.fulfill({ json: { data: { user: { id: u.searchParams.get('username') === 'demo' ? '42' : '43' } } } });
@@ -82,7 +95,7 @@ fs.writeFileSync(ext + '/manifest.json', JSON.stringify(manifest));
   assert.match(text, /5\. Expired link\r\nViews: 7/);
   assert(!text.includes('NOTE'));
 
-  for (const [url, message] of [['other/', /logged in/], ['reel/MUSIC000003/', /No speech/]]) {
+  for (const [url, message] of [['other/', /not logged in/], ['reel/MUSIC000003/', /No speech/]]) {
     await p.goto('https://www.instagram.com/' + url);
     await p.locator('.igt-bar button').first().click();
     await p.locator('.igt-toast.error', { hasText: message }).waitFor({ timeout: 60000 });
@@ -92,6 +105,28 @@ fs.writeFileSync(ext + '/manifest.json', JSON.stringify(manifest));
     await p.waitForTimeout(900);
     assert.equal(await p.locator('.igt-bar:not([hidden])').count(), shown, url);
   }
+  blocked = true;
+  await settings.evaluate(async () => { const s = await chrome.storage.local.get(null); await chrome.storage.local.remove(Object.keys(s).filter((k) => k.startsWith('t:'))); });
+  await p.goto('https://www.instagram.com/reel/ENGLISH0002/');
+  assert.match((await file('⬇ Transcript'))[1], /Second reel[^]*your country/);
+  await p.goto('https://www.instagram.com/reels/VIEWER00006/');
+  assert.match((await file('⬇ Transcript'))[1], /From viewer\r\nViews: 55[^]*your country/);
+  await p.goto('https://www.instagram.com/demo/reels/');
+  for (const round of ['new', 'remembered']) {
+    [name, text] = await file(/All Reels/);
+    assert.match(text, /Reels: 3 of 3 \(2 with transcript, 1 without speech, 0 failed\)/, round);
+    assert.match(text, /1\. हिन्दी रील: पहली\r\nViews: 1,234,567/, round);
+  }
+  blocked = 'lists';
+  await p.goto('https://www.instagram.com/demo/reels/');
+  [name, text] = await file(/All Reels/);
+  assert.match(text, /Reels: 3 of 3 \(2 with transcript/);
+  assert.equal(lookups, 1, 'profile number taken from a Reel');
+  blocked = true;
+  await ctx.addCookies([{ name: 'ds_user_id', value: '1', domain: '.instagram.com', path: '/' }]);
+  await p.goto('https://www.instagram.com/reel/UNKNOWN0009/');
+  await p.locator('.igt-bar button').first().click();
+  await p.locator('.igt-toast.error', { hasText: /Details: media.*400 useragent mismatch; reel page/ }).waitFor({ timeout: 60000 });
   console.log('ALL OK');
   clearInterval(watch);
   await ctx.close(); server.close();
