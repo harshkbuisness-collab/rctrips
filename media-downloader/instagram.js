@@ -451,6 +451,35 @@
       if (at?.kind === 'reel') savePost(at.code, mp3);
     });
   }
+  // ---------- A button on every post in the home feed ----------
+
+  function postCode(article) {
+    const links = [...article.querySelectorAll('a[href]')];
+    const code = (a) => a?.pathname.match(/^(?:\/[\w.]+)?\/(?:p|reel)\/([\w-]{8,})/)?.[1];
+    return code(links.find((a) => a.querySelector('time') && code(a))) || code(links.find(code)); // the "6h" link names the post
+  }
+  function placeFeed() {
+    for (const article of document.querySelectorAll('article')) {
+      const old = article.querySelector(':scope > .igt-feed');
+      if (where() || !postCode(article)) { old?.remove(); continue; }
+      if (old) continue;
+      if (getComputedStyle(article).position === 'static') article.style.position = 'relative';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'igt-feed';
+      button.textContent = '⬇ Download';
+      button.title = 'Download every photo and video of this post';
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const code = postCode(article);
+        if (job) toast('Please wait until the current download is finished.');
+        else if (code) savePost(code, false);
+      });
+      article.append(button);
+    }
+  }
+
   place();
-  setInterval(place, 700); // Instagram changes pages without reloading
+  setInterval(() => { place(); placeFeed(); }, 700); // Instagram changes pages without reloading
 })();

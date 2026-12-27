@@ -13,3 +13,8 @@
   background: #0f0f0f; color: #fff; border: 1px solid #444; font: 14px/1.4 system-ui, sans-serif;
 }
 .igt-toast.error { background: #a00; }
+.igt-feed {
+  all: unset; position: absolute; top: 14px; right: 56px; z-index: 5; box-sizing: border-box;
+  padding: 8px 12px; border-radius: 16px; background: #c13584; color: #fff; cursor: pointer; font: 600 12px/1 system-ui, sans-serif;
+}
+.igt-feed:hover, .igt-feed:focus-visible { background: #8a2460; }

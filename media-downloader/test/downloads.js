@@ -46,6 +46,7 @@ const AT = 'http://127.0.0.1:8099/';
   await ctx.route('https://www.instagram.com/**', (route) => {
     const u = new URL(route.request().url()), id = u.pathname.match(/media\/(\d+)\/info/)?.[1];
     if (id) return route.fulfill({ json: { items: [byId[id]] } });
+    if (u.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<meta charset=utf-8><body>' + ['CAROUSEL001', 'PHOTOPHOTO1'].map((c) => `<article style="width:470px;height:330px;margin:20px;border:1px solid #ccc"><header style="padding:20px"><a href="/demo/">demo</a> <a href="/demo/p/${c}/"><time>6h</time></a><b style="float:right">...</b></header><div onclick="window.opened=1" style="height:240px;background:#123"></div></article>`).join('') + '<article>Suggested for you</article>' });
     // the page itself knows only a part of the carousel: that must not be enough
     return route.fulfill({ contentType: 'text/html', body: `<meta charset=utf-8><body><script type="application/json">${JSON.stringify({ code: 'CAROUSEL001', media_type: 8, carousel_media_count: 3, carousel_media: posts.CAROUSEL001.carousel_media.slice(0, 1) })}</script>` });
   });
@@ -72,6 +73,16 @@ const AT = 'http://127.0.0.1:8099/';
   got = await taken(1);
   assert.equal(got[0].name, 'demo - मेरी पोस्ट एक 50.mp3');
   fs.copyFileSync(got[0].file, path.join(www, 'result.mp3'));
+  await ig.goto('https://www.instagram.com/');
+  await ig.locator('.igt-feed').nth(1).waitFor();
+  assert.equal(await ig.locator('.igt-feed').count(), 2, 'one button per real post');
+  if (process.env.SHOT) await ig.screenshot({ path: process.env.SHOT + '-feed.png' });
+  await ig.locator('.igt-feed').first().click();
+  await toast(ig, 'all 3 photos and videos');
+  assert.deepEqual((await taken(3)).map((g) => path.basename(g.url)), ['one.jpg', 'abcdefghijk.mp4', 'two.jpg']);
+  await ig.locator('.igt-feed').nth(1).click();
+  assert.equal(path.basename((await taken(1))[0].url), 'one.jpg');
+  assert.equal(await ig.evaluate(() => window.opened), undefined);
   console.log('ok Instagram: carousel, photo, Reel video, MP3');
 
   // ---------- Pinterest (simulated) ----------
