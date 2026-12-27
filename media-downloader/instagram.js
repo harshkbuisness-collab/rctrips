@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const { sleep, engine, toast, saveFiles, saveMp3, saveText, explain } = TD;
 
   // ---------- What is on screen ----------
 
@@ -51,6 +51,20 @@
   addEventListener('message', (e) => {
     if (e.source === window && typeof e.data?.igtData === 'string') learnText(e.data.igtData);
   });
+  // Every photo and video of a post, in order, in the best size.
+  const largest = (list) => list.reduce((a, b) => ((b.width || 0) * (b.height || 0) > (a.width || 0) * (a.height || 0) ? b : a));
+  function postFiles(media) {
+    const parts = media?.carousel_media?.length ? media.carousel_media : [media];
+    const files = parts.map((m) => {
+      if (m?.video_versions?.length) return { url: largest(m.video_versions).url, kind: 'mp4' };
+      if (m?.media_type === 2) return null; // a video whose link is not loaded yet
+      const image = m?.image_versions2?.candidates;
+      return image?.length ? { url: largest(image).url, kind: 'jpg' } : null;
+    });
+    const all = files.every(Boolean) && (media.media_type !== 8 || media.carousel_media?.length >= (media.carousel_media_count || 1));
+    return all ? files : [];
+  }
+  const hasFiles = (m) => !!m && postFiles(m).length > 0;
   const hasVideo = (m) => [m, ...(m?.carousel_media || [])].some((x) => x?.video_versions?.length);
 
   async function api(path, form) {
@@ -112,11 +126,11 @@
   }
 
   // Three ways, easiest first: already on the page, Instagram's data request, the Reel's own page.
-  async function getReel(code, fresh) {
+  async function getMedia(code, ready, fresh) {
     const problems = [];
     if (fresh) known.delete(code);
     else learnPage(document);
-    if (!hasVideo(known.get(code))) {
+    if (!ready(known.get(code))) {
       try {
         const media = (await api(`media/${mediaId(code)}/info/`)).items?.[0];
         if (media) learn({ ...media, code });
@@ -126,22 +140,24 @@
         problems.push(e.message.split('Details: ')[1] || e.message);
       }
     }
-    if (!hasVideo(known.get(code))) {
+    if (!ready(known.get(code))) {
       try {
         const res = await fetch(`/reel/${code}/`, { signal: AbortSignal.timeout(30000) });
         if (res.status === 429) throw Object.assign(new Error('Instagram says there were too many requests. Wait 30 minutes and try again.'), { limit: true });
         learnPage(new DOMParser().parseFromString(await res.text(), 'text/html'));
-        if (!hasVideo(known.get(code))) problems.push(`reel page ${res.status} without video`);
+        if (!ready(known.get(code))) problems.push(`reel page ${res.status} without media`);
       } catch (e) {
         if (e.limit) throw e;
         problems.push(`reel page ${e.message}`);
       }
     }
     const media = known.get(code);
-    if (hasVideo(media)) return readMedia(media);
-    if (media?.media_type === 1) throw new Error('This post is not a video.');
+    if (ready(media)) return media;
+    if (ready === hasVideo && media && postFiles(media).length) throw new Error('This post is not a video.');
     throw refused(problems.join('; '));
   }
+
+  const getReel = async (code, fresh) => readMedia(await getMedia(code, hasVideo, fresh));
 
   async function profileId(username) {
     try {
@@ -246,43 +262,6 @@
     return { reels: [...found.values()], complete };
   }
 
-  // ---------- Speech to text (in the extension's hidden page) ----------
-
-  let port = null, jobs = 0;
-  const waiting = new Map();
-
-  async function engine(request, show) {
-    if (!port) {
-      const reply = await chrome.runtime.sendMessage('open-engine');
-      if (reply?.error) throw new Error(reply.error);
-      for (let i = 0; !port; i++) { // the hidden page needs a moment to start
-        const p = chrome.runtime.connect({ name: 'engine' });
-        const alive = await Promise.race([new Promise((r) => p.onDisconnect.addListener(() => r(false))), sleep(400).then(() => true)]);
-        if (alive) port = p;
-        else if (i > 25) throw new Error('The speech engine did not start. Reload the extension and refresh this page.');
-        else await sleep(300);
-      }
-      port.onMessage.addListener((m) => {
-        const w = waiting.get(m.id);
-        if (!w) return;
-        if (m.say) return w.show(m.say);
-        waiting.delete(m.id);
-        if (m.error) w.reject(Object.assign(new Error(m.error), { code: m.code }));
-        else w.resolve(m.result);
-      });
-      port.onDisconnect.addListener(() => {
-        port = null;
-        for (const w of waiting.values()) w.reject(new Error('The speech engine stopped. Refresh the page and try again.'));
-        waiting.clear();
-      });
-    }
-    const id = ++jobs;
-    return new Promise((resolve, reject) => {
-      waiting.set(id, { resolve, reject, show });
-      port.postMessage({ id, ...request });
-    });
-  }
-
   async function transcribe(reel, settings, show) {
     // Finished Reels are remembered, so a stopped run continues where it left off.
     const key = `t:${reel.code}:${settings.language}:${settings.quality}:${settings.device}`;
@@ -340,32 +319,11 @@
     r.error ? `[Transcript could not be made: ${r.error}]` : r.text || '[No speech in this Reel]', '', '',
   ].join('\r\n');
 
-  function save(text, title, extension) {
-    const safe = title.replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim();
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff', text], { type: 'text/plain;charset=utf-8' }));
-    a.download = `${[...safe].slice(0, 90).join('').trim()}.${extension}`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  }
-
   // ---------- Buttons ----------
-
-  let toastTimer;
-  function toast(message, isError) {
-    document.querySelector('.igt-toast')?.remove();
-    const el = document.createElement('div');
-    el.className = 'igt-toast' + (isError ? ' error' : '');
-    el.setAttribute('role', 'status');
-    el.textContent = message;
-    document.body.append(el);
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.remove(), isError ? 12000 : 6000);
-  }
 
   const bar = document.createElement('div');
   bar.className = 'igt-bar';
-  const [mainButton, sideButton] = ['', ''].map(() => {
+  const [mainButton, sideButton, saveButton, mp3Button] = ['', '', '', ''].map(() => {
     const b = document.createElement('button');
     b.type = 'button';
     bar.append(b);
@@ -384,6 +342,8 @@
     if (!job && at) {
       label(mainButton, at.kind === 'reel' ? '⬇ Transcript' : '⬇ All Reels transcripts (1 file)');
       label(sideButton, at.kind === 'reel' ? 'SRT' : '');
+      label(saveButton, at.kind === 'reel' ? (/\/p\//.test(location.pathname) ? 'Photos / Video' : 'Video') : '');
+      label(mp3Button, at.kind === 'reel' ? 'MP3' : '');
     }
     if (!bar.isConnected) document.body.append(bar);
   }
@@ -394,12 +354,14 @@
     const mine = job = { stop: false, show: (text) => label(mainButton, text), stopped: new Promise((r) => { halt = r; }) };
     mine.halt = () => { mine.stop = true; halt(null); };
     label(sideButton, side);
+    label(saveButton, '');
+    label(mp3Button, '');
     const warn = (e) => e.preventDefault(); // ask before closing the tab mid-way
     addEventListener('beforeunload', warn);
     try {
       await work(mine, await chrome.storage.local.get({ language: 'auto', quality: 'best', device: 'auto' }));
     } catch (e) {
-      toast(/context invalidated/i.test(e.message) || !chrome.runtime?.id ? 'The extension was updated. Refresh this page.' : e.message, true);
+      toast(explain(e), true);
     } finally {
       removeEventListener('beforeunload', warn);
       job = null;
@@ -415,9 +377,25 @@
     if (!result) return;
     if (!result.cues.length) throw new Error('No speech was found in this Reel, only music or silence.');
     const name = `${reel.user ? `${reel.user} - ` : ''}${reel.title || code} [${result.language}]`;
-    save(format === 'srt' ? toSrt(result.cues) : block({ ...reel, language: result.language, text: toTxt(result.cues, result.language) }), name, format);
+    await saveText(format === 'srt' ? toSrt(result.cues) : block({ ...reel, language: result.language, text: toTxt(result.cues, result.language) }), name, format);
     toast(`Downloaded: ${languageName(result.language)}`);
   }, 'Cancel');
+
+  const savePost = (code, mp3) => run(async (mine) => {
+    mine.show('Getting post…');
+    const media = await getMedia(code, mp3 ? hasVideo : hasFiles);
+    const post = readMedia(media);
+    const name = `${post.user ? `${post.user} - ` : ''}${post.title || code}`;
+    if (mp3) {
+      if (post.silent) throw new Error('This video has no sound.');
+      const done = await Promise.race([saveMp3(post.urls, name, mine.show).then(() => true), mine.stopped]);
+      if (done) toast('Downloaded MP3');
+      return;
+    }
+    const files = postFiles(media);
+    await saveFiles(files, name, mine.show);
+    toast(files.length > 1 ? `Downloaded all ${files.length} photos and videos of this post` : 'Downloaded');
+  }, '');
 
   const downloadAll = (username) => run(async (mine, settings) => {
     mine.show('Finding Reels…');
@@ -454,7 +432,7 @@
       `Reels: ${done.length} of ${reels.length} (${good} with transcript, ${done.length - good - failed} without speech, ${failed} failed)`,
       ...(notes ? [`NOTE: ${notes}`] : []),
     ].join('\r\n');
-    save(`${head}\r\n\r\n\r\n${done.map((r, i) => block(r, i + 1)).join('\r\n')}`, `${username} - All Reels transcripts`, 'txt');
+    await saveText(`${head}\r\n\r\n\r\n${done.map((r, i) => block(r, i + 1)).join('\r\n')}`, `${username} - All Reels transcripts`, 'txt');
     toast(`Downloaded ${good} transcripts from ${done.length} Reels. ${notes}`, !!mine.problem);
   }, 'Stop & save');
 
@@ -467,6 +445,12 @@
     const at = where();
     if (at?.kind === 'reel') downloadOne(at.code, 'srt');
   });
+  for (const [button, mp3] of [[saveButton, false], [mp3Button, true]]) {
+    button.addEventListener('click', () => {
+      const at = where();
+      if (at?.kind === 'reel') savePost(at.code, mp3);
+    });
+  }
   place();
   setInterval(place, 700); // Instagram changes pages without reloading
 })();

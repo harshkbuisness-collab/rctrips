@@ -1,0 +1,123 @@
+{
+  "manifest_version": 3,
+  "name": "Media & Transcript Downloader",
+  "version": "3.0.0",
+  "description": "YouTube, Instagram and Pinterest: download videos, MP3, photos, carousels and transcripts.",
+  "minimum_chrome_version": "124",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "offscreen",
+    "storage",
+    "unlimitedStorage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*",
+    "https://*.pinimg.com/*",
+    "http://127.0.0.1:47615/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "youtube.js"
+      ],
+      "css": [
+        "youtube.css"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "common.js",
+        "youtube-download.js"
+      ],
+      "css": [
+        "common.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "instagram-page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "common.js",
+        "instagram.js"
+      ],
+      "css": [
+        "common.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.it/*",
+        "https://*.pinterest.at/*",
+        "https://*.pinterest.ch/*",
+        "https://*.pinterest.pt/*",
+        "https://*.pinterest.ie/*",
+        "https://*.pinterest.dk/*",
+        "https://*.pinterest.se/*",
+        "https://*.pinterest.nz/*",
+        "https://*.pinterest.jp/*",
+        "https://*.pinterest.cl/*",
+        "https://*.pinterest.ph/*",
+        "https://*.pinterest.com.au/*",
+        "https://*.pinterest.com.mx/*",
+        "https://*.pinterest.co.kr/*",
+        "https://*.pinterest.nl/*",
+        "https://*.pinterest.be/*",
+        "https://*.pinterest.pl/*"
+      ],
+      "js": [
+        "common.js",
+        "pinterest.js"
+      ],
+      "css": [
+        "common.css"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "cross_origin_embedder_policy": {
+    "value": "require-corp"
+  },
+  "cross_origin_opener_policy": {
+    "value": "same-origin"
+  }
+}

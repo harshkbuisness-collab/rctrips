@@ -1,5 +1,6 @@
 // Hidden page: downloads a Reel's sound and turns the speech into text with Whisper.
 import { env, pipeline, Tensor } from './vendor/transformers.min.js';
+import { Mp3Encoder } from './vendor/lamejs.js';
 
 env.backends.onnx.wasm.wasmPaths = {
   mjs: chrome.runtime.getURL('vendor/ort-wasm-simd-threaded.asyncify.mjs'),
@@ -64,7 +65,7 @@ function hearOnce(session) {
   };
 }
 
-async function fetchSound(urls) {
+async function fetchAudio(urls, rate) {
   let problem;
   for (const url of urls) {
     let data;
@@ -77,18 +78,39 @@ async function fetchSound(urls) {
       continue;
     }
     try {
-      const sound = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(data); // also resamples
-      const mono = new Float32Array(sound.length);
-      for (let c = 0; c < sound.numberOfChannels; c++) {
-        const channel = sound.getChannelData(c);
-        for (let i = 0; i < mono.length; i++) mono[i] += channel[i] / sound.numberOfChannels;
-      }
-      return mono;
+      return await new OfflineAudioContext(1, 1, rate).decodeAudioData(data); // also resamples
     } catch {
       problem = Object.assign(new Error('This Reel has no readable sound.'), { code: 'sound' });
     }
   }
   throw problem;
+}
+
+async function fetchSound(urls) {
+  const sound = await fetchAudio(urls, RATE);
+  const mono = new Float32Array(sound.length);
+  for (let c = 0; c < sound.numberOfChannels; c++) {
+    const channel = sound.getChannelData(c);
+    for (let i = 0; i < mono.length; i++) mono[i] += channel[i] / sound.numberOfChannels;
+  }
+  return mono;
+}
+
+async function makeMp3(urls) {
+  const sound = await fetchAudio(urls, 44100);
+  const channels = Math.min(2, sound.numberOfChannels);
+  const encoder = new Mp3Encoder(channels, 44100, 192);
+  const pcm = Array.from({ length: channels }, (_, c) =>
+    Int16Array.from(sound.getChannelData(c), (v) => Math.max(-1, Math.min(1, v)) * 32767));
+  const parts = [];
+  for (let i = 0; i < sound.length; i += 1152) {
+    const piece = encoder.encodeBuffer(...pcm.map((p) => p.subarray(i, i + 1152)));
+    if (piece.length) parts.push(new Uint8Array(piece));
+  }
+  parts.push(new Uint8Array(encoder.flush()));
+  const blob = URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' }));
+  setTimeout(() => URL.revokeObjectURL(blob), 300000);
+  return { blob };
 }
 
 // One quick look at the first 30 seconds: which language, and is anybody speaking at all?
@@ -149,10 +171,16 @@ chrome.runtime.onConnect.addListener((port) => {
   port.onDisconnect.addListener(() => { open = false; });
   const send = (m) => { if (open) port.postMessage(m); };
   port.onMessage.addListener((job) => {
+    if (job.kind === 'text') { // no need to wait for a Reel that is still being transcribed
+      const blob = URL.createObjectURL(new Blob(['\ufeff', job.text], { type: 'text/plain;charset=utf-8' }));
+      setTimeout(() => URL.revokeObjectURL(blob), 300000);
+      send({ id: job.id, result: { blob } });
+      return;
+    }
     queue = queue.then(async () => {
       if (!open) return;
       try {
-        send({ id: job.id, result: await transcribe(job, (text) => send({ id: job.id, say: text })) });
+        send({ id: job.id, result: job.kind === 'mp3' ? await makeMp3(job.urls) : await transcribe(job, (text) => send({ id: job.id, say: text })) });
       } catch (e) {
         console.error(e);
         send({ id: job.id, error: e.message || String(e), code: e.code });

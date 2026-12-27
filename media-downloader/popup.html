@@ -2,10 +2,17 @@
 <html lang="en"><meta charset="utf-8"><title>Settings</title>
 <style>
   body { width: 290px; margin: 16px; font: 14px/1.45 system-ui, sans-serif; color: #222; }
-  h1 { font-size: 16px; margin: 0 0 12px; } label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  h1 { font-size: 16px; margin: 0 0 12px; } h2 { font-size: 14px; margin: 18px 0 0; border-top: 1px solid #ddd; padding-top: 12px; } label { display: block; margin: 12px 0 4px; font-weight: 600; }
   select { width: 100%; padding: 8px; font: inherit; } p { color: #555; font-size: 12.5px; margin: 6px 0; }
 </style>
-<h1>Instagram Transcript</h1>
+<h1>Media &amp; Transcript Downloader</h1>
+<label for="video">YouTube video quality</label>
+<select id="video">
+  <option value="1080">Up to 1080p (recommended)</option><option value="best">Highest available (4K, large files)</option>
+  <option value="720">Up to 720p</option><option value="480">Up to 480p (small files)</option>
+</select>
+<p id="helper">Checking the YouTube helper…</p>
+<h2>Instagram transcripts</h2>
 <label for="language">Language spoken in the Reels</label>
 <select id="language">
   <option value="auto">Detect automatically</option><option value="hi">Hindi</option><option value="en">English</option>

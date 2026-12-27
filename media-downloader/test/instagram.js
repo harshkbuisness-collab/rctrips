@@ -68,10 +68,21 @@ fs.writeFileSync(ext + '/manifest.json', JSON.stringify(manifest));
   if (process.env.SHOT) { await settings.setViewportSize({ width: 330, height: 420 }); await settings.screenshot({ path: process.env.SHOT + '-popup.png' }); }
 
   const p = await ctx.newPage();
+  ctx.on('console', (m) => m.type() === 'error' && console.log('   console:', m.text().slice(0, 300)));
   p.on('pageerror', (e) => { console.error(e); process.exitCode = 1; });
   const seen = new Set();
   const watch = setInterval(async () => { const t = await p.locator('.igt-bar button').first().textContent({ timeout: 500 }).catch(() => ''); const k = t.replace(/\d+%/, ''); if (t && !seen.has(k)) { seen.add(k); console.log('   ', t); } }, 1000);
-  const file = async (name) => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 500000 }), p.getByRole('button', { name }).click()]); return [d.suggestedFilename(), fs.readFileSync(await d.path(), 'utf8')]; };
+  await worker.evaluate(() => { self.names = []; const real = chrome.downloads.download.bind(chrome.downloads); chrome.downloads.download = (o) => { self.names.push(o.filename); return real(o); }; });
+  const file = async (name) => {
+    await p.evaluate(() => document.querySelector('.igt-toast')?.remove());
+    await p.getByRole('button', { name }).click();
+    const message = p.locator('.igt-toast');
+    await message.waitFor({ timeout: 300000 });
+    assert.match(await message.textContent(), /^Downloaded/);
+    const [item] = await settings.evaluate(() => chrome.downloads.search({ orderBy: ['-startTime'], limit: 1 }));
+    assert.equal(item.state, 'complete');
+    return [await worker.evaluate(() => self.names.at(-1)), fs.readFileSync(item.filename, 'utf8')];
+  };
 
   await p.goto('https://www.instagram.com/reel/HINDI000001/');
   let t0 = Date.now();
