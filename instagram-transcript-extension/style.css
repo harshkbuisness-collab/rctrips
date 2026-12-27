@@ -1,0 +1,15 @@
+.igt-bar {
+  position: fixed; right: 24px; bottom: 100px; z-index: 2147483646;
+  display: flex; border-radius: 22px; overflow: hidden; background: #c13584;
+  font: 600 14px/1 system-ui, sans-serif; box-shadow: 0 2px 12px rgba(0, 0, 0, .4);
+}
+.igt-bar[hidden], .igt-bar button[hidden] { display: none; }
+.igt-bar button { all: unset; box-sizing: border-box; padding: 14px 18px; color: #fff; cursor: pointer; }
+.igt-bar button + button { border-left: 1px solid rgba(255, 255, 255, .4); }
+.igt-bar button:hover, .igt-bar button:focus-visible { background: #8a2460; }
+.igt-toast {
+  position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 2147483647;
+  max-width: 80vw; padding: 13px 18px; border-radius: 8px;
+  background: #0f0f0f; color: #fff; border: 1px solid #444; font: 14px/1.4 system-ui, sans-serif;
+}
+.igt-toast.error { background: #a00; }
