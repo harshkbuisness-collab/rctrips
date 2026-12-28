@@ -385,7 +385,152 @@
     return head.join('\r\n') + '\r\n\r\n\r\n' + blocks.join('\r\n');
   }
 
-  // ---------- Button on the channel page ----------
+  // ---------- Search results and playlists: details of every video as an Excel (CSV) file ----------
+
+  const MOST_RESULTS = 300; // YouTube search goes on almost without end
+
+  function detailsPage() {
+    const query = new URLSearchParams(location.search);
+    if (location.pathname === '/results' && query.get('search_query')) {
+      return { kind: 'search', url: location.pathname + location.search, name: `YouTube search - ${query.get('search_query')}` };
+    }
+    const list = query.get('list');
+    // Lists starting with RD are endless mixes that YouTube makes up while you watch.
+    if (/^\/(playlist|watch)$/.test(location.pathname) && list && !list.startsWith('RD')) {
+      return { kind: 'playlist', url: `/playlist?list=${encodeURIComponent(list)}`, name: 'YouTube playlist' };
+    }
+    return null;
+  }
+
+  function find(node, test) {
+    if (test(node)) return node;
+    if (!node || typeof node !== 'object') return null;
+    for (const child of Object.values(node)) {
+      const hit = find(child, test);
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  const clock = (node) => find(node, (n) => typeof n === 'string' && /^\d+(:\d\d)+$/.test(n)) || ''; // "10:38"
+
+  function readDetails(node, found) {
+    if (!node || typeof node !== 'object') return;
+    const add = (v) => {
+      if (/^[\w-]{11}$/.test(v.id || '') && !found.videos.has(v.id)) found.videos.set(v.id, v);
+    };
+    const old = node.videoRenderer || node.gridVideoRenderer || node.playlistVideoRenderer;
+    const short = node.shortsLockupViewModel, item = node.lockupViewModel;
+    if (node.adSlotRenderer || node.searchPyvRenderer) return; // advertisements
+    if (old) {
+      const by = old.longBylineText || old.shortBylineText || old.ownerText;
+      const info = (old.videoInfo?.runs || []).map((x) => x.text).filter((t) => /\w/.test(t));
+      add({
+        id: old.videoId, type: 'Video', title: textOf(old.title), channel: textOf(by),
+        channelUrl: by?.runs?.[0]?.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url,
+        views: textOf(old.viewCountText) || info[0], published: textOf(old.publishedTimeText) || info[1], length: textOf(old.lengthText) || clock(old.thumbnailOverlays),
+      });
+    } else if (short) {
+      add({
+        id: short.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId, type: 'Short', title: textOf(short.overlayMetadata?.primaryText),
+        views: textOf(short.overlayMetadata?.secondRow?.metadataParts?.[0]?.text) || textOf(short.overlayMetadata?.secondaryText),
+      });
+    } else if (item) {
+      if (item.contentType && item.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') return; // a playlist or channel among the results
+      const meta = item.metadata?.lockupMetadataViewModel;
+      const rows = (meta?.metadata?.contentMetadataViewModel?.metadataRows || []).map((row) => (row.metadataParts || []).filter((p) => textOf(p.text)));
+      const channelLink = (p) => find(p, (n) => typeof n === 'string' && /^\/(@|channel\/|c\/|user\/)/.test(n));
+      const owner = rows.flat().find(channelLink) || (rows.length > 1 ? rows[0][0] : undefined); // several artists together have no link
+      const facts = rows.map((row) => row.filter((p) => p !== owner)).filter((row) => row.length).pop() || [];
+      add({
+        id: item.contentId, type: 'Video', title: textOf(meta?.title), channel: textOf(owner?.text), channelUrl: channelLink(owner),
+        views: textOf(facts[0]?.text), published: textOf(facts[1]?.text),
+        length: clock(item.contentImage),
+      });
+    } else if (node.continuationItemRenderer || node.continuationItemViewModel) {
+      const command = find(node, (n) => typeof n?.continuationCommand?.token === 'string');
+      found.next = command?.continuationCommand.token || found.next;
+    } else {
+      for (const child of Object.values(node)) readDetails(child, found);
+    }
+  }
+
+  // "5,663,655 views" -> 5663655, "1.2M" -> 1200000, "3.4 lakh" -> 340000
+  function viewNumber(text) {
+    const m = (text || '').match(/([\d.,]+)\s*(K|M|B|lakh|crore|हज़ार|हज़ार|लाख|करोड़|करोड़|अरब)?/i);
+    if (!m) return '';
+    const size = { k: 1e3, m: 1e6, b: 1e9, lakh: 1e5, crore: 1e7, 'हज़ार': 1e3, 'हज़ार': 1e3, 'लाख': 1e5, 'करोड़': 1e7, 'करोड़': 1e7, 'अरब': 1e9 }[m[2]?.toLowerCase()];
+    const number = Number(m[1].replace(/,/g, ''));
+    return Number.isFinite(number) ? Math.round(number * (size || 1)) : '';
+  }
+
+  function toCsv(videos) {
+    const cell = (value) => {
+      const text = String(value ?? '');
+      const safe = /^[=+\-@\t]/.test(text) ? `'${text}` : text; // Excel must not run a title as a formula
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
+    const rows = videos.map((v, i) => [
+      i + 1, v.title, v.channel, v.views, viewNumber(v.views), v.published, v.length, v.type,
+      `https://www.youtube.com/${v.type === 'Short' ? 'shorts/' : 'watch?v='}${v.id}`, v.channelUrl ? `https://www.youtube.com${v.channelUrl}` : '',
+    ]);
+    const head = ['No.', 'Title', 'Channel', 'Views', 'Views (number)', 'Published', 'Length', 'Type', 'Link', 'Channel link'];
+    return [head, ...rows].map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n';
+  }
+
+  async function downloadDetails() {
+    const page = detailsPage();
+    if (job || !page) return;
+    const current = job = { stop: false, show: (text) => { bulkStart.textContent = text; } };
+    bulkStop.hidden = false;
+    current.show('Reading list…');
+    const most = page.kind === 'search' ? MOST_RESULTS : Infinity;
+    const found = { videos: new Map(), next: null };
+    let problem = '';
+    try {
+      try {
+        const html = await (await fetch(page.url, { signal: AbortSignal.timeout(20000) })).text();
+        const data = JSON.parse(html.match(/ytInitialData\s*=\s*(\{.*?\});\s*<\/script>/s)[1]);
+        const title = data.metadata?.playlistMetadataRenderer?.title;
+        if (title) page.name = `YouTube playlist - ${title}`;
+        const contents = data.contents?.twoColumnSearchResultsRenderer?.primaryContents || data.contents?.twoColumnBrowseResultsRenderer?.tabs;
+        readDetails(contents, found);
+        const used = new Set();
+        let empty = 0; // pages in a row without a new video
+        while (empty < 3 && found.next && !used.has(found.next) && !current.stop && found.videos.size < most) {
+          used.add(found.next);
+          current.show(`Reading list… ${found.videos.size}`);
+          const res = await fetch(`/youtubei/v1/${page.kind === 'search' ? 'search' : 'browse'}?prettyPrint=false`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ context: window.ytcfg.get('INNERTUBE_CONTEXT'), continuation: found.next }),
+            signal: AbortSignal.timeout(20000),
+          });
+          if (!res.ok) throw new Error(`YouTube answered ${res.status}`);
+          found.next = null;
+          const before = found.videos.size;
+          const more = await res.json();
+          readDetails(more.onResponseReceivedCommands || more.onResponseReceivedActions, found);
+          empty = found.videos.size > before ? 0 : empty + 1;
+        }
+      } catch (e) {
+        problem = ' The list could not be read to the end, so some videos may be missing.';
+        console.warn('Details:', e);
+      }
+      const videos = [...found.videos.values()].slice(0, most);
+      if (!videos.length) throw new Error('No videos could be read here. Refresh the page and try again.');
+      save(toCsv(videos), fileName(page.name, 'csv'));
+      toast(`Downloaded the details of ${videos.length} videos.${current.stop ? ' Stopped by you.' : ''}${problem}`, !!problem);
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      job = null;
+      bulkStop.hidden = true;
+      placeBulk();
+    }
+  }
+
+  // ---------- Button on channel, search and playlist pages ----------
 
   const bulk = document.createElement('div');
   bulk.className = 'ytd-dl ytd-dl-bulk';
@@ -399,9 +544,11 @@
 
   function placeBulk() {
     const tab = channelTab();
-    bulk.hidden = !job && !tab;
-    if (!job && tab) {
-      const label = `⬇ All ${{ shorts: 'Shorts', videos: 'Videos', streams: 'Live' }[tab.kind]} transcripts (1 file)`;
+    const page = detailsPage();
+    bulk.hidden = !job && !tab && !page;
+    if (!job && (tab || page)) {
+      const label = page ? `⬇ Details of ${page.kind === 'search' ? 'search results' : 'this playlist'} (Excel)`
+        : `⬇ All ${{ shorts: 'Shorts', videos: 'Videos', streams: 'Live' }[tab.kind]} transcripts (1 file)`;
       if (bulkStart.textContent !== label) bulkStart.textContent = label;
     }
     if (document.body && !bulk.isConnected) document.body.append(bulk);
@@ -451,7 +598,7 @@
       placeBulk();
     }
   }
-  bulkStart.addEventListener('click', downloadAll);
+  bulkStart.addEventListener('click', () => (channelTab() ? downloadAll() : downloadDetails()));
   bulkStop.addEventListener('click', () => { if (job) { job.stop = true; job.show('Saving…'); } });
 
   // ---------- Button on the video ----------

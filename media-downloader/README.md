@@ -4,6 +4,7 @@
 |---|---|---|
 | YouTube video or Short | **Transcript, SRT, Video, MP3** (on the video, top right) | that video |
 | YouTube channel: Shorts, Videos or Live tab | **All … transcripts** (red, bottom right) | one `.txt` with title, views, link, transcript of every video |
+| YouTube search results, or an open playlist | **Details … (Excel)** (red, bottom right) | `.csv` with title, channel, views, age, length and link of every video (search: up to 300) |
 | Instagram home feed | **Download** (pink, on every post) | every photo and video of that post |
 | Instagram Reel or post | **Transcript, SRT, Video / Photos, MP3** (pink, bottom right) | that post; a carousel saves every photo and video |
 | Instagram profile | **All Reels transcripts** (pink, bottom right) | one `.txt` for every Reel |
