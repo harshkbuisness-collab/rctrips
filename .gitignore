@@ -4,3 +4,5 @@ node_modules/
 __pycache__/
 *.log
 job_*/
+.rc_env
+tools/admin/.state.json

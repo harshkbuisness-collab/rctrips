@@ -34,6 +34,7 @@ _Last updated: 2026-11-30 (latest handoff; supersedes earlier duplicate notes). 
 | SIGN China & DPES China 2027 | 120 | 1192 |
 | GIFA 2027 | 121 | 1203–1206 |
 | Achema 2027 | 69 | 1209, 1210 |
+| MoreFood Expo 2027 (+FME, NECC Shanghai 25–27 Feb) | 127 | 1240 Delhi ₹1,28,000 (itin 459, MU flights), 1241 Land ₹70,000 (itin 460); hotel Artyzen Taopu, single +22,500 |
 
 Inactive: fairs 122, 123, 114, 24; packages 1197–1202, 1207, 1208, 1211, 1159, 112, 1146–1148. Duplicates resolved. Mini-banners uploaded for all active fairs.
 
@@ -73,6 +74,7 @@ Wait for owner's next task; otherwise work Pending in order.
 - Source brochure text (pdftotext, bank details removed): `docs/source_pdfs/*.txt`. Original PDFs are NOT in git (contain bank details/QR) — ask user if images from them are needed. Full history, decisions, user preferences, open questions: `docs/HISTORY.md`.
 
 ## Task history
+- 2026-12-29: MoreFood Expo 2027 added from owner PDF: fair 127 (slug morefood-expo-2027, banner/logo card/home slide), packages 1240 Delhi + 1241 Land, itineraries 459/460, hotels, flight. Builder `tools/admin/specs/morefood_build.py`.
 - 2026-12-23: Morning "CRM employee list not found" fixed: removed duplicate plGet_ from LeadPipeline.gs (CrmLoginGuard.gs version must be the only one). Owner must delete it in Apps Script too.
 - 2026-11-28 A: audited admin flow; APPP 2027 uploaded + redesigned; CAC 2027 updated/created; China Plas 2027 created; TF fixes; Codex image setup.
 - 2026-11-28 B: (inferred from admin) Gulfood, Print South China, Canton, TIMTOS, SIGN/DPES, WHX, GIFA packages created. B: please add details.
