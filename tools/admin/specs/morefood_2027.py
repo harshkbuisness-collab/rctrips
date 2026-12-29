@@ -23,8 +23,8 @@ EXC=['Optional Activities: Any activities or excursions not mentioned in the inc
  'Personal Expenses: Items of a personal nature such as laundry, souvenirs, phone calls, and minibar charges are not included.',
  'Pre/Post Accommodation: Additional nights before or after your included hotel stay will incur an extra charge of USD 130 per night, including room and breakfast only.',
  'Individual Transfers: Transfers outside of the scheduled group transfers will cost USD 100 per van, per way.',
- 'Additional Travel Insurance Cost depending upon the age of the traveler i.e. 55 years and above.',
- 'This package includes a Group Visa Charges. Urgent visa processing Single or double-entry visas will incur additional charges.',
+ 'Additional Travel Insurance Cost depending upon the age of the traveler (55 years and above).',
+ 'This package includes Group Visa Charges; urgent visa processing, single or double-entry visas will incur additional charges.',
  'Additional Charges if anyone requires Sticker Visa: Rs.7,500/- Per Person',
  'Visa Services: The following visa-related expenses are not included: Invitation Charges, VFS Premium Lounge Charges & Courier Charges.',
  'GST @ 05 % will be payable on total package cost.','TCS @ 02 % will be payable on total package cost.','Tips to Guide 25 USD.','If any increase in visa & insurance charges.']
